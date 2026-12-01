@@ -1,0 +1,20 @@
+/*
+ * MAIN.CSS
+ * ---------------------------------------------------------------
+ * Diese Datei lädt alle anderen Stylesheets – in genau dieser
+ * Reihenfolge. Spätere Dateien können frühere überschreiben,
+ * deshalb kommen die Variablen zuerst und Responsive zum Schluss.
+ *
+ * Farben ändern?  →  nur 01-variablen.css bearbeiten.
+ */
+
+@import url("00-schriften.css");     /* Schriften aus assets/fonts */
+@import url("01-variablen.css");     /* Farben, Schriften, Zeiten */
+@import url("02-basis.css");         /* Grundlagen: Seite, Buttons, Abschnitte */
+@import url("03-hero.css");          /* Startbereich mit Lotusblüte */
+@import url("04-projekte.css");      /* Projektkarten und Coding-Übungen */
+@import url("05-fotografie.css");    /* Dunkelkammer und Galerie */
+@import url("06-about-werdegang.css");
+@import url("07-kontakt.css");       /* Kontakt und Footer */
+@import url("08-dialoge.css");       /* Detailansicht und Lightbox */
+@import url("09-responsive.css");    /* Anpassungen für Tablet und Handy */

@@ -1,0 +1,354 @@
+/*
+ * 03 · HERO (Startbereich)
+ * ---------------------------------------------------------------
+ * Navigation, Überschrift und die Lotusblüte mit Porträt.
+ *
+ * So funktioniert das Aufblühen:
+ *  - Es gibt zwei Lotus-Ebenen: dunkelgrüne Linien (immer sichtbar)
+ *    und eine farbige Ebene (anfangs unsichtbar).
+ *  - JavaScript setzt die Klasse .is-bloom auf .hero.
+ *  - Dann steigt die Farbe (--reveal) vom Blütenboden nach oben bis in die Spitzen
+ *    und die Blütenfarben werden langsam kräftiger. Foto, Leitsatz und Code
+ *    erscheinen ebenfalls von unten nach oben.
+ */
+
+.hero {
+    position: relative;
+    min-height: 100svh;            /* mindestens eine Bildschirmhöhe */
+    display: flex; flex-direction: column; gap: 16px;
+    padding-block: clamp(16px, 2.5vw, 28px) clamp(20px, 3vw, 36px);
+    padding-inline: clamp(16px, 5vw, 72px);
+    border-bottom: 2px solid var(--primary);
+    overflow: hidden;              /* die große Blüte darf nicht über den Rand ragen */
+}
+
+
+/* ---------- Kopfzeile mit Navigation ---------- */
+.site-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 16px; }
+.brand { display: inline-flex; align-items: center; text-decoration: none; border-radius: 8px; }   /* Logo oben links, führt zum Seitenanfang */
+.brand__logo { display: block; width: 63px; height: 40px; }   /* Seitenverhältnis 88 : 56 */
+/* „UI & UX Design“ oben rechts, in der Punktschrift */
+.site-role {
+    margin: 0; font-family: var(--font-dots); font-weight: 800; letter-spacing: 1px;
+    font-size: clamp(18px, 1.7vw, 24px); line-height: 1.1; color: var(--primary-dark);
+}
+
+.nav { display: flex; align-items: center; flex-wrap: wrap; gap: clamp(14px, 2.4vw, 32px); font-size: 13px; }
+.nav a:not(.btn) { position: relative; padding: 12px 0; text-decoration: none; }
+.nav a:not(.btn):hover { color: var(--primary); }
+/* feine Terrakotta-Linie, die beim Hovern von links einfährt */
+.nav a:not(.btn)::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 1.5px;
+    background: var(--accent);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform .3s var(--ease);
+}
+.nav a:not(.btn):hover::after, .nav a:not(.btn):focus-visible::after { transform: scaleX(1); }
+
+
+/* ---------- Eine Spalte, zentriert: oben die Blüte mit Porträt, darunter „UI & UX Design“ ---------- */
+.hero__main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center; align-content: center;
+    --stage-w: min(80vw, 380px, 34svh);   /* Breite der Bühne */
+    --lotus-below: .5;                     /* so weit ragen die unteren Blätter unter die Bühne (Anteil der Bühnenhöhe) */
+    gap: 0;
+    padding-block: clamp(48px, 9svh, 90px) 8px;   /* oben Platz, weil die Blüte über die Bühne hinausragt */
+}
+.hero__main .stage { order: 1; width: var(--stage-w); }
+/* Der Text beginnt erst unter den Blättern: Bühnenhöhe (Breite × 0,875) × Überstand + etwas Luft */
+.hero__main .hero__intro { order: 2; align-self: center; margin: calc(var(--stage-w) * .875 * var(--lotus-below) + 20px) 0 0; align-items: center; text-align: center; gap: clamp(16px, 2.4svh, 24px); }
+.hero__main .hero__title { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 6px 16px; }   /* „UI & UX Design“ in einer Zeile */
+/* Verfügbarkeit: mittig, ohne Linie */
+.hero__main .hero__avail { padding: 0; border: 0; }
+
+/* Überschrift „Design mit Empathie und Struktur“ */
+/* Wrapper: Überschrift + Verfügbarkeit */
+.hero__intro {
+    position: relative; z-index: 5;   /* liegt über der Blüte */
+    align-self: start;                /* oben links, wo die Blüte noch Platz lässt */
+    margin: clamp(24px, 4.5vw, 72px) 0 0; min-width: 0;
+    display: flex; flex-direction: column; gap: clamp(20px, 2.4vw, 32px);
+}
+.hero__title {
+    margin: 0;
+    display: flex; flex-direction: column; gap: 2px;
+    font-weight: 400; line-height: 1.08; color: var(--primary-dark);
+    text-shadow: 0 0 18px var(--cream), 0 0 6px var(--cream), 0 0 2px var(--cream);   /* heller Schein, damit der Text lesbar bleibt */
+}
+.site-header { position: relative; z-index: 5; }
+
+/* „Suche ein Berufspraktikum ab September 2027“ */
+.hero__avail {
+    margin: 0; padding-left: 14px; border-left: 2px solid var(--gold);
+    font-family: var(--font-display); font-size: clamp(17px, 1.5vw, 21px); line-height: 1.35; color: var(--text);
+    text-shadow: 0 0 12px var(--cream), 0 0 4px var(--cream);
+}
+.hero__avail b { margin-left: .25em; font-family: var(--font-body); font-weight: 700; letter-spacing: 0; color: var(--primary); }
+/* „UI & UX Design“ in der Mono-Schrift – ruhig, damit die Blüte das Hauptelement bleibt */
+.hero__mono {
+    font-family: var(--font-dots); font-weight: 800; letter-spacing: 1px;
+    font-size: clamp(24px, 2.4vw, 34px); line-height: 1.1;
+    color: var(--primary-dark);
+}
+.hero__accent { color: var(--primary); }   /* „Design“ in Grün */
+
+
+/* ---------- Bühne mit Blüte, Funkeln und Porträt ---------- */
+.stage {
+    --x: 50%;   /* Startpunkt der Farbe (wird von JavaScript gesetzt) */
+    --y: 50%;
+    position: relative; justify-self: center;
+    width: min(88%, 600px, 60svh); aspect-ratio: 640 / 560;   /* 60svh: passt auch auf niedrigere Bildschirme */
+    touch-action: pan-y;                        /* senkrecht scrollen geht weiter, Wischen kommt bei uns an */
+    -webkit-tap-highlight-color: transparent;
+}
+.stage > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+/* Die Blüte ist größer als die Bühne, damit nichts abgeschnitten wird */
+.stage > .lotus { inset: -32.14% -37.5% -39.29%; width: 175%; height: 171.43%; }
+.stage > .lotus--line { z-index: 1; }
+.stage > .portrait    { z-index: 2; }
+.stage > .sparkles    { z-index: 3; }
+
+.lotus {
+    transform-origin: 50% 63.3%;   /* wächst aus der Mitte des Blütenbodens */
+    transform: translateY(var(--lotus-shift, 9%)) scale(var(--lotus-size, 1.8));   /* Blüte größer als die Bühne – reicht bis unter die Schrift, das Foto bleibt gleich groß */
+    transition: transform var(--bloom-time) var(--ease);
+}
+/* Jedes Blatt steht auf seinem eigenen Winkel (--r) und seiner Seite (--sx).
+   Die Blüte ist immer offen – beim Aufblühen färbt sie sich nur ein. */
+.lotus path {
+    transform-origin: 0 0;   /* dreht um den Blütenboden */
+    transform: scale(var(--sx, 1), 1) rotate(var(--r, 0deg));
+}
+
+.hero.is-bloom .lotus { transform: translateY(var(--lotus-shift, 9%)) scale(calc(var(--lotus-size, 1.8) + .03)); }   /* nach unten verschoben: Blätter reichen unter die Schrift */
+
+/* Ebene 1: dunkelgrüne Umrisse */
+.lotus--line { fill: none; stroke: var(--gold); stroke-opacity: .55; stroke-width: 1.3; stroke-linejoin: round; }
+
+/* Ebene 2: farbige Blätter. Eine Maske (mask-image) zeigt nur den unteren Teil –
+   beim Aufblühen wandert ihre Kante nach oben: Die Farbe steigt vom Blütenboden bis in die Spitzen. */
+.lotus--color {
+    --reveal: 0px;
+    opacity: .95;
+    -webkit-mask-image: linear-gradient(to top, #000 calc(var(--reveal) - 280px), transparent var(--reveal));
+            mask-image: linear-gradient(to top, #000 calc(var(--reveal) - 280px), transparent var(--reveal));
+    transition:
+        --reveal  var(--reveal-time) var(--ease-soft),
+        --petal-1 var(--deepen-time) var(--ease-soft),
+        --petal-2 var(--deepen-time) var(--ease-soft),
+        --petal-3 var(--deepen-time) var(--ease-soft),
+        --petal-4 var(--deepen-time) var(--ease-soft),
+        --petal-5 var(--deepen-time) var(--ease-soft),
+        transform var(--bloom-time)  var(--ease);
+}
+.hero.is-bloom .lotus--color {
+    --reveal: 1150px;   /* gerade weit genug bis in die oberste Spitze – so steigt die Farbe gleichmäßig */
+    /* Ziel-Farben der Blüte: Grün und Gold */
+    --petal-1: #16382A;
+    --petal-2: #2F6B4F;
+    --petal-3: #A8CDB5;
+    --petal-4: #D9B572;
+    --petal-5: #ECD3A7;
+    transition-delay: 0s, .35s, .35s, .35s, .35s, .35s, 0s;   /* erst ausbreiten, dann kräftiger werden */
+}
+
+/* Kleine Sterne */
+.sparkle { fill: none; stroke: var(--primary-dark); stroke-width: 1.4; stroke-linejoin: round; }
+.sparkle--dot { fill: var(--accent); stroke: none; }
+
+
+/* ---------- Porträt im Oval (erscheint beim Hovern) ---------- */
+.portrait {
+    /* sitzt unten genau dort, wo die Blätter zusammenlaufen (--portrait-bottom = Abstand zum Blütenboden) */
+    position: absolute; left: 50%; bottom: var(--portrait-bottom, -9%); translate: -50% 0;
+    width: 43%; aspect-ratio: 64 / 100; margin: 0; padding: 3px;
+    border-radius: 999px;
+    background: var(--primary);   /* = grüner Ring */
+    box-shadow: 0 0 0 12px rgba(191, 220, 200, .35), 0 0 70px rgba(47, 107, 79, .25);
+    isolation: isolate;
+    /* Anfangs unsichtbar und etwas tiefer – steigt beim Aufblühen von unten hoch */
+    /* Foto samt Ring füllt sich von unten nach oben – wie die Farbe der Blüte.
+       clip-path schneidet oben ab; die negativen Werte (-120px) lassen Platz für den Schein rundherum. */
+    opacity: 0; translate: -50% 24px;
+    clip-path: inset(100% -120px -120px -120px);
+    transition: opacity .6s var(--ease) .6s, translate var(--bloom-time) var(--ease) .6s,
+                clip-path 2.8s var(--ease-soft) .6s, box-shadow var(--bloom-time) var(--ease);
+}
+.hero.is-bloom .portrait { opacity: 1; translate: -50% 0; clip-path: inset(-120px -120px -120px -120px); }
+/* Beim Aufblühen wird der Ring grün */
+.portrait::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(160deg, var(--primary) 0%, var(--primary) 55%, var(--primary-dark) 100%);
+    opacity: 0;
+    transition: opacity var(--bloom-time) var(--ease);
+}
+.portrait__frame {
+    display: block; width: 100%; height: 100%; border-radius: inherit; overflow: hidden; background: var(--surface);
+}
+.portrait img {
+    display: block; width: 100%; height: 100%;
+    object-fit: cover; object-position: 50% 30%;
+    transition: transform var(--bloom-time) var(--ease), filter var(--bloom-time) var(--ease);
+}
+.hero.is-bloom .portrait { box-shadow: 0 0 0 12px rgba(191, 220, 200, .45), 0 0 90px color-mix(in srgb, var(--primary) 28%, transparent); }
+.hero.is-bloom .portrait::before { opacity: 1; }
+.hero.is-bloom .portrait img { transform: scale(1.04); filter: saturate(1.08); }
+
+
+/* ---------- Codezeilen beim Aufblühen ----------
+ * Jede Zeile ist zuerst 0 Zeichen breit und „tippt“ sich dann auf
+ * ihre volle Länge (--n Zeichen). steps() lässt die Breite Zeichen
+ * für Zeichen springen – wie bei einer Schreibmaschine.
+ * Funktioniert nur mit einer Schrift, bei der alle Zeichen gleich
+ * breit sind (Monospace), weil 1ch = Breite eines Zeichens. */
+.code-lines { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.code-line {
+    position: absolute;
+    padding: 7px 12px; border-radius: 10px;
+    background: color-mix(in srgb, var(--primary-dark) 92%, transparent);
+    color: #E8EFE9;
+    font: 600 14px/1.2 var(--font-dots);   /* Code in der Mono-Schrift */
+    white-space: nowrap;
+    box-shadow: 0 10px 24px color-mix(in srgb, var(--primary-dark) 25%, transparent);
+    opacity: 0; translate: 0 16px;   /* kommt von unten herauf */
+    transition: opacity .4s ease, translate .6s var(--ease);
+}
+/* Die Breite wächst beim Tippen – was noch nicht „getippt“ ist, wird abgeschnitten */
+.code-line { width: calc(0ch + 24px); overflow: hidden; }
+/* blinkender Cursor am Ende */
+.code-line::after { content: ""; display: inline-block; width: 7px; height: 1em; margin-left: 2px; vertical-align: -2px; background: #A8CDB5; animation: cursor-blink .9s steps(1) infinite; }
+
+.tok-key { color: #F8D6DD; }   /* Schlüsselwörter zart rosa – wie die Blüte */
+.tok-str { color: #A8CDB5; }
+
+/* Positionen: Die Codezeilen stehen ganz rechts auf der Titelseite, untereinander,
+   mit linksbündigem Anfang. Die Bühne ist mittig, darum rechnen wir vom Bühnen-Mittelpunkt (50 %)
+   um eine halbe Bildschirmbreite (50vw) nach außen und ziehen den Seitenrand ab. */
+.hero { --page-pad: clamp(16px, 5vw, 72px); --code-col: 340px; }
+.code-line--1, .code-line--2, .code-line--3 { --x: 0px; left: calc(50% + 50vw - var(--page-pad) - var(--code-col) + var(--x)); }
+.code-line--1 { top: 36%; --x: 40px; }               /* versetzt: rechts … */
+.code-line--2 { top: calc(36% + 56px); --x: 0px; }  /* … weiter links … */
+.code-line--3 { top: calc(36% + 112px); --x: 64px; } /* … und wieder rechts */
+
+.hero.is-bloom .code-line {
+    opacity: 1; translate: 0 0;
+    transition-delay: var(--d);
+    animation: tippen calc(var(--n) * 45ms) steps(var(--n)) var(--d) forwards;
+}
+@keyframes tippen {
+    from { width: calc(0ch + 24px); }
+    to   { width: calc(var(--n) * 1ch + 24px + 9px); }
+}
+@keyframes cursor-blink { 50% { opacity: 0; } }
+
+
+
+/* ---------- Kategorien am unteren Rand ----------
+ * Fünf Einträge nebeneinander, getrennt durch feine grüne Linien.
+ * Beim Hovern wird der Eintrag grün und ein Pfeil erscheint. */
+.hero__index {
+    position: relative; z-index: 3;
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+    border-top: 1px solid rgba(22, 56, 42, .25);
+}
+.hero__index a {
+    position: relative;
+    display: flex; flex-direction: column; gap: 4px;
+    padding: 18px 20px 6px;
+    text-decoration: none; color: var(--primary-dark);
+    transition: color .3s;
+}
+.hero__index a + a { border-left: 1px solid rgba(22, 56, 42, .17); }
+.hero__index-num { font-family: var(--font-body); font-weight: 700; font-size: 15px; color: var(--gold); }
+.hero__index-title { font-family: var(--font-display); font-size: 22px; line-height: 1.1; }
+.hero__index a::after {
+    content: "›"; position: absolute; right: 20px; top: 14px; font-family: var(--font-display); font-size: 26px;
+    color: var(--primary); opacity: 0; transform: translateX(-6px);
+    transition: opacity .3s, transform .3s;
+}
+.hero__index a:hover { color: var(--primary); }
+.hero__index a:hover::after { opacity: 1; transform: none; }
+
+/* Tablet: Beschreibung ausblenden, damit es nicht zu eng wird */
+@media (max-width: 1100px) {
+    .hero__index a { padding: 14px 14px 2px; }
+    .hero__index-title { font-size: 19px; }
+}
+/* Handy: eine Zeile zum seitlichen Wischen, nur Nummer und Titel */
+@media (max-width: 760px) {
+    .hero__index {
+        display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+    }
+    .hero__index::-webkit-scrollbar { display: none; }
+    .hero__index a { flex: 0 0 auto; scroll-snap-align: start; padding: 12px 18px 0; }
+    .hero__index a:first-child { padding-left: 0; }
+    .brand__logo { width: 50px; height: 32px; }
+    .hero__index a::after { display: none; }
+    .hero__index-title { font-size: 18px; }
+}
+
+/* ---------- Kontakt-Button am Foto ----------
+ * Sitzt genau am Blütenboden (gleicher Wert wie die Unterkante des Fotos),
+ * halb auf dem Ring. Er ist immer sichtbar, auch wenn das Foto noch versteckt ist. */
+.hero__contact {
+    position: absolute; z-index: 5; left: 50%; bottom: var(--portrait-bottom, -9%); translate: -50% 50%;
+    min-height: 40px; padding: 0 22px;
+    /* gleicher Look wie der Ring ums Foto: grüner Rand + heller Schein */
+    background: #DDEBE0;   /* helles Grün */
+    border: 3px solid var(--gold);
+    color: var(--primary-dark);
+    box-shadow: 0 0 0 6px rgba(191, 220, 200, .45), 0 0 26px rgba(47, 107, 79, .28);   /* sanfter grüner Schein */
+    transition: border-color var(--bloom-time) var(--ease), background var(--bloom-time) var(--ease), box-shadow var(--bloom-time) var(--ease);
+}
+.hero__contact:hover { background: var(--sand); filter: none; }
+/* Beim Aufblühen wird der Ring unten grün – der Button wechselt mit */
+.hero.is-bloom .hero__contact {
+    border-color: var(--primary);
+    background: #DDEBE0;   /* helles Grün – passend zu den aufgeblühten Blättern */
+    box-shadow: 0 0 0 6px rgba(191, 220, 200, .55), 0 0 30px rgba(47, 107, 79, .3);
+}
+.hero.is-bloom .hero__contact:hover { background: #C9E0CF; }
+
+/* Button „Lebenslauf“ unter der Verfügbarkeit – im Stil des Contact-Buttons */
+
+/* ---------- Drei Screens statt Porträt (wachsen beim Aufblühen aus der Blüte) ---------- */
+.portrait--phones {
+    width: 92%; aspect-ratio: 1 / .98; padding: 0;
+    background: none; border-radius: 0; box-shadow: none !important;
+}
+.portrait--phones::before { display: none; }
+.hp {
+    position: absolute; bottom: 4%; width: 34%; aspect-ratio: 393 / 852;
+    padding: 5px; border-radius: 26px; background: #0F241B;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .35);
+}
+.hp img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 21px; }
+.hp--1 { left: 2%;  rotate: -10deg; bottom: 2%; }
+.hp--3 { right: 2%; rotate: 9deg;   bottom: 2%; }
+.hp--2 { left: 50%; translate: -50% 0; width: 39%; bottom: 8%; z-index: 2; }
+.hero.is-bloom .portrait--phones .hp img { transform: none; filter: none; }
+
+/* ---------- Ruhemodus: die geschlossene Blüte leuchtet schon leicht ----------
+ * Die Umrisse bekommen einen Farbverlauf (unten mint/gold, oben rosa) und einen weichen Schein.
+ * Dahinter „atmet“ ein Lichtschein. Beim Aufblühen tritt beides zurück, dann übernimmt die Farbe. */
+.lotus--line { stroke: url(#line-glow); stroke-opacity: .95; stroke-width: 1.6;
+    filter: drop-shadow(0 0 4px rgba(243, 166, 188, .55)) drop-shadow(0 0 12px rgba(242, 196, 107, .25));
+    transition: stroke-opacity var(--bloom-time) var(--ease), filter var(--bloom-time) var(--ease); }
+.hero.is-bloom .lotus--line { stroke-opacity: .55; filter: none; }
+.stage::before {
+    content: ""; position: absolute; z-index: 0; left: 50%; top: 58%; width: 150%; aspect-ratio: 1; translate: -50% -50%;
+    border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle, rgba(243, 166, 188, .28) 0%, rgba(242, 196, 107, .14) 35%, rgba(168, 205, 181, .06) 55%, transparent 70%);
+    animation: bluete-atmen 5s ease-in-out infinite;
+    transition: opacity var(--bloom-time) var(--ease);
+}
+.hero.is-bloom .stage::before { opacity: .35; }
+@keyframes bluete-atmen { 0%, 100% { scale: .92; opacity: .75; } 50% { scale: 1.04; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .stage::before { animation: none; } }

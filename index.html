@@ -1,0 +1,441 @@
+<!doctype html>
+<!--
+  ╔══════════════════════════════════════════════════════════════╗
+  ║  PORTFOLIO MICHAELA PICHLER                                    ║
+  ║                                                                ║
+  ║  Aufbau nach dem MVC-Prinzip:                                  ║
+  ║   • index.html     → das Gerüst der Seite (diese Datei)        ║
+  ║   • css/           → das Aussehen, aufgeteilt nach Bereichen   ║
+  ║   • js/daten/      → alle Texte und Bilder zu Projekten,       ║
+  ║                      Fotos und Werdegang                       ║
+  ║   • js/model/      → MODEL: verwaltet die Daten                ║
+  ║   • js/view/       → VIEW: baut HTML und zeigt es an           ║
+  ║   • js/controller/ → CONTROLLER: reagiert auf Klicks & Co.     ║
+  ║   • js/main.js     → verbindet alles miteinander               ║
+  ║                                                                ║
+  ║  Leere Bereiche mit einer id (z. B. id="project-list") werden  ║
+  ║  von JavaScript mit Inhalt gefüllt.                            ║
+  ╚══════════════════════════════════════════════════════════════╝
+-->
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Michaela Pichler – Portfolio</title>
+    <link rel="icon" href="assets/img/logo/favicon.svg" type="image/svg+xml">   <!-- Logo im Browser-Tab -->
+    <meta name="description" content="Portfolio von Michaela Pichler, Studentin Design of Digital Products an der FH Oberösterreich in Hagenberg.">
+
+    <!-- Schriften: liegen im Projekt (assets/fonts), eingebunden in css/00-schriften.css -->
+    <link rel="preload" href="assets/fonts/BricolageGrotesque-Bold.woff" as="font" type="font/woff" crossorigin>
+
+    <!-- Alle Stylesheets werden über main.css geladen -->
+    <link rel="stylesheet" href="css/main.css">
+
+    <!-- JavaScript als Modul: wird erst ausgeführt, wenn die Seite geladen ist -->
+    <script type="module" src="js/main.js"></script>
+</head>
+<body>
+
+<!-- Kleine Linien-Lotusblüte. Wird mehrmals wiederverwendet: <use href="#mini-lotus"/> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="mini-lotus" viewBox="-30 -34 60 38">
+        <path d="M0 0 C-9 -9 -9 -22 0 -32 C9 -22 9 -9 0 0 Z"/>
+        <path transform="rotate(-48)" d="M0 0 C-7 -7 -7 -17 0 -25 C7 -17 7 -7 0 0 Z"/>
+        <path transform="rotate(48)" d="M0 0 C-7 -7 -7 -17 0 -25 C7 -17 7 -7 0 0 Z"/>
+        <path transform="rotate(-84)" d="M0 0 C-5 -5 -5 -13 0 -19 C5 -13 5 -5 0 0 Z"/>
+        <path transform="rotate(84)" d="M0 0 C-5 -5 -5 -13 0 -19 C5 -13 5 -5 0 0 Z"/>
+    </symbol>
+</svg>
+
+
+<!-- =============================================================
+     1. STARTBEREICH (Hero) mit Navigation und Lotusblüte
+     Aussehen: css/03-hero.css · Verhalten: js/controller/HeroController.js
+     ============================================================= -->
+<div class="hero section--dark" id="hero">
+
+    <header class="site-header">
+        <!-- Logo „MP“ in Punkten – wie die Punktschrift von „UI & UX Design“. Datei: assets/img/logo/logo-mp.svg -->
+        <a class="brand" href="#" aria-label="Michaela Pichler – zum Seitenanfang">
+            <svg class="brand__logo" viewBox="0 0 88 56" aria-hidden="true" focusable="false"><g fill="#16382A"><circle cx="4" cy="4" r="3"/><circle cx="36" cy="4" r="3"/><circle cx="4" cy="12" r="3"/><circle cx="12" cy="12" r="3"/><circle cx="28" cy="12" r="3"/><circle cx="36" cy="12" r="3"/><circle cx="4" cy="20" r="3"/><circle cx="20" cy="20" r="3"/><circle cx="36" cy="20" r="3"/><circle cx="4" cy="28" r="3"/><circle cx="36" cy="28" r="3"/><circle cx="4" cy="36" r="3"/><circle cx="36" cy="36" r="3"/><circle cx="4" cy="44" r="3"/><circle cx="36" cy="44" r="3"/><circle cx="4" cy="52" r="3"/><circle cx="36" cy="52" r="3"/></g><g fill="#2F6B4F"><circle cx="60" cy="4" r="3"/><circle cx="68" cy="4" r="3"/><circle cx="76" cy="4" r="3"/><circle cx="60" cy="12" r="3"/><circle cx="84" cy="12" r="3"/><circle cx="60" cy="20" r="3"/><circle cx="84" cy="20" r="3"/><circle cx="60" cy="28" r="3"/><circle cx="68" cy="28" r="3"/><circle cx="76" cy="28" r="3"/><circle cx="60" cy="36" r="3"/><circle cx="60" cy="44" r="3"/><circle cx="60" cy="52" r="3"/></g></svg>
+        </a>
+        <!-- Fachrichtung oben rechts (Hauptüberschrift der Seite) -->
+        <h1 class="site-role">UI &amp; UX <span class="hero__accent">Design</span></h1>
+    </header>
+
+    <main class="hero__main">
+        <div class="hero__intro">
+            <!-- Stelle und Verfügbarkeit: sofort sichtbar -->
+            <p class="hero__avail">Suche ein <b>Vollzeit-Berufspraktikum</b> im <b>UI/UX Design</b><br>ab <b>August 2027</b> · mind. 70 Arbeitstage</p>
+        </div>
+
+        <!-- Bühne: zwei Lotus-Ebenen (Goldlinien + Farbe) und Funkeln – die Blüte steht allein -->
+        <div class="stage" id="hero-stage" tabindex="0"
+             aria-label="Lotusblüte. Darüberfahren oder Antippen lässt sie aufblühen und zeigt ein Porträt von Michaela Pichler.">
+
+            <svg class="lotus lotus--line" viewBox="-240 -180 1120 960" aria-hidden="true">
+              <!-- Leuchtender Verlauf für die geschlossene Blüte: Blütenboden mint/gold → Spitze rosa -->
+              <defs>
+                <linearGradient id="line-glow" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-325">
+                  <stop offset="0" stop-color="#A8CDB5"/>
+                  <stop offset=".45" stop-color="#F2C46B"/>
+                  <stop offset="1" stop-color="#F3A6BC"/>
+                </linearGradient>
+              </defs>
+              <g transform="translate(320 482)">
+                <path style="--sx:-1;--r:104deg" d="M0 0 C-84.5 -94.2 -84.5 -230.8 0 -325.0 C84.5 -230.8 84.5 -94.2 0 0 Z"/>
+                <path style="--sx:1;--r:104deg" d="M0 0 C-84.5 -94.2 -84.5 -230.8 0 -325.0 C84.5 -230.8 84.5 -94.2 0 0 Z"/>
+                <path style="--sx:-1;--r:82deg" d="M0 0 C-109.2 -121.8 -109.2 -298.2 0 -420.0 C109.2 -298.2 109.2 -121.8 0 0 Z"/>
+                <path style="--sx:1;--r:82deg" d="M0 0 C-109.2 -121.8 -109.2 -298.2 0 -420.0 C109.2 -298.2 109.2 -121.8 0 0 Z"/>
+                <path style="--sx:-1;--r:56deg" d="M0 0 C-126.1 -140.6 -126.1 -344.3 0 -485.0 C126.1 -344.3 126.1 -140.6 0 0 Z"/>
+                <path style="--sx:1;--r:56deg" d="M0 0 C-126.1 -140.6 -126.1 -344.3 0 -485.0 C126.1 -344.3 126.1 -140.6 0 0 Z"/>
+                <path style="--sx:-1;--r:28deg" d="M0 0 C-136.5 -152.2 -136.5 -372.8 0 -525.0 C136.5 -372.8 136.5 -152.2 0 0 Z"/>
+                <path style="--sx:1;--r:28deg" d="M0 0 C-136.5 -152.2 -136.5 -372.8 0 -525.0 C136.5 -372.8 136.5 -152.2 0 0 Z"/>
+                <path style="--sx:1;--r:0deg" d="M0 0 C-141.7 -158.0 -141.7 -386.9 0 -545.0 C141.7 -386.9 141.7 -158.0 0 0 Z"/>
+
+              </g>
+            </svg>
+
+            <svg class="lotus lotus--color" viewBox="-240 -180 1120 960" aria-hidden="true">
+              <defs><linearGradient id="g-r1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E9A78"/><stop offset="1" stop-color="#BFDCC8" stop-opacity=".55"/></linearGradient><linearGradient id="g-r2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9A94F"/><stop offset="1" stop-color="#F4E1B5" stop-opacity=".6"/></linearGradient><linearGradient id="g-r3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E07F5F"/><stop offset="1" stop-color="#F7CDB8" stop-opacity=".6"/></linearGradient><linearGradient id="g-r4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E58C9E"/><stop offset="1" stop-color="#F8D6DD" stop-opacity=".65"/></linearGradient><linearGradient id="g-r5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9577A"/><stop offset="1" stop-color="#F4B9C8" stop-opacity=".75"/></linearGradient><linearGradient id="g-blue" x1="0" y1="0.1" x2="0.9" y2="1"><stop offset="0" style="stop-color:var(--petal-2);stop-opacity:0.95"/><stop offset="0.55" style="stop-color:var(--petal-3);stop-opacity:0.45"/><stop offset="1" style="stop-color:var(--petal-3);stop-opacity:0"/></linearGradient><linearGradient id="g-navy" x1="1" y1="0.1" x2="0.1" y2="1"><stop offset="0" style="stop-color:var(--petal-1);stop-opacity:0.9"/><stop offset="0.6" style="stop-color:var(--petal-2);stop-opacity:0.35"/><stop offset="1" style="stop-color:var(--petal-2);stop-opacity:0"/></linearGradient><linearGradient id="g-sand" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" style="stop-color:var(--petal-4);stop-opacity:0.7"/><stop offset="0.6" style="stop-color:var(--petal-5);stop-opacity:0.35"/><stop offset="1" style="stop-color:var(--petal-5);stop-opacity:0"/></linearGradient></defs>
+              <g transform="translate(320 482)">
+                <path style="--sx:-1;--r:104deg" d="M0 0 C-84.5 -94.2 -84.5 -230.8 0 -325.0 C84.5 -230.8 84.5 -94.2 0 0 Z" fill="url(#g-r1)"/>
+                <path style="--sx:1;--r:104deg" d="M0 0 C-84.5 -94.2 -84.5 -230.8 0 -325.0 C84.5 -230.8 84.5 -94.2 0 0 Z" fill="url(#g-r1)"/>
+                <path style="--sx:-1;--r:82deg" d="M0 0 C-109.2 -121.8 -109.2 -298.2 0 -420.0 C109.2 -298.2 109.2 -121.8 0 0 Z" fill="url(#g-r2)"/>
+                <path style="--sx:1;--r:82deg" d="M0 0 C-109.2 -121.8 -109.2 -298.2 0 -420.0 C109.2 -298.2 109.2 -121.8 0 0 Z" fill="url(#g-r2)"/>
+                <path style="--sx:-1;--r:56deg" d="M0 0 C-126.1 -140.6 -126.1 -344.3 0 -485.0 C126.1 -344.3 126.1 -140.6 0 0 Z" fill="url(#g-r3)"/>
+                <path style="--sx:1;--r:56deg" d="M0 0 C-126.1 -140.6 -126.1 -344.3 0 -485.0 C126.1 -344.3 126.1 -140.6 0 0 Z" fill="url(#g-r3)"/>
+                <path style="--sx:-1;--r:28deg" d="M0 0 C-136.5 -152.2 -136.5 -372.8 0 -525.0 C136.5 -372.8 136.5 -152.2 0 0 Z" fill="url(#g-r4)"/>
+                <path style="--sx:1;--r:28deg" d="M0 0 C-136.5 -152.2 -136.5 -372.8 0 -525.0 C136.5 -372.8 136.5 -152.2 0 0 Z" fill="url(#g-r4)"/>
+                <path style="--sx:1;--r:0deg" d="M0 0 C-141.7 -158.0 -141.7 -386.9 0 -545.0 C141.7 -386.9 141.7 -158.0 0 0 Z" fill="url(#g-r5)"/>
+
+              </g>
+            </svg>
+
+            <svg class="sparkles" viewBox="0 0 640 560" aria-hidden="true">
+                <path class="sparkle" transform="translate(222 -24)" d="M0 -16 L3.5 -3.5 L16 0 L3.5 3.5 L0 16 L-3.5 3.5 L-16 0 L-3.5 -3.5 Z"/>
+                <path class="sparkle sparkle--dot" transform="translate(298 0) scale(.38)" d="M0 -16 L3.5 -3.5 L16 0 L3.5 3.5 L0 16 L-3.5 3.5 L-16 0 L-3.5 -3.5 Z"/>
+                <path class="sparkle" transform="translate(342 566)" d="M0 -16 L3.5 -3.5 L16 0 L3.5 3.5 L0 16 L-3.5 3.5 L-16 0 L-3.5 -3.5 Z"/>
+                <path class="sparkle sparkle--dot" transform="translate(284 582) scale(.38)" d="M0 -16 L3.5 -3.5 L16 0 L3.5 3.5 L0 16 L-3.5 3.5 L-16 0 L-3.5 -3.5 Z"/>
+            </svg>
+
+            <!-- Drei Screens aus meinen Projekten: unsichtbar, wachsen beim Aufblühen aus der Blüte -->
+            <figure class="portrait portrait--phones" aria-label="Screens aus meinen Projekten Mystic Care, Fridgy und Ahoi Familienzeit">
+                <span class="hp hp--1"><img src="assets/img/projekte/splash-mystic.jpg" alt="Mystic Care: Startbildschirm mit Logo" width="786" height="1704"></span>
+                <span class="hp hp--3"><img src="assets/img/projekte/splash-ahoi.jpg" alt="Ahoi Familienzeit: Startbildschirm mit Logo" width="786" height="1704"></span>
+                <span class="hp hp--2"><img src="assets/img/projekte/splash-fridgy.jpg" alt="Fridgy: Startbildschirm mit Logo" width="786" height="1704"></span>
+            </figure>
+
+            <!-- Kontakt-Button: immer sichtbar, sitzt dort, wo die Blätter zusammenlaufen (= Unterkante des Fotos) -->
+            <a class="btn hero__contact" href="#kontakt">Contact</a>
+
+            <!-- Codezeilen, die beim Aufblühen eingetippt werden.
+                 --n = Anzahl der Zeichen (damit die Tipp-Animation genau passt)
+                 --d = Verzögerung: die unterste Zeile zuerst, dann nach oben – wie die Farbe der Blüte -->
+
+            <div class="code-lines" aria-hidden="true">
+                <code class="code-line code-line--1" style="--n: 23; --d: 2.2s"><span class="tok-key">const</span> ich = <span class="tok-str">"Michaela"</span>;</code>
+                <code class="code-line code-line--2" style="--n: 27; --d: 1.5s"><span class="tok-key">design</span>(<span class="tok-str">empathie</span>, <span class="tok-str">struktur</span>);</code>
+                <code class="code-line code-line--3" style="--n: 23; --d: .8s"><span class="tok-key">.idee</span>:hover { <span class="tok-str">wachsen</span> }</code>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Übersicht der Kategorien am unteren Rand des Startbereichs.
+         Jeder Eintrag springt zum passenden Abschnitt. Aussehen: css/03-hero.css -->
+    <nav class="hero__index" aria-label="Hauptnavigation">
+        <a href="#about"><span class="hero__index-num">01</span><span class="hero__index-title">About</span></a>
+        <a href="#projekte"><span class="hero__index-num">02</span><span class="hero__index-title">Projekte</span></a>
+        <a href="#coding"><span class="hero__index-num">03</span><span class="hero__index-title">Coding</span></a>
+        <a href="#fotografie"><span class="hero__index-num">04</span><span class="hero__index-title">Fotografie</span></a>
+        <a href="#werdegang"><span class="hero__index-num">05</span><span class="hero__index-title">Werdegang</span></a>
+    </nav>
+</div>
+
+
+<!-- =============================================================
+     2. ABOUT – direkt nach dem Startbereich
+     Aussehen: css/06-about-werdegang.css
+     ============================================================= -->
+<section class="section" id="about" aria-labelledby="about-title">
+    <div class="section__inner">
+
+        <!-- Kennzeichnung links oben – wie bei den anderen Abschnitten -->
+        <span class="eyebrow about__eyebrow"><svg class="eyebrow__lotus" aria-hidden="true"><use href="#mini-lotus"/></svg>About</span>
+
+        <div class="about">
+
+        <div class="about__text">
+            <h2 class="section__title" id="about-title">Hallo, ich bin Michaela.</h2>
+            <p>Ich studiere Design of Digital Products in Hagenberg und gestalte digitale Produkte, die sich für Menschen richtig anfühlen.</p>
+            <p>Davor war ich acht Jahre im Sozialbereich tätig. Dort habe ich gelernt, genau hinzuhören und Bedürfnisse zu verstehen, die nicht laut ausgesprochen werden. Genau das bringe ich heute in meine Gestaltung mit.</p>
+            <p class="about__goal">Praktikum ab August 2027, möglich bis Ende Jänner 2028.</p>
+            <!-- Schneller Weg zum Lebenslauf (führt zum Werdegang) -->
+            <a class="btn about__cv" href="#werdegang">Zum Werdegang ›</a>
+
+            <!-- Foto im Kreis mit grafischen Formen, unter dem Text -->
+            <figure class="about__foto"><img src="assets/img/person/about-lotus-web.png" alt="Porträt von Michaela Pichler als leuchtende Mitte einer Lotusblüte" width="700" height="580" loading="lazy"></figure>
+
+        </div>
+
+        <!-- Rechte Spalte: zuerst die fachlichen Skills (Design, Code), dann Stärken und Sprachen -->
+        <div class="skills">
+            <div class="skills__group">
+                <h3 class="skills__title">UX &amp; Design</h3>
+                <ul class="skills__list">
+                    <li>User Research</li>
+                    <li>Usability-Tests</li>
+                    <li>Prototyping</li>
+                    <li>Figma</li>
+                    <li>Photoshop</li>
+                </ul>
+            </div>
+            <div class="skills__group">
+                <h3 class="skills__title">Code &amp; KI-Tools</h3>
+                <ul class="skills__list">
+                    <li>JavaScript</li>
+                    <li>TypeScript</li>
+                    <li>Python</li>
+                    <li>Java (Grundkenntnisse)</li>
+                    <li>Copilot Studio</li>
+                    <li>UiPath</li>
+                    <li>Claude</li>
+                    <li>ChatGPT</li>
+                </ul>
+            </div>
+            <div class="skills__group">
+                <h3 class="skills__title">Stärken</h3>
+                <ul class="skills__list">
+                    <li>Empathie</li>
+                    <li>Psychologisches Verständnis</li>
+                    <li>Reflexionsfähigkeit</li>
+                    <li>Konfliktfähigkeit</li>
+                </ul>
+            </div>
+            <div class="skills__group">
+                <h3 class="skills__title">Sprachen</h3>
+                <ul class="skills__list">
+                    <li>Deutsch (Muttersprache)</li>
+                    <li>Englisch (gute Kenntnisse)</li>
+                </ul>
+            </div>
+        </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- =============================================================
+     2b. EINBLICK: Screens aus allen Projekten auf einen Blick
+     Jedes Gerät öffnet beim Klick das passende Projekt (data-project-id).
+     Aussehen: css/04-projekte.css (.devices)
+     ============================================================= -->
+<section class="section einblick" id="einblick" aria-labelledby="einblick-title">
+    <div class="section__inner">
+        <header class="section__head">
+            <span class="eyebrow"><svg class="eyebrow__lotus" aria-hidden="true"><use href="#mini-lotus"/></svg>Einblick</span>
+            <h2 class="section__title" id="einblick-title">Screens auf einen Blick</h2>
+            <p class="section__lead">Ahoi Familienzeit: eine App, mit der Familien Events in Oberösterreich finden und buchen – und ein CMS, in dem Veranstalter ihre Events verwalten. Ein Übungsprojekt, das ich allein gestaltet und danach nach Apples Human Interface Guidelines überarbeitet habe – mit nativen iOS-Komponenten wie Tab-Leiste, Segmented Control, Listen und Apple Wallet.</p>
+        </header>
+        <!-- Ahoi Familienzeit: App für Familien-Events + CMS für Veranstalter -->
+        <div class="devices">
+            <div class="device device--phone device--tall">
+                <span class="device__frame"><img src="assets/img/projekte/ahoi-hig-start.jpg" alt="Ahoi Familienzeit: Startscreen „Gemeinsam was erleben – oder auch mal alleine.“" width="402" height="870" loading="lazy"></span>
+                <span class="device__cap">Ahoi · Start</span>
+            </div>
+            <div class="device device--phone device--tall">
+                <span class="device__frame"><img src="assets/img/projekte/ahoi-hig-home.jpg" alt="Ahoi Familienzeit: Entdecken mit Segmented Control „Mit Kind / Für mich“, Filtern und Tab-Leiste" width="402" height="870" loading="lazy"></span>
+                <span class="device__cap">Ahoi · Entdecken</span>
+            </div>
+            <div class="device device--laptop device--wide">
+                <span class="device__frame"><img src="assets/img/projekte/ahoi-hig-cms.jpg" alt="Ahoi Familienzeit: CMS für Veranstalter mit Events, Buchungen und Status" width="1400" height="875" loading="lazy"></span>
+                <span class="device__cap">Ahoi · CMS</span>
+            </div>
+            <div class="device device--phone device--tall">
+                <span class="device__frame"><img src="assets/img/projekte/ahoi-hig-detail.jpg" alt="Ahoi Familienzeit: Event-Details als iOS-Liste mit Datum, Ort, Infos und Wetter" width="402" height="870" loading="lazy"></span>
+                <span class="device__cap">Ahoi · Event</span>
+            </div>
+            <div class="device device--phone device--tall">
+                <span class="device__frame"><img src="assets/img/projekte/ahoi-hig-ticket.jpg" alt="Ahoi Familienzeit: Ticket mit QR-Code und „Zu Apple Wallet hinzufügen“" width="402" height="870" loading="lazy"></span>
+                <span class="device__cap">Ahoi · Ticket</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =============================================================
+     2. PROJEKTE
+     Die Karten werden aus js/daten/projekte.js erzeugt.
+     Aussehen: css/04-projekte.css
+     ============================================================= -->
+<section class="section" id="projekte" aria-labelledby="projekte-title">
+    <div class="section__inner">
+
+        <header class="section__head">
+            <span class="eyebrow"><svg class="eyebrow__lotus" aria-hidden="true"><use href="#mini-lotus"/></svg>Projekte</span>
+            <h2 class="section__title" id="projekte-title">Ausgewählte Arbeiten</h2>
+            <p class="section__lead">Ein Blick in Projekte, in denen ich Bedürfnisse verstanden und daraus klare Lösungen gebaut habe.</p>
+        </header>
+
+        <!-- Hier setzt ProjectView die großen Projekte ein -->
+        <div class="projects" id="project-list"></div>
+    </div>
+</section>
+
+<!-- =============================================================
+     2b. CODING: kleinere Programmier-Übungen aus dem Studium
+     Die Karten werden aus js/daten/projekte.js erzeugt (group: "coding").
+     Aussehen: css/04-projekte.css
+     ============================================================= -->
+<section class="section section--dark code" id="coding" aria-labelledby="coding-title">
+    <div class="section__inner">
+
+        <header class="section__head">
+            <span class="eyebrow"><svg class="eyebrow__lotus" aria-hidden="true"><use href="#mini-lotus"/></svg>Coding</span>
+            <h2 class="section__title" id="coding-title">Code, der funktioniert</h2>
+            <p class="section__lead">Mein Studienschwerpunkt ist Programmierung und Design. Diese kleinen Projekte habe ich mit HTML, CSS, JavaScript, Python und UiPath umgesetzt. Auch diese Website ist selbst programmiert: ohne Framework, mit der Tastatur bedienbar und mit Rücksicht auf die Einstellung „Bewegung reduzieren“.</p>
+        </header>
+
+        <!-- Hier setzt ProjectView die Coding-Übungen ein -->
+        <div class="code__grid" id="coding-list"></div>
+
+    </div>
+</section>
+
+
+
+<!-- =============================================================
+     3. FOTOGRAFIE: Dunkelkammer (Vorher/Nachher) und Galerie
+     Fotos und Aufnahmedaten: js/daten/fotografie.js
+     Aussehen: css/05-fotografie.css
+     ============================================================= -->
+<section class="section photo" id="fotografie" aria-labelledby="foto-title">
+    <div class="section__inner photo__inner">
+
+        <div class="photo__text">
+            <span class="eyebrow"><svg class="eyebrow__lotus" aria-hidden="true"><use href="#mini-lotus"/></svg>Fotografie</span>
+            <h2 class="section__title" id="foto-title">Vom Greenscreen zum Bild</h2>
+            <p>Fotografie ist für mich eine Möglichkeit, Emotionen, Details und besondere Augenblicke sichtbar zu machen. Im Fotografiekurs an der FH habe ich Porträts im Studio aufgenommen und anschließend bearbeitet: Hintergrund freigestellt, Licht und Farben angepasst, neue Szene gebaut.</p>
+            <p class="photo__hint"><span class="photo__dot" aria-hidden="true"></span><span id="photo-hint" aria-live="polite"></span></p>
+
+            <!-- Aufnahmedaten: die Werte mit id werden beim Fotowechsel ausgetauscht -->
+            <dl class="exif" aria-label="Aufnahmedaten">
+                <div><dt>Kamera</dt><dd>Canon EOS R6 Mark II</dd></div>
+                <div><dt>Blende</dt><dd id="exif-aperture">f/8</dd></div>
+                <div><dt>Belichtung</dt><dd id="exif-shutter">1/60 s</dd></div>
+                <div><dt>ISO</dt><dd id="exif-iso">6400</dd></div>
+                <div><dt>Brennweite</dt><dd id="exif-focal">27 mm</dd></div>
+                <div><dt>Ort</dt><dd>FH Hagenberg</dd></div>
+            </dl>
+        </div>
+
+        <div class="photo__stage">
+            <!-- Die Dunkelkammer: zwei übereinanderliegende Bilder -->
+            <button class="darkroom" id="darkroom" type="button" aria-pressed="false"
+                    aria-label="Vorher und nachher: Porträt vor dem Greenscreen und fertig bearbeitet in kühlem Schwarz-Weiß vor grauer Wand. Antippen wechselt die Ansicht.">
+                <img class="darkroom__img darkroom__before" src="assets/img/fotografie/paar-schwarzweiss-vorher.jpg" alt="" width="1440" height="960">
+                <img class="darkroom__img darkroom__after" src="assets/img/fotografie/paar-schwarzweiss-nachher.jpg" alt="" width="1440" height="960">
+                <span class="darkroom__glow" aria-hidden="true"></span>
+                <span class="darkroom__label" aria-hidden="true">
+                    <span class="darkroom__state darkroom__state--before">Vorher</span>
+                    <span class="darkroom__state darkroom__state--after">Nachher</span>
+                </span>
+            </button>
+            <!-- Hier setzt PhotoView die Auswahl-Knöpfe ein -->
+            <div class="photo__picker" id="photo-picker" role="group" aria-label="Foto auswählen"></div>
+        </div>
+    </div>
+
+    <!-- Hier setzt PhotoView die Galerie ein -->
+    <div class="section__inner gallery" id="gallery"></div>
+</section>
+
+
+
+
+
+<!-- =============================================================
+     5. WERDEGANG
+     Einträge: js/daten/werdegang.js · Aussehen: css/06-about-werdegang.css
+     ============================================================= -->
+<section class="section" id="werdegang" aria-labelledby="werdegang-title">
+    <div class="section__inner">
+
+        <header class="section__head">
+            <span class="eyebrow"><svg class="eyebrow__lotus" aria-hidden="true"><use href="#mini-lotus"/></svg>Werdegang</span>
+            <h2 class="section__title" id="werdegang-title">Vom Zuhören zum Gestalten</h2>
+            <p class="section__lead">Seit 2025 studiere ich Design of Digital Products. Davor habe ich acht Jahre mit Menschen gearbeitet. Das hilft mir heute, Bedürfnisse zu verstehen und daraus klare digitale Produkte zu machen.</p>
+        </header>
+
+        <!-- Hier setzt CvView die zwei Spalten ein -->
+        <div class="cv" id="cv-columns"></div>
+
+    </div>
+</section>
+
+
+<!-- =============================================================
+     6. KONTAKT + FOOTER
+     Aussehen: css/07-kontakt.css
+     ============================================================= -->
+<section class="section section--dark contact" id="kontakt" aria-labelledby="contact-title">
+    <div class="section__inner contact__inner">
+        <!-- Große Lotus, die unten wie eine Sonne aufgeht: weicher Schimmer + feine Kante,
+             in denselben Farben wie die Lotus im Startbereich und beim Foto. Reine Deko. -->
+        <svg class="sonne" viewBox="-460 -430 920 450" aria-hidden="true" focusable="false">
+            <defs>
+                <linearGradient id="sonne-verlauf" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-400"><stop offset="0" stop-color="#A8CDB5"/><stop offset=".5" stop-color="#F2C46B"/><stop offset="1" stop-color="#F3A6BC"/></linearGradient>
+                <filter id="sonne-weich" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="16"/></filter>
+                <filter id="sonne-glanz" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <g fill="url(#sonne-verlauf)" opacity=".3" filter="url(#sonne-weich)"><path transform="rotate(-84)" d="M0 0 C 80 -75, 60 -195, 0 -250 C -60 -195, -80 -75, 0 0Z"/><path transform="rotate(84)" d="M0 0 C 80 -75, 60 -195, 0 -250 C -60 -195, -80 -75, 0 0Z"/><path transform="rotate(-56)" d="M0 0 C 100 -99, 75 -257, 0 -330 C -75 -257, -100 -99, 0 0Z"/><path transform="rotate(56)" d="M0 0 C 100 -99, 75 -257, 0 -330 C -75 -257, -100 -99, 0 0Z"/><path transform="rotate(-28)" d="M0 0 C 108 -114, 81 -296, 0 -380 C -81 -296, -108 -114, 0 0Z"/><path transform="rotate(28)" d="M0 0 C 108 -114, 81 -296, 0 -380 C -81 -296, -108 -114, 0 0Z"/><path transform="rotate(0)" d="M0 0 C 108 -120, 81 -312, 0 -400 C -81 -312, -108 -120, 0 0Z"/></g>
+            <g fill="none" stroke="url(#sonne-verlauf)" stroke-width="1.6" opacity=".8" filter="url(#sonne-glanz)"><path transform="rotate(-84)" d="M0 0 C 80 -75, 60 -195, 0 -250 C -60 -195, -80 -75, 0 0Z"/><path transform="rotate(84)" d="M0 0 C 80 -75, 60 -195, 0 -250 C -60 -195, -80 -75, 0 0Z"/><path transform="rotate(-56)" d="M0 0 C 100 -99, 75 -257, 0 -330 C -75 -257, -100 -99, 0 0Z"/><path transform="rotate(56)" d="M0 0 C 100 -99, 75 -257, 0 -330 C -75 -257, -100 -99, 0 0Z"/><path transform="rotate(-28)" d="M0 0 C 108 -114, 81 -296, 0 -380 C -81 -296, -108 -114, 0 0Z"/><path transform="rotate(28)" d="M0 0 C 108 -114, 81 -296, 0 -380 C -81 -296, -108 -114, 0 0Z"/><path transform="rotate(0)" d="M0 0 C 108 -120, 81 -312, 0 -400 C -81 -312, -108 -120, 0 0Z"/></g>
+        </svg>
+
+        <h2 class="contact__kicker" id="contact-title">Lass uns gemeinsam etwas gestalten</h2>
+        <a class="contact__big" href="mailto:pichler_michaela@gmx.at">Schreib mir gerne <svg class="contact__smiley" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><circle cx="21" cy="22" r="3.6"/><circle cx="39" cy="22" r="3.6"/><path d="M14 35 C 20 49, 41 50, 47 33"/></svg></a>
+
+        <dl class="contact__infos">
+            <div><dt>E-Mail</dt><dd><a href="mailto:pichler_michaela@gmx.at">pichler_michaela@gmx.at</a></dd></div>
+            <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/michaela-pichler-81b194354/" target="_blank" rel="noopener">Profil ansehen <span aria-hidden="true">↗</span></a></dd></div>
+            <div><dt>Ort</dt><dd>Linz, Oberösterreich</dd></div>
+        </dl>
+    </div>
+
+    <footer class="site-footer">
+        <span class="site-footer__brand"><svg class="site-footer__logo" viewBox="0 0 88 56" aria-hidden="true" focusable="false"><g fill="#16382A"><circle cx="4" cy="4" r="3"/><circle cx="36" cy="4" r="3"/><circle cx="4" cy="12" r="3"/><circle cx="12" cy="12" r="3"/><circle cx="28" cy="12" r="3"/><circle cx="36" cy="12" r="3"/><circle cx="4" cy="20" r="3"/><circle cx="20" cy="20" r="3"/><circle cx="36" cy="20" r="3"/><circle cx="4" cy="28" r="3"/><circle cx="36" cy="28" r="3"/><circle cx="4" cy="36" r="3"/><circle cx="36" cy="36" r="3"/><circle cx="4" cy="44" r="3"/><circle cx="36" cy="44" r="3"/><circle cx="4" cy="52" r="3"/><circle cx="36" cy="52" r="3"/></g><g fill="#2F6B4F"><circle cx="60" cy="4" r="3"/><circle cx="68" cy="4" r="3"/><circle cx="76" cy="4" r="3"/><circle cx="60" cy="12" r="3"/><circle cx="84" cy="12" r="3"/><circle cx="60" cy="20" r="3"/><circle cx="84" cy="20" r="3"/><circle cx="60" cy="28" r="3"/><circle cx="68" cy="28" r="3"/><circle cx="76" cy="28" r="3"/><circle cx="60" cy="36" r="3"/><circle cx="60" cy="44" r="3"/><circle cx="60" cy="52" r="3"/></g></svg>© 2026 Michaela Pichler</span>
+        <a href="#">Nach oben <span aria-hidden="true">↑</span></a>
+    </footer>
+</section>
+
+
+<!-- =============================================================
+     DIALOG-FENSTER
+     Werden von JavaScript geöffnet und gefüllt.
+     Aussehen: css/08-dialoge.css
+     ============================================================= -->
+
+<!-- Detailansicht eines Projekts (Inhalt kommt aus js/daten/projekte.js) -->
+<dialog class="case" id="project-dialog" aria-labelledby="case-title">
+    <div class="case__inner">
+        <button class="case__close" type="button" aria-label="Schließen">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <div class="case__content"></div>
+    </div>
+</dialog>
+
+<!-- Vergrößerte Ansicht eines Galerie-Fotos -->
+<dialog class="lightbox" id="lightbox" aria-label="Foto vergrößert">
+    <button class="case__close lightbox__close" type="button" aria-label="Schließen">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <img class="lightbox__img" src="" alt="">
+    <p class="lightbox__cap"><span class="lightbox__title"></span><span class="lightbox__exif"></span></p>
+</dialog>
+
+</body>
+</html>
