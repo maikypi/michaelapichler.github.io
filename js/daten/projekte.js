@@ -36,6 +36,180 @@
 
 export const projects = [
   {
+    id: "keksfunkeln",
+    group: "main",
+    featured: true,
+    title: "Keksfunkeln",
+    year: "2026",
+    kind: "Teamprojekt zu zweit · App-Konzept",
+    badge: "In Arbeit",
+    teaser: "Eine App zum Weihnachtskekse-Backen: Rezepte aus dem Dorf und von Food-Blogs, ein Back-Modus Schritt für Schritt und ein Familien-Modus für das Backen mit Kindern. Dunkelrot, Gold und ein bisschen Glitzer.",
+    tags: [
+      "Personas",
+      "iOS & Android",
+      "UI-Design"
+    ],
+    image: {
+      src: "assets/img/projekte/keks-cover.jpg",
+      alt: "Drei Screens der App Keksfunkeln auf dunkelrotem Hintergrund mit Goldstaub: Rezept Linzer Augen, Entdecken mit Rezept des Tages und Startscreen mit Mama und Kind beim Backen.",
+      width: 1200,
+      height: 655,
+      position: "50% 30%"
+    },
+    detail: {
+      lead: "Keksfunkeln ist eine App für alle, die zu Weihnachten Kekse backen wollen – auch ohne viel Erfahrung. Die Rezepte kommen von Food-Blogs und Backstuben aus der Region, die mit der App zusammenarbeiten. Das Projekt gestalte ich gemeinsam mit einer Kollegin, es ist noch nicht fertig.",
+      facts: [
+        {
+          label: "Team",
+          value: "Zu zweit mit einer Kollegin"
+        },
+        {
+          label: "Stand",
+          value: "In Arbeit – erste Screens"
+        },
+        {
+          label: "Methoden",
+          value: "Personas, UI-Design mit nativen iOS-Komponenten"
+        },
+        {
+          label: "Plattform",
+          value: "iOS-App"
+        }
+      ],
+      blocks: [
+        {
+          type: "text",
+          title: "Für wen?",
+          paragraphs: [
+            "Wir haben uns zwei Personas überlegt: eine junge Studentin, die zum ersten Mal Kekse backt, und eine Mama, die gemeinsam mit ihren Kindern backen möchte. Dazu kommen die Blogs: Sie teilen ihre Rezepte und bekommen dafür Links zu Instagram, TikTok und ihrer Website."
+          ]
+        },
+        {
+          type: "screens",
+          variant: "world",
+          label: "iOS-Screens von Keksfunkeln, seitlich scrollbar",
+          caption: "iOS – nach Apple Human Interface Guidelines: Tab-Leiste, Segment-Umschalter, gruppierte Listen und Schalter. Seitlich scrollbar.",
+          images: [
+            { src: "assets/img/projekte/keks-ios-start.jpg", alt: "iOS: Startscreen mit Logo, Illustration von Mama und Kind beim Backen und Button Los geht's", width: 780, height: 1688 },
+            { src: "assets/img/projekte/keks-ios-entdecken.jpg", alt: "iOS: Entdecken: Suche, Kategorien, Rezept des Tages und leichte Rezepte", width: 780, height: 1688 },
+            { src: "assets/img/projekte/keks-ios-rezept.jpg", alt: "iOS: Rezept Linzer Augen mit Zutatenliste und Stückzahl", width: 780, height: 1688 },
+            { src: "assets/img/projekte/keks-ios-gruenderinnen.jpg", alt: "iOS: Über uns: Illustration der beiden Gründerinnen mit kurzem Text", width: 780, height: 1688 },
+            { src: "assets/img/projekte/keks-ios-backmodus.jpg", alt: "iOS: Back-Modus Schritt 4 von 5 mit Timer und Familien-Modus", width: 780, height: 1688 },
+            { src: "assets/img/projekte/keks-ios-blogger.jpg", alt: "iOS: Profil der Backstube mit Links und Rezepten", width: 780, height: 1688 },
+            { src: "assets/img/projekte/keks-ios-anmeldung.jpg", alt: "iOS: Anmeldung für Blogs mit Formular und Schaltern", width: 780, height: 1688 }
+          ]
+        },
+        {
+          type: "screens",
+          variant: "world",
+          label: "Android-Screens von Keksfunkeln, seitlich scrollbar",
+          caption: "Android – dieselben Screens nach Material Design: Navigationsleiste mit aktivem Feld, Material-Schalter, Statusleiste und Gesten-Leiste. Seitlich scrollbar.",
+          images: [
+            { src: "assets/img/projekte/keks-android-start.jpg", alt: "Android: Startscreen mit Logo, Illustration von Mama und Kind beim Backen und Button Los geht's", width: 780, height: 1688 },
+            { src: "assets/img/projekte/keks-android-entdecken.jpg", alt: "Android: Entdecken: Suche, Kategorien, Rezept des Tages und leichte Rezepte", width: 780, height: 1688 },
+            { src: "assets/img/projekte/keks-android-rezept.jpg", alt: "Android: Rezept Linzer Augen mit Zutatenliste und Stückzahl", width: 780, height: 1688 },
+            { src: "assets/img/projekte/keks-android-gruenderinnen.jpg", alt: "Android: Über uns: Illustration der beiden Gründerinnen mit kurzem Text", width: 780, height: 1688 },
+            { src: "assets/img/projekte/keks-android-backmodus.jpg", alt: "Android: Back-Modus Schritt 4 von 5 mit Timer und Familien-Modus", width: 780, height: 1688 },
+            { src: "assets/img/projekte/keks-android-blogger.jpg", alt: "Android: Profil der Backstube mit Links und Rezepten", width: 780, height: 1688 },
+            { src: "assets/img/projekte/keks-android-anmeldung.jpg", alt: "Android: Anmeldung für Blogs mit Formular und Schaltern", width: 780, height: 1688 }
+          ]
+        },
+        {
+          type: "figure",
+          image: {
+            src: "assets/img/projekte/keks-poster.jpg",
+            alt: "Werbeposter A3: Schriftzug Keksfunkeln, Überschrift Kekse wie aus dem Dorf, ein Handy mit der App vor einem verschneiten Dorf, links Omas Rezeptkarte für Vanillekipferl, rechts ein rosa Notizzettel mit Lebkuchen-Cookies, unten: Bald im App Store und bei Google Play, powered by Michaela & Carina",
+            width: 1191,
+            height: 1684,
+            maxWidth: 520,
+            link: true
+          },
+          caption: "Werbeposter (A3): Omas Rezeptkarte trifft den Notizzettel vom Food-Blog – genau das bringt die App zusammen."
+        },
+        {
+          type: "text",
+          title: "Gestaltung",
+          list: [
+            "Dunkelrot und Gold für Weihnachtsstimmung, helle Schrift auf dunklem Grund",
+            "Zwei Plattformen: iOS nach Apple HIG und Android nach Material Design",
+            "Familien-Modus: Schritte für Kinder sind markiert, den Ofen übernehmen die Erwachsenen"
+          ]
+        },
+        {
+          type: "note",
+          text: "Das Projekt ist noch in Arbeit. Die Screens werden weiter überarbeitet."
+        }
+      ]
+    }
+  },
+  {
+    id: "ahoi",
+    group: "main",
+    featured: true,
+    title: "Ahoi Familienzeit",
+    year: "2026",
+    kind: "Übungsprojekt · allein gestaltet",
+    badge: null,
+    teaser: "Eine App, mit der Familien Events in Oberösterreich finden und buchen – und ein CMS, in dem Veranstalter ihre Events verwalten. Überarbeitet nach Apples Human Interface Guidelines.",
+    tags: [
+      "iOS-Komponenten",
+      "App & CMS",
+      "Figma"
+    ],
+    image: {
+      src: "assets/img/projekte/ahoi-cover.jpg",
+      alt: "Drei Screens der App Ahoi Familienzeit auf dunkelblauem Hintergrund: Entdecken, Startscreen mit Weihnachtsmütze und Ticket mit QR-Code.",
+      width: 1200,
+      height: 655,
+      position: "50% 30%"
+    },
+    detail: {
+      lead: "Ahoi Familienzeit ist eine App für Familien in Oberösterreich: Events finden, Tickets buchen und gemeinsam etwas erleben – oder auch mal Zeit für sich. Dazu gehört ein CMS, in dem Veranstalter ihre Events verwalten. Ich habe das Projekt allein gestaltet und danach nach Apples Human Interface Guidelines überarbeitet.",
+      facts: [
+        { label: "Team", value: "Einzelarbeit" },
+        { label: "Umfang", value: "iOS-App und CMS für Veranstalter" },
+        { label: "Methoden", value: "UI-Design mit nativen iOS-Komponenten" },
+        { label: "Tool", value: "Figma" }
+      ],
+      blocks: [
+        {
+          type: "screens",
+          variant: "world",
+          label: "Screens von Ahoi Familienzeit, seitlich scrollbar",
+          caption: "Start · Entdecken · Event · Ticket – seitlich scrollbar.",
+          images: [
+            { src: "assets/img/projekte/ahoi-hig-start.jpg", alt: "Startscreen „Gemeinsam was erleben – oder auch mal alleine.“", width: 402, height: 870 },
+            { src: "assets/img/projekte/ahoi-hig-home.jpg", alt: "Entdecken mit Segmented Control „Mit Kind / Für mich“, Filtern und Tab-Leiste", width: 402, height: 870 },
+            { src: "assets/img/projekte/ahoi-hig-detail.jpg", alt: "Event-Details als iOS-Liste mit Datum, Ort, Infos und Wetter", width: 402, height: 870 },
+            { src: "assets/img/projekte/ahoi-hig-ticket.jpg", alt: "Ticket mit QR-Code und „Zu Apple Wallet hinzufügen“", width: 402, height: 870 }
+          ]
+        },
+        {
+          type: "figure",
+          image: {
+            src: "assets/img/projekte/ahoi-hig-cms.jpg",
+            alt: "CMS für Veranstalter mit Events, Buchungen und Status",
+            width: 1400,
+            height: 875,
+            maxWidth: 760
+          },
+          caption: "Das CMS für Veranstalter: Events anlegen, Buchungen sehen, Status verwalten."
+        },
+        {
+          type: "text",
+          title: "Nativ nach Apple HIG",
+          list: [
+            "Tab-Leiste mit vier Bereichen",
+            "Segmented Control „Mit Kind / Für mich“",
+            "Gruppierte Listen für Datum, Ort und Infos",
+            "„Zu Apple Wallet hinzufügen“ beim Ticket",
+            "Tippflächen mindestens 44 pt, Schrift nach HIG: 17 pt Text, 34 pt Titel"
+          ]
+        }
+      ]
+    }
+  },
+  {
     id: "fridgy",
     group: "main",
     featured: true,

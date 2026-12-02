@@ -24,60 +24,33 @@ export class HeroController {
     init() {
         const stage = this.view.stage;
 
-        // ----- Maus -----
-        // Sobald sich die Maus irgendwo auf der Seite bewegt, blüht die Lotusblüte auf –
-        // die Farbe steigt vom Blütenboden nach oben (siehe css/03-hero.css).
-        // Sie bleibt offen, solange die Maus im Fenster ist, und schließt sich,
-        // wenn die Maus das Browserfenster verlässt.
-        // „pointer“-Events gelten für Maus, Finger UND Stift gleichzeitig.
-        // event.pointerType verrät, was es war: "mouse", "touch" oder "pen".
-        document.addEventListener("pointermove", (event) => {
-            // Nur auf die Maus reagieren; Touch regeln die Funktionen weiter unten.
-            // „return“ beendet die Funktion sofort.
-            if (event.pointerType !== "mouse" || this.view.isBloom()) return;
-            this.view.setOrigin(event.clientX, event.clientY);
-            this.view.bloom();
-        });
-        document.documentElement.addEventListener("mouseleave", (event) => {
-            this.view.setOrigin(event.clientX, event.clientY);   // zieht sich zur Austrittsstelle zurück
-            this.view.unbloom();
-        });
+        const hero = stage.closest(".hero");
+        const showScreens = (on) => hero.classList.toggle("is-screens", on);
 
-        // ----- Touch / Stift -----
+        // ----- Start -----
+        // Die Lotusblüte färbt sich kurz nach dem Laden von selbst ein und bleibt farbig.
+        setTimeout(() => {
+            this.view.setOriginToCenter();
+            this.view.bloom();
+        }, 0);
+
+        // ----- Maus -----
+        // Fährt die Maus über die Blüte, wird sie blass und die drei Screens erscheinen.
+        // „pointer“-Events gelten für Maus, Finger UND Stift; pointerType verrät, was es war.
+        stage.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") showScreens(true); });
+        stage.addEventListener("pointerleave", (event) => { if (event.pointerType === "mouse") showScreens(false); });
+
+        // ----- Touch / Stift: Antippen schaltet zwischen Blüte und Screens um -----
         stage.addEventListener("pointerdown", (event) => this.onTouchStart(event));
         stage.addEventListener("pointermove", (event) => this.onTouchMove(event));
-        stage.addEventListener("pointerup", (event) => this.onTouchEnd(event));
+        stage.addEventListener("pointerup", (event) => {
+            if (this.onTouchEnd(event)) showScreens(!hero.classList.contains("is-screens"));
+        });
         stage.addEventListener("pointercancel", () => { this.touchStart = null; });
 
-        // Tippen außerhalb der Bühne setzt ebenfalls zurück
-        document.addEventListener("pointerdown", (event) => {
-            // Touch: Blüte bleibt offen (kein Zurücksetzen mehr)
-        });
-
-        // ----- Handy & Tablet (kein Mauszeiger) -----
-        // Auf Geräten ohne Maus (z. B. iPhone, iPad) gibt es keine Mausbewegung,
-        // die die Blüte öffnen könnte. Deshalb blüht sie dort kurz nach dem Laden
-        // von selbst auf – sonst sieht man weder Farbe noch Foto.
-        if (window.matchMedia("(hover: none)").matches) {
-            setTimeout(() => {
-                this.view.setOriginToCenter();
-                this.view.bloom();
-            }, 600);
-        }
-
         // ----- Tastatur -----
-        stage.addEventListener("focus", () => {
-            // :focus-visible ist nur aktiv, wenn man per Tastatur (Tab) hierher kommt,
-            // nicht beim Klicken mit der Maus.
-            if (stage.matches(":focus-visible")) {
-                this.view.setOriginToCenter();
-                this.view.bloom();
-            }
-        });
-        stage.addEventListener("blur", () => {
-            this.view.setOriginToCenter();
-            this.view.unbloom();
-        });
+        stage.addEventListener("focus", () => { if (stage.matches(":focus-visible")) showScreens(true); });
+        stage.addEventListener("blur", () => showScreens(false));
     }
 
     /* ---------- Touch: Antippen und Wischen unterscheiden ----------
@@ -88,11 +61,7 @@ export class HeroController {
      */
     onTouchStart(event) {
         if (event.pointerType === "mouse") return;
-        this.touchStart = { x: event.clientX, wasBloom: this.view.isBloom(), swiped: false };
-        if (!this.view.isBloom()) {
-            this.view.setOrigin(event.clientX, event.clientY);
-            this.view.bloom();
-        }
+        this.touchStart = { x: event.clientX, swiped: false };
     }
 
     onTouchMove(event) {
@@ -101,10 +70,11 @@ export class HeroController {
         if (Math.abs(event.clientX - this.touchStart.x) > this.SWIPE_DISTANCE) this.touchStart.swiped = true;
     }
 
+    // Gibt true zurück, wenn es ein Antippen war (kein Wischen)
     onTouchEnd(event) {
-        if (!this.touchStart || event.pointerType === "mouse") return;
-        // Tippen auf eine schon blühende Blüte (ohne Wischen) setzt zurück
-        // (Auf Touch-Geräten bleibt die Blüte offen, damit das Foto sichtbar bleibt.)
+        if (!this.touchStart || event.pointerType === "mouse") return false;
+        const tapped = !this.touchStart.swiped;
         this.touchStart = null;
+        return tapped;
     }
 }

@@ -121,8 +121,8 @@
 
             <!-- Drei Screens aus meinen Projekten: unsichtbar, wachsen beim Aufblühen aus der Blüte -->
             <figure class="portrait portrait--phones" aria-label="Screens aus meinen Projekten Mystic Care, Fridgy und Ahoi Familienzeit">
-                <span class="hp hp--1"><img src="assets/img/projekte/splash-mystic.jpg" alt="Mystic Care: Startbildschirm mit Logo" width="786" height="1704"></span>
-                <span class="hp hp--3"><img src="assets/img/projekte/splash-ahoi.jpg" alt="Ahoi Familienzeit: Startbildschirm mit Logo" width="786" height="1704"></span>
+                <span class="hp hp--1"><img src="assets/img/projekte/splash-ahoi.jpg" alt="Ahoi Familienzeit: Startbildschirm mit Logo" width="786" height="1704"></span>
+                <span class="hp hp--3"><img src="assets/img/projekte/splash-mystic.jpg" alt="Mystic Care: Startbildschirm mit Logo" width="786" height="1704"></span>
                 <span class="hp hp--2"><img src="assets/img/projekte/splash-fridgy.jpg" alt="Fridgy: Startbildschirm mit Logo" width="786" height="1704"></span>
             </figure>
 
@@ -175,7 +175,7 @@
             <a class="btn about__cv" href="#werdegang">Zum Werdegang ›</a>
 
             <!-- Foto im Kreis mit grafischen Formen, unter dem Text -->
-            <figure class="about__foto"><img src="assets/img/person/about-lotus-web.png" alt="Porträt von Michaela Pichler als leuchtende Mitte einer Lotusblüte" width="700" height="580" loading="lazy"></figure>
+            <figure class="about__foto"><img src="assets/img/person/about-collage-web.png" alt="Collage: Porträt von Michaela Pichler vor einem mintgrünen Kreis, mit Papierschnipseln, Lotus-Skizze und einem Screen aus Mystic Care" width="800" height="900" loading="lazy"></figure>
 
         </div>
 
@@ -229,7 +229,7 @@
 
 
 <!-- =============================================================
-     2b. EINBLICK: Screens aus allen Projekten auf einen Blick
+     2b. EINBLICK: Keksfunkeln auf einen Blick
      Jedes Gerät öffnet beim Klick das passende Projekt (data-project-id).
      Aussehen: css/04-projekte.css (.devices)
      ============================================================= -->
@@ -238,30 +238,30 @@
         <header class="section__head">
             <span class="eyebrow"><svg class="eyebrow__lotus" aria-hidden="true"><use href="#mini-lotus"/></svg>Einblick</span>
             <h2 class="section__title" id="einblick-title">Screens auf einen Blick</h2>
-            <p class="section__lead">Ahoi Familienzeit: eine App, mit der Familien Events in Oberösterreich finden und buchen – und ein CMS, in dem Veranstalter ihre Events verwalten. Ein Übungsprojekt, das ich allein gestaltet und danach nach Apples Human Interface Guidelines überarbeitet habe – mit nativen iOS-Komponenten wie Tab-Leiste, Segmented Control, Listen und Apple Wallet.</p>
+            <p class="section__lead">Keksfunkeln: eine App zum Weihnachtskekse-Backen mit Rezepten aus dem Dorf und von Food-Blogs. Gestaltet zu zweit mit einer Kollegin – für iOS nach Apple HIG und für Android nach Material Design.</p>
         </header>
-        <!-- Ahoi Familienzeit: App für Familien-Events + CMS für Veranstalter -->
+        <!-- Keksfunkeln: Klick öffnet das Projekt -->
         <div class="devices">
-            <div class="device device--phone device--tall">
-                <span class="device__frame"><img src="assets/img/projekte/ahoi-hig-start.jpg" alt="Ahoi Familienzeit: Startscreen „Gemeinsam was erleben – oder auch mal alleine.“" width="402" height="870" loading="lazy"></span>
-                <span class="device__cap">Ahoi · Start</span>
-            </div>
-            <div class="device device--phone device--tall">
-                <span class="device__frame"><img src="assets/img/projekte/ahoi-hig-home.jpg" alt="Ahoi Familienzeit: Entdecken mit Segmented Control „Mit Kind / Für mich“, Filtern und Tab-Leiste" width="402" height="870" loading="lazy"></span>
-                <span class="device__cap">Ahoi · Entdecken</span>
-            </div>
-            <div class="device device--laptop device--wide">
-                <span class="device__frame"><img src="assets/img/projekte/ahoi-hig-cms.jpg" alt="Ahoi Familienzeit: CMS für Veranstalter mit Events, Buchungen und Status" width="1400" height="875" loading="lazy"></span>
-                <span class="device__cap">Ahoi · CMS</span>
-            </div>
-            <div class="device device--phone device--tall">
-                <span class="device__frame"><img src="assets/img/projekte/ahoi-hig-detail.jpg" alt="Ahoi Familienzeit: Event-Details als iOS-Liste mit Datum, Ort, Infos und Wetter" width="402" height="870" loading="lazy"></span>
-                <span class="device__cap">Ahoi · Event</span>
-            </div>
-            <div class="device device--phone device--tall">
-                <span class="device__frame"><img src="assets/img/projekte/ahoi-hig-ticket.jpg" alt="Ahoi Familienzeit: Ticket mit QR-Code und „Zu Apple Wallet hinzufügen“" width="402" height="870" loading="lazy"></span>
-                <span class="device__cap">Ahoi · Ticket</span>
-            </div>
+            <a class="device device--phone device--tall" href="#projekte" data-project-id="keksfunkeln">
+                <span class="device__frame"><img src="assets/img/projekte/keks-ios-start.jpg" alt="Keksfunkeln: Startscreen mit Logo und Illustration von Mama und Kind beim Backen" width="780" height="1688" loading="lazy"></span>
+                <span class="device__cap">Keksfunkeln · Start</span>
+            </a>
+            <a class="device device--phone device--tall" href="#projekte" data-project-id="keksfunkeln">
+                <span class="device__frame"><img src="assets/img/projekte/keks-ios-entdecken.jpg" alt="Keksfunkeln: Entdecken mit Suche, Kategorien und Rezept des Tages" width="780" height="1688" loading="lazy"></span>
+                <span class="device__cap">Keksfunkeln · Entdecken</span>
+            </a>
+            <a class="device device--phone device--tall" href="#projekte" data-project-id="keksfunkeln">
+                <span class="device__frame"><img src="assets/img/projekte/keks-ios-rezept.jpg" alt="Keksfunkeln: Rezept Linzer Augen mit Zutatenliste" width="780" height="1688" loading="lazy"></span>
+                <span class="device__cap">Keksfunkeln · Rezept</span>
+            </a>
+            <a class="device device--phone device--tall" href="#projekte" data-project-id="keksfunkeln">
+                <span class="device__frame"><img src="assets/img/projekte/keks-ios-backmodus.jpg" alt="Keksfunkeln: Back-Modus mit Timer und Familien-Modus" width="780" height="1688" loading="lazy"></span>
+                <span class="device__cap">Keksfunkeln · Back-Modus</span>
+            </a>
+            <a class="device device--phone device--tall" href="#projekte" data-project-id="keksfunkeln">
+                <span class="device__frame"><img src="assets/img/projekte/keks-ios-blogger.jpg" alt="Keksfunkeln: Profil der Backstube mit Links und Rezepten" width="780" height="1688" loading="lazy"></span>
+                <span class="device__cap">Keksfunkeln · Blog-Profil</span>
+            </a>
         </div>
     </div>
 </section>
@@ -383,17 +383,8 @@
      ============================================================= -->
 <section class="section section--dark contact" id="kontakt" aria-labelledby="contact-title">
     <div class="section__inner contact__inner">
-        <!-- Große Lotus, die unten wie eine Sonne aufgeht: weicher Schimmer + feine Kante,
-             in denselben Farben wie die Lotus im Startbereich und beim Foto. Reine Deko. -->
-        <svg class="sonne" viewBox="-460 -430 920 450" aria-hidden="true" focusable="false">
-            <defs>
-                <linearGradient id="sonne-verlauf" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-400"><stop offset="0" stop-color="#A8CDB5"/><stop offset=".5" stop-color="#F2C46B"/><stop offset="1" stop-color="#F3A6BC"/></linearGradient>
-                <filter id="sonne-weich" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="16"/></filter>
-                <filter id="sonne-glanz" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-            </defs>
-            <g fill="url(#sonne-verlauf)" opacity=".3" filter="url(#sonne-weich)"><path transform="rotate(-84)" d="M0 0 C 80 -75, 60 -195, 0 -250 C -60 -195, -80 -75, 0 0Z"/><path transform="rotate(84)" d="M0 0 C 80 -75, 60 -195, 0 -250 C -60 -195, -80 -75, 0 0Z"/><path transform="rotate(-56)" d="M0 0 C 100 -99, 75 -257, 0 -330 C -75 -257, -100 -99, 0 0Z"/><path transform="rotate(56)" d="M0 0 C 100 -99, 75 -257, 0 -330 C -75 -257, -100 -99, 0 0Z"/><path transform="rotate(-28)" d="M0 0 C 108 -114, 81 -296, 0 -380 C -81 -296, -108 -114, 0 0Z"/><path transform="rotate(28)" d="M0 0 C 108 -114, 81 -296, 0 -380 C -81 -296, -108 -114, 0 0Z"/><path transform="rotate(0)" d="M0 0 C 108 -120, 81 -312, 0 -400 C -81 -312, -108 -120, 0 0Z"/></g>
-            <g fill="none" stroke="url(#sonne-verlauf)" stroke-width="1.6" opacity=".8" filter="url(#sonne-glanz)"><path transform="rotate(-84)" d="M0 0 C 80 -75, 60 -195, 0 -250 C -60 -195, -80 -75, 0 0Z"/><path transform="rotate(84)" d="M0 0 C 80 -75, 60 -195, 0 -250 C -60 -195, -80 -75, 0 0Z"/><path transform="rotate(-56)" d="M0 0 C 100 -99, 75 -257, 0 -330 C -75 -257, -100 -99, 0 0Z"/><path transform="rotate(56)" d="M0 0 C 100 -99, 75 -257, 0 -330 C -75 -257, -100 -99, 0 0Z"/><path transform="rotate(-28)" d="M0 0 C 108 -114, 81 -296, 0 -380 C -81 -296, -108 -114, 0 0Z"/><path transform="rotate(28)" d="M0 0 C 108 -114, 81 -296, 0 -380 C -81 -296, -108 -114, 0 0Z"/><path transform="rotate(0)" d="M0 0 C 108 -120, 81 -312, 0 -400 C -81 -312, -108 -120, 0 0Z"/></g>
-        </svg>
+        <!-- kleines Lotus-Zeichen über der Einladung -->
+        <svg class="contact__emblem" viewBox="-60 -62 120 66" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path transform="rotate(-62)" d="M0 0 C 16 -12, 12 -31, 0 -40 C -12 -31, -16 -12, 0 0Z"/><path transform="rotate(62)" d="M0 0 C 16 -12, 12 -31, 0 -40 C -12 -31, -16 -12, 0 0Z"/><path transform="rotate(-30)" d="M0 0 C 18 -15, 14 -40, 0 -52 C -14 -40, -18 -15, 0 0Z"/><path transform="rotate(30)" d="M0 0 C 18 -15, 14 -40, 0 -52 C -14 -40, -18 -15, 0 0Z"/><path d="M0 0 C 18 -17, 14 -45, 0 -58 C -14 -45, -18 -17, 0 0Z"/></g></svg>
 
         <h2 class="contact__kicker" id="contact-title">Lass uns gemeinsam etwas gestalten</h2>
         <a class="contact__big" href="mailto:pichler_michaela@gmx.at">Schreib mir gerne <svg class="contact__smiley" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><circle cx="21" cy="22" r="3.6"/><circle cx="39" cy="22" r="3.6"/><path d="M14 35 C 20 49, 41 50, 47 33"/></svg></a>
@@ -404,6 +395,8 @@
             <div><dt>Ort</dt><dd>Linz, Oberösterreich</dd></div>
         </dl>
     </div>
+
+    <img class="garten" src="assets/img/deko/lotus-garten.svg" alt="" aria-hidden="true" width="1440" height="380" loading="eager" decoding="sync">
 
     <footer class="site-footer">
         <span class="site-footer__brand"><svg class="site-footer__logo" viewBox="0 0 88 56" aria-hidden="true" focusable="false"><g fill="#16382A"><circle cx="4" cy="4" r="3"/><circle cx="36" cy="4" r="3"/><circle cx="4" cy="12" r="3"/><circle cx="12" cy="12" r="3"/><circle cx="28" cy="12" r="3"/><circle cx="36" cy="12" r="3"/><circle cx="4" cy="20" r="3"/><circle cx="20" cy="20" r="3"/><circle cx="36" cy="20" r="3"/><circle cx="4" cy="28" r="3"/><circle cx="36" cy="28" r="3"/><circle cx="4" cy="36" r="3"/><circle cx="36" cy="36" r="3"/><circle cx="4" cy="44" r="3"/><circle cx="36" cy="44" r="3"/><circle cx="4" cy="52" r="3"/><circle cx="36" cy="52" r="3"/></g><g fill="#2F6B4F"><circle cx="60" cy="4" r="3"/><circle cx="68" cy="4" r="3"/><circle cx="76" cy="4" r="3"/><circle cx="60" cy="12" r="3"/><circle cx="84" cy="12" r="3"/><circle cx="60" cy="20" r="3"/><circle cx="84" cy="20" r="3"/><circle cx="60" cy="28" r="3"/><circle cx="68" cy="28" r="3"/><circle cx="76" cy="28" r="3"/><circle cx="60" cy="36" r="3"/><circle cx="60" cy="44" r="3"/><circle cx="60" cy="52" r="3"/></g></svg>© 2026 Michaela Pichler</span>

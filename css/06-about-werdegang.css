@@ -75,3 +75,5 @@
 @media (max-width: 1000px) {
     .about__foto { grid-row: auto; grid-column: auto; justify-self: auto; max-width: 320px; }
 }
+/* Collage-Foto: etwas breiter, damit Etiketten und Schnipsel lesbar bleiben */
+.about__foto { width: min(100%, 440px); }

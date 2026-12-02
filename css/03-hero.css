@@ -144,7 +144,8 @@
         --petal-3 var(--deepen-time) var(--ease-soft),
         --petal-4 var(--deepen-time) var(--ease-soft),
         --petal-5 var(--deepen-time) var(--ease-soft),
-        transform var(--bloom-time)  var(--ease);
+        transform var(--bloom-time)  var(--ease),
+        opacity .6s var(--ease);
 }
 .hero.is-bloom .lotus--color {
     --reveal: 1150px;   /* gerade weit genug bis in die oberste Spitze – so steigt die Farbe gleichmäßig */
@@ -352,3 +353,16 @@
 .hero.is-bloom .stage::before { opacity: .35; }
 @keyframes bluete-atmen { 0%, 100% { scale: .92; opacity: .75; } 50% { scale: 1.04; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .stage::before { animation: none; } }
+
+/* ---------- Blüte farbig, beim Drüberfahren: Blüte blass, Screens erscheinen ---------- */
+.hero .stage > .portrait--phones {
+    opacity: 0; translate: -50% 24px; clip-path: inset(100% -120px -120px -120px);
+    transition: opacity .5s var(--ease), translate .7s var(--ease), clip-path 1s var(--ease-soft);
+}
+.hero.is-screens .stage > .portrait--phones { opacity: 1; translate: -50% 0; clip-path: inset(-120px -120px -120px -120px); }
+.hero .stage > .sparkles { transition: opacity .6s var(--ease); }
+.hero .stage > .lotus--line { transition: stroke-opacity var(--bloom-time) var(--ease), filter var(--bloom-time) var(--ease), transform var(--bloom-time) var(--ease), opacity .6s var(--ease); }
+.hero.is-screens .stage > .lotus { opacity: .22; }
+.hero.is-screens .stage > .sparkles { opacity: .3; }
+.stage { cursor: pointer; }
+

@@ -129,3 +129,22 @@
     width: min(900px, 160vw);
     background: radial-gradient(circle, rgba(242,196,107,.20) 0%, rgba(168,205,181,.10) 40%, transparent 68%);
 }
+/* „Schreib mir gerne“ kleiner – ruhiger, passt zu den übrigen Überschriften */
+.contact__big { font-size: clamp(34px, 4.6vw, 68px); border-bottom-width: 2px; padding-bottom: 8px; }
+@media (max-width: 760px) { .contact__big { font-size: min(8.4vw, 40px); } }
+/* =============================================================
+ * LOTUSGARTEN (flacher Illustrationsstil) statt leuchtender Einzel-Lotus
+ * ============================================================= */
+.contact .contact__inner { padding-bottom: clamp(28px, 4vw, 56px); }
+.contact__emblem { width: 54px; height: auto; color: #F2C46B; margin: 0 0 18px; }
+.garten { position: relative; z-index: 1; display: block; width: 100%; height: clamp(190px, 26vw, 380px); object-fit: cover; object-position: center bottom; margin-top: clamp(8px, 2vw, 24px); }
+.section--dark.contact::before { bottom: -120px; }
+.site-footer { background: #16382A; margin-top: 0; }
+.contact .site-footer { padding-top: 22px; border-top: none; }
+/* Garten randlos über die ganze Breite, Fußzeile ohne eigenen Kasten */
+.section--dark.contact { overflow-x: clip; }
+.garten { width: 100vw; max-width: none; margin-left: calc(50% - 50vw); margin-top: 0; }
+.site-footer { background: transparent; }
+.contact .contact__inner { padding-bottom: 0; }
+/* Blumenwiese und Lotus-Zeichen sind sofort sichtbar – keine Einblendung, kein Hover */
+.garten, .contact__emblem { opacity: 1 !important; transform: none !important; transition: none !important; animation: none !important; }
