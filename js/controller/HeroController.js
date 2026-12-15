@@ -22,11 +22,6 @@ export class HeroController {
 
     /** Alle Ereignisse („Events“) anmelden */
     init() {
-        const stage = this.view.stage;
-
-        const hero = stage.closest(".hero");
-        const showScreens = (on) => hero.classList.toggle("is-screens", on);
-
         // ----- Start -----
         // Die Lotusblüte färbt sich kurz nach dem Laden von selbst ein und bleibt farbig.
         setTimeout(() => {
@@ -34,23 +29,30 @@ export class HeroController {
             this.view.bloom();
         }, 0);
 
-        // ----- Maus -----
-        // Fährt die Maus über die Blüte, wird sie blass und die drei Screens erscheinen.
-        // „pointer“-Events gelten für Maus, Finger UND Stift; pointerType verrät, was es war.
-        stage.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") showScreens(true); });
-        stage.addEventListener("pointerleave", (event) => { if (event.pointerType === "mouse") showScreens(false); });
+        // Nach dem Aufblühen färbt sich „Portfolio“ bunt und die Blüte wird dezent.
+        this.autoFade = setTimeout(() => this.view.hero.classList.add("is-faded"), 3200);
 
-        // ----- Touch / Stift: Antippen schaltet zwischen Blüte und Screens um -----
+        // ----- Hover -----
+        // Fährt die Maus über die Blüte (oder über „Portfolio“), verblasst die Blüte
+        // und der Schriftzug „Portfolio“ bekommt ihre Farben.
+        const stage = this.view.stage;
+        const hero = stage.closest(".hero");
+        const title = hero.querySelector(".hero__portfolio");
+        // Danach umgekehrt: Maus über der Blüte → Blüte wieder farbig, „Portfolio“ weiß.
+        const fade = (on) => { clearTimeout(this.autoFade); hero.classList.toggle("is-faded", !on); };
+        for (const el of [stage, title]) {
+            if (!el) continue;
+            el.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") fade(true); });
+            el.addEventListener("pointerleave", (event) => { if (event.pointerType === "mouse") fade(false); });
+        }
+
+        // ----- Touch: Antippen schaltet um -----
         stage.addEventListener("pointerdown", (event) => this.onTouchStart(event));
         stage.addEventListener("pointermove", (event) => this.onTouchMove(event));
         stage.addEventListener("pointerup", (event) => {
-            if (this.onTouchEnd(event)) showScreens(!hero.classList.contains("is-screens"));
+            if (this.onTouchEnd(event)) fade(!hero.classList.contains("is-faded"));
         });
         stage.addEventListener("pointercancel", () => { this.touchStart = null; });
-
-        // ----- Tastatur -----
-        stage.addEventListener("focus", () => { if (stage.matches(":focus-visible")) showScreens(true); });
-        stage.addEventListener("blur", () => showScreens(false));
     }
 
     /* ---------- Touch: Antippen und Wischen unterscheiden ----------

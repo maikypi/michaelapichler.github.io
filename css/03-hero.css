@@ -366,3 +366,45 @@
 .hero.is-screens .stage > .sparkles { opacity: .3; }
 .stage { cursor: pointer; }
 
+
+/* Großer Titel „PORTFOLIO“ unter der Blüte */
+.hero__portfolio {
+    margin: 0; font-family: var(--font-dots); font-weight: 600; text-transform: uppercase;
+    font-size: clamp(40px, 7.2vw, 104px); line-height: 1; letter-spacing: .22em; margin-right: -.22em;
+    color: #F5EFE5; text-shadow: 0 2px 18px rgba(22, 56, 42, .9);
+}
+.hero__portfolio::first-letter { color: #A8CDB5; }
+.stage { cursor: default; }
+
+/* Hover: Blüte verblasst, „Portfolio“ bekommt die Lotusfarben */
+.hero .stage > .lotus { transition: opacity .6s ease; }
+.hero.is-faded .stage > .lotus { opacity: .22; }
+.hero.is-faded .stage .sparkle { opacity: .3; }
+.hero .stage, .hero__portfolio { cursor: pointer; }
+.hero__portfolio {
+    background: linear-gradient(90deg, #F3A6BC 0%, #E9967A 30%, #F2C46B 60%, #A8CDB5 100%);
+    -webkit-background-clip: text; background-clip: text;
+    transition: color .6s ease, text-shadow .6s ease, transform .6s ease;
+}
+.hero__portfolio::first-letter { transition: color .6s ease; }
+.hero.is-faded .hero__portfolio,
+.hero.is-faded .hero__portfolio::first-letter { color: transparent; text-shadow: none; }
+.hero.is-faded .hero__portfolio { transform: scale(1.04); }
+@media (prefers-reduced-motion: reduce) { .hero__portfolio, .hero .stage > .lotus { transition: none; } }
+
+/* „Portfolio“ liegt vor der Blüte */
+.stage > .hero__portfolio {
+    position: absolute; z-index: 4; left: 50%; top: 42%; translate: -50% -50%;
+    white-space: nowrap; pointer-events: none;
+    text-shadow: 0 2px 4px rgba(22, 56, 42, .55), 0 4px 28px rgba(22, 56, 42, .85);
+}
+.stage > .hero__portfolio { font-size: clamp(34px, 5.4vw, 80px); letter-spacing: .2em; margin-right: -.2em; }
+/* Größe wächst mit der Blüte mit (nicht mit dem Fenster) */
+.stage { container-type: inline-size; }
+.stage > .hero__portfolio { font-size: 25cqw; }
+.stage > .hero__portfolio { top: 19%; }
+@media (max-width: 600px) { .stage > .hero__portfolio { font-size: 15.5cqw; top: 30%; } }
+/* Größer, langsamer Farbwechsel */
+.stage > .hero__portfolio { font-size: 30cqw; top: 17%; }
+.hero__portfolio, .hero__portfolio::first-letter, .hero .stage > .lotus { transition-duration: 1.4s; }
+@media (max-width: 600px) { .stage > .hero__portfolio { font-size: 17cqw; top: 28%; } }
