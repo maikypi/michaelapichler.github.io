@@ -14,18 +14,18 @@
 
 // „import“ holt eine Klasse aus einer anderen Datei.
 // Die andere Datei muss sie dafür mit „export“ freigeben.
-import { ProjectModel } from "./model/ProjectModel.js";
-import { PhotoModel } from "./model/PhotoModel.js";
-import { CvModel } from "./model/CvModel.js";
+import { ProjectModel } from "./model/ProjectModel.js?v=20261215";
+import { PhotoModel } from "./model/PhotoModel.js?v=20261215";
+import { CvModel } from "./model/CvModel.js?v=20261215";
 
-import { HeroView } from "./view/HeroView.js";
-import { ProjectView } from "./view/ProjectView.js";
-import { PhotoView } from "./view/PhotoView.js";
-import { CvView } from "./view/CvView.js";
+import { HeroView } from "./view/HeroView.js?v=20261215";
+import { ProjectView } from "./view/ProjectView.js?v=20261215";
+import { PhotoView } from "./view/PhotoView.js?v=20261215";
+import { CvView } from "./view/CvView.js?v=20261215";
 
-import { HeroController } from "./controller/HeroController.js";
-import { ProjectController } from "./controller/ProjectController.js";
-import { PhotoController } from "./controller/PhotoController.js";
+import { HeroController } from "./controller/HeroController.js?v=20261215";
+import { ProjectController } from "./controller/ProjectController.js?v=20261215";
+import { PhotoController } from "./controller/PhotoController.js?v=20261215";
 
 // 1. Lotusblüte im Startbereich (braucht keine Daten, nur View + Controller)
 // „new“ erzeugt ein Objekt aus einer Klasse (wie ein Bauplan → fertiges Haus).

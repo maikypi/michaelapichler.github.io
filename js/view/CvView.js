@@ -5,7 +5,7 @@
  * als Zeitleiste auf.
  */
 
-import { escapeHtml } from "./helpers.js";
+import { escapeHtml } from "./helpers.js?v=20261215";
 
 export class CvView {
 

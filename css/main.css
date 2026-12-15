@@ -8,13 +8,13 @@
  * Farben ändern?  →  nur 01-variablen.css bearbeiten.
  */
 
-@import url("00-schriften.css");     /* Schriften aus assets/fonts */
-@import url("01-variablen.css");     /* Farben, Schriften, Zeiten */
-@import url("02-basis.css");         /* Grundlagen: Seite, Buttons, Abschnitte */
-@import url("03-hero.css");          /* Startbereich mit Lotusblüte */
-@import url("04-projekte.css");      /* Projektkarten und Coding-Übungen */
-@import url("05-fotografie.css");    /* Dunkelkammer und Galerie */
-@import url("06-about-werdegang.css");
-@import url("07-kontakt.css");       /* Kontakt und Footer */
-@import url("08-dialoge.css");       /* Detailansicht und Lightbox */
-@import url("09-responsive.css");    /* Anpassungen für Tablet und Handy */
+@import url("00-schriften.css?v=20261215");     /* Schriften aus assets/fonts */
+@import url("01-variablen.css?v=20261215");     /* Farben, Schriften, Zeiten */
+@import url("02-basis.css?v=20261215");         /* Grundlagen: Seite, Buttons, Abschnitte */
+@import url("03-hero.css?v=20261215");          /* Startbereich mit Lotusblüte */
+@import url("04-projekte.css?v=20261215");      /* Projektkarten und Coding-Übungen */
+@import url("05-fotografie.css?v=20261215");    /* Dunkelkammer und Galerie */
+@import url("06-about-werdegang.css?v=20261215");
+@import url("07-kontakt.css?v=20261215");       /* Kontakt und Footer */
+@import url("08-dialoge.css?v=20261215");       /* Detailansicht und Lightbox */
+@import url("09-responsive.css?v=20261215");    /* Anpassungen für Tablet und Handy */
