@@ -86,7 +86,7 @@
     font-family: var(--font-display); font-size: clamp(17px, 1.5vw, 21px); line-height: 1.35; color: var(--text);
     text-shadow: 0 0 12px var(--cream), 0 0 4px var(--cream);
 }
-.hero__avail b { margin-left: .25em; font-family: var(--font-body); font-weight: 700; letter-spacing: 0; color: var(--primary); }
+.hero__avail b { margin-left: 0; font-family: var(--font-body); font-weight: 700; letter-spacing: 0; color: var(--primary); }
 /* „UI & UX Design“ in der Mono-Schrift – ruhig, damit die Blüte das Hauptelement bleibt */
 .hero__mono {
     font-family: var(--font-dots); font-weight: 800; letter-spacing: 1px;

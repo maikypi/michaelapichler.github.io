@@ -137,3 +137,7 @@ html.dialog-open { overflow: hidden; }
 .section--dark .brand__logo { filter: brightness(0) invert(.92) sepia(.2); }
 .section--dark.contact::before { background: radial-gradient(circle, rgba(168, 205, 181, .16) 0%, rgba(168, 205, 181, .05) 45%, transparent 70%); }
 .section--dark g[fill="#16382A"] { fill: #F5EFE5; }
+
+/* Einheitliche Abstände: zwischen zwei hellen Abschnitten nur einmal Luft
+   (gleich viel wie zwischen Startseite und About) */
+.section:not(.section--dark) + .section:not(.section--dark) { padding-top: 0; }
