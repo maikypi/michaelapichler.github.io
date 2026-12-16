@@ -408,3 +408,244 @@
 .stage > .hero__portfolio { font-size: 30cqw; top: 17%; }
 .hero__portfolio, .hero__portfolio::first-letter, .hero .stage > .lotus { transition-duration: 1.4s; }
 @media (max-width: 600px) { .stage > .hero__portfolio { font-size: 17cqw; top: 28%; } }
+
+/* ---------- Titelseite: PORTFOLIO als Mittelpunkt ----------
+ * Die Lotus bleibt groß im Hintergrund, tritt nach dem Aufleuchten aber zurück.
+ * PORTFOLIO steht genau in der Mitte der Blüte, darüber klein der Name,
+ * darunter Praktikumszeile und Kontakt-Button. */
+.hero .code-lines { display: none; }
+.stage > .lotus { inset: -45% -55% -52%; width: 210%; height: 197%; }   /* größere Blüte */
+.hero.is-faded .stage > .lotus { opacity: .16; }
+.stage > .hero__portfolio { font-size: 44cqw; top: 50%; letter-spacing: .12em; margin-right: -.12em; }
+.hero__name {
+    position: absolute; z-index: 4; left: 50%; top: calc(50% - 30cqw); translate: -50% -50%; margin: 0;
+    font-family: var(--font-dots); font-size: clamp(12px, 1.1vw, 16px); letter-spacing: .32em; text-transform: uppercase;
+    color: #A8CDB5; white-space: nowrap; pointer-events: none;
+}
+.hero__intro .hero__contact { position: static; translate: none; align-self: center; margin-top: 6px; }
+.hero__main .hero__intro { margin-top: calc(var(--stage-w) * .3); }
+@media (max-width: 600px) {
+    .stage > .hero__portfolio { font-size: 26cqw; top: 50%; }
+    .hero__name { top: calc(50% - 20cqw); }
+    .hero__main .hero__intro { margin-top: 40px; }
+}
+/* Ohne Praktikumszeile: Kontakt-Button direkt unter der Blüte */
+.hero__main .hero__intro { margin-top: calc(var(--stage-w) * .42); }
+
+/* ---------- Variante D: die Lotus wird zum „O“ in PORTFOLIO ----------
+ * Ein goldener Ring mit der kleinen Lotusblüte ersetzt das erste O.
+ * Die große Blüte bleibt im Hintergrund. */
+.stage > .hero__portfolio { display: flex; align-items: center; }
+.hero__portfolio::first-letter { color: inherit; }
+.hero__portfolio > span:first-child { color: #A8CDB5; transition: color 1.4s ease; }
+.hero.is-faded .hero__portfolio > span:first-child { color: transparent; }
+.hero__o {
+    position: relative; flex: none; display: inline-block;
+    width: .86em; height: .86em; margin: 0 .14em 0 .02em; border-radius: 50%;
+    border: .035em solid #F2C46B;
+    background: radial-gradient(circle at 50% 58%, rgba(243, 166, 188, .38), rgba(22, 56, 42, .92) 70%);
+    box-shadow: 0 0 .3em rgba(243, 166, 188, .35);
+    -webkit-text-fill-color: initial;
+}
+.hero__o img { position: absolute; left: 50%; top: 50%; width: 76%; translate: -50% -52%; }
+/* Lotus-Ring auf dem zweiten O: liegt auf der Mittelachse der großen Blüte */
+.hero__portfolio > span:first-child { color: inherit; }
+.hero__portfolio > span:first-child::first-letter { color: #A8CDB5; }
+.hero.is-faded .hero__portfolio > span:first-child::first-letter { color: transparent; }
+.hero__o { margin: 0 .1em 0 .04em; }
+/* Ring genau auf die Achse der Blüte schieben: das Wort leicht nach links versetzen */
+.stage > .hero__portfolio { translate: calc(-50% - .42em) -50%; top: 54%; }
+.hero__name { top: calc(54% - 30cqw); }
+.hero__main .hero__intro { margin-top: calc(var(--stage-w) * .3); }
+@media (max-width: 600px) { .hero__name { top: calc(54% - 20cqw); } }
+.stage > .hero__portfolio { translate: calc(-50% - .72em) -50%; }
+@media (max-width: 600px) { .stage > .hero__portfolio { translate: -50% -50%; } }
+/* Schriftgröße auch an der Fensterbreite begrenzen, damit nichts über den Rand ragt */
+@media (min-width: 601px) { .stage > .hero__portfolio { font-size: min(44cqw, 9.2vw); } }
+
+/* ---------- Lotus-O: immer nur eine Blume im Vordergrund ----------
+ * Große Blüte farbig → normales O.
+ * Große Blüte verblasst → das O wird zum goldenen Ring mit kleiner Lotus. */
+.stage > .hero__portfolio { translate: -50% -50%; }
+.hero__o { margin: 0 .04em; width: .8em; height: .8em; display: inline-flex; align-items: center; justify-content: center;
+    border-color: transparent; background: transparent; box-shadow: none;
+    transition: border-color 1.4s ease, background 1.4s ease, box-shadow 1.4s ease; }
+.hero__o-letter { line-height: 1; transition: opacity 1.4s ease; }
+.hero__o img { opacity: 0; transform: scale(.6); transition: opacity 1.4s ease, transform 1.4s ease; }
+.hero.is-faded .hero__o {
+    border-color: #F2C46B;
+    background: radial-gradient(circle at 50% 58%, rgba(243, 166, 188, .38), rgba(22, 56, 42, .92) 70%);
+    box-shadow: 0 0 .3em rgba(243, 166, 188, .35);
+}
+.hero.is-faded .hero__o-letter { opacity: 0; }
+.hero.is-faded .hero__o img { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .hero__o, .hero__o-letter, .hero__o img { transition: none; } }
+.hero__o-letter { transition: opacity .8s ease, visibility 0s linear 0s; }
+.hero.is-faded .hero__o-letter { visibility: hidden; transition: opacity .8s ease, visibility 0s linear .8s; }
+
+/* ---------- Übergang der Schrift: Farbe fließt von links nach rechts ein ----------
+ * Statt dass die helle Schrift „durchsichtig“ wird, liegt ein breiter Verlauf
+ * hinter dem Wort: rechts Creme, links die Farben. Beim Wechsel wandert er nach rechts,
+ * die Farbe fließt also wie Tinte durch PORTFOLIO. Rückwärts genauso. */
+.hero .hero__portfolio,
+.hero.is-faded .hero__portfolio {
+    color: transparent; -webkit-text-fill-color: transparent; text-shadow: none; transform: none;
+    background-image: linear-gradient(90deg, #F3A6BC 0%, #E9967A 12%, #F2C46B 24%, #A8CDB5 40%, #F5EFE5 52%, #F5EFE5 100%);
+    background-size: 250% 100%; background-repeat: no-repeat;
+    -webkit-background-clip: text; background-clip: text;
+    background-position: 100% 0;
+    filter: drop-shadow(0 2px 14px rgba(22, 56, 42, .85));
+    transition: background-position 1.8s cubic-bezier(.65, 0, .35, 1), filter 1.8s ease;
+}
+.hero.is-faded .hero__portfolio { background-position: 0 0; filter: drop-shadow(0 0 0 rgba(22, 56, 42, 0)); }
+.hero .hero__portfolio::first-letter,
+.hero .hero__portfolio > span:first-child,
+.hero .hero__portfolio > span:first-child::first-letter { color: transparent; }
+@media (prefers-reduced-motion: reduce) { .hero .hero__portfolio { transition: none; } }
+/* Feste Farben unten, eine weiche Creme-Schicht darüber wandert nach rechts weg */
+.hero .hero__portfolio,
+.hero.is-faded .hero__portfolio {
+    background-image:
+        linear-gradient(90deg, rgba(245, 239, 229, 0) 0%, rgba(245, 239, 229, 0) 40%, #F5EFE5 50%, #F5EFE5 100%),
+        linear-gradient(90deg, #F3A6BC 0%, #E9967A 30%, #F2C46B 60%, #A8CDB5 100%);
+    background-size: 250% 100%, 100% 100%;
+    background-position: 100% 0, 0 0;
+}
+.hero.is-faded .hero__portfolio { background-position: 0 0, 0 0; }
+/* Das O schrumpft in die Lotus hinein (und wächst beim Zurückwechseln wieder heraus) */
+.hero .hero__o-letter, .hero.is-faded .hero__o-letter { visibility: visible; opacity: 1; font-size: 1em; transition: font-size .7s ease; }
+.hero.is-faded .hero__o-letter { font-size: 0; }
+.hero__o img { transition: opacity 1s ease .35s, transform 1s ease .35s; }
+
+/* ---------- Kontakt auf der Titelseite: Textlink mit goldener Linie ---------- */
+.hero__intro .hero__contact--link,
+.hero.is-bloom .hero__intro .hero__contact--link {
+    display: inline-flex; align-items: center; gap: .6em; min-height: 0;
+    padding: 0 0 7px; background: transparent; border: 0; border-bottom: 2px solid #F2C46B; border-radius: 0; box-shadow: none;
+    font-family: var(--font-dots); font-size: 15px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase;
+    color: #F5EFE5; text-decoration: none; transition: color .25s ease, border-color .25s ease;
+}
+.hero__contact-arrow { display: inline-block; transition: transform .25s ease; }
+.hero__intro .hero__contact--link:hover,
+.hero__intro .hero__contact--link:focus-visible { color: #F2C46B; border-color: #F3A6BC; background: transparent; }
+.hero__intro .hero__contact--link:hover .hero__contact-arrow,
+.hero__intro .hero__contact--link:focus-visible .hero__contact-arrow { transform: translateX(4px); }
+/* Sechs Bereiche in der Leiste (inkl. Kontakt) */
+.hero__index { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+/* Name über PORTFOLIO: größer, heller, mit Schatten – gut lesbar auch über der farbigen Blüte */
+.hero__name {
+    font-size: clamp(15px, 1.5vw, 22px); font-weight: 500; letter-spacing: .26em; color: #F5EFE5;
+    text-shadow: 0 1px 2px rgba(22, 56, 42, .9), 0 2px 14px rgba(22, 56, 42, .85);
+    top: calc(54% - 33cqw);
+}
+@media (max-width: 600px) { .hero__name { font-size: 14px; letter-spacing: .22em; top: calc(54% - 22cqw); } }
+
+/* ---------- Mitscrollende Leiste ----------
+ * Schmal, dunkelgrün, leicht durchscheinend. Gleitet von oben herein,
+ * sobald die Titelseite aus dem Bild ist. Der aktive Bereich ist gold unterstrichen. */
+.sticky-nav {
+    position: fixed; z-index: 50; top: 0; left: 0; right: 0;
+    display: flex; align-items: center; gap: 24px; height: 58px; padding: 0 clamp(16px, 5vw, 72px);
+    background: rgba(22, 56, 42, .92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(168, 205, 181, .15);
+    translate: 0 -100%; opacity: 0; pointer-events: none;
+    transition: translate .45s cubic-bezier(.2, .8, .2, 1), opacity .45s ease;
+}
+.sticky-nav.is-visible { translate: 0 0; opacity: 1; pointer-events: auto; }
+.sticky-nav__brand { font-family: var(--font-dots); font-weight: 700; font-size: 17px; letter-spacing: .12em; color: #F5EFE5; text-decoration: none; }
+.sticky-nav__links { display: flex; gap: clamp(16px, 2.6vw, 38px); margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+.sticky-nav__links::-webkit-scrollbar { display: none; }
+.sticky-nav__links a {
+    position: relative; padding: 6px 0; white-space: nowrap;
+    font-family: var(--font-body); font-size: 15px; color: rgba(245, 239, 229, .78); text-decoration: none;
+    transition: color .2s ease;
+}
+.sticky-nav__links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: #F2C46B; scale: 0 1; transform-origin: left; transition: scale .3s ease; }
+.sticky-nav__links a:hover, .sticky-nav__links a.is-active { color: #F5EFE5; }
+.sticky-nav__links a:hover::after, .sticky-nav__links a.is-active::after { scale: 1 1; }
+/* Sprungziele nicht unter der Leiste verstecken */
+section[id] { scroll-margin-top: 58px; }
+@media (max-width: 600px) {
+    .sticky-nav { height: 50px; gap: 14px; padding: 0 0 0 16px; }
+    .sticky-nav__links { gap: 20px; padding-right: 16px; }
+    .sticky-nav__links a { font-size: 14px; }
+    section[id] { scroll-margin-top: 50px; }
+}
+@media (prefers-reduced-motion: reduce) { .sticky-nav { transition: none; } }
+
+/* ---------- Mitscrollende Leiste, Fassung 2: dieselbe Leiste wie auf der Titelseite ----------
+ * Sie bleibt unten am Bildschirm stehen, mit Nummern und Titeln.
+ * Der aktive Bereich: Titel in Gold, goldene Linie oben. */
+.sticky-nav {
+    top: auto; bottom: 0; height: auto; padding: 0 clamp(16px, 5vw, 72px); gap: 0;
+    border-bottom: 0; border-top: 1px solid rgba(168, 205, 181, .18);
+    background: rgba(22, 56, 42, .94);
+    translate: 0 100%;
+}
+.sticky-nav.is-visible { translate: 0 0; }
+.sticky-nav__links { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); width: 100%; margin: 0; gap: 0; }
+.sticky-nav__links a { display: flex; flex-direction: column; gap: 2px; padding: 12px 20px 12px; color: #F5EFE5; }
+.sticky-nav__links a::after { top: -1px; bottom: auto; left: 20px; right: 20px; }
+.sticky-nav__num { font-family: var(--font-body); font-weight: 700; font-size: 13px; color: #A8CDB5; }
+.sticky-nav__title { font-family: var(--font-display); font-size: 19px; line-height: 1.1; transition: color .2s ease; }
+.sticky-nav__links a:hover .sticky-nav__title, .sticky-nav__links a.is-active .sticky-nav__title { color: #F2C46B; }
+.sticky-nav__links a.is-active .sticky-nav__num { color: #F2C46B; }
+section[id] { scroll-margin-top: 0; }
+.contact .site-footer { padding-bottom: 88px; }   /* Fußzeile nicht unter der Leiste verstecken */
+@media (max-width: 600px) {
+    .sticky-nav { padding: 0; }
+    .sticky-nav__links { display: flex; overflow-x: auto; scroll-snap-type: x proximity; padding: 0 8px; }
+    .sticky-nav__links a { flex: none; padding: 10px 14px; scroll-snap-align: center; }
+    .sticky-nav__links a::after { left: 14px; right: 14px; }
+    .sticky-nav__title { font-size: 16px; }
+    .sticky-nav__num { font-size: 11px; }
+    section[id] { scroll-margin-top: 0; }
+    .contact .site-footer { padding-bottom: 72px; }
+}
+
+/* =====================================================================
+ * Titelseite, Fassung B: Die Lotus geht über dem Wort auf, wie eine Sonne am Horizont
+ * Oben: farbige Lotus (unten an einer goldenen Linie abgeschnitten)
+ * Mitte: PORTFOLIO groß · Unten: Name
+ * Die Bühne füllt jetzt den ganzen Hauptbereich, alle Maße beziehen sich darauf (cqw/cqh).
+ * ===================================================================== */
+.hero__main { position: relative; }
+@media (min-width: 0px) {
+    .hero__main > .stage {
+        position: absolute; left: 0; top: 0; right: auto; bottom: auto; width: 100%; height: 100%; margin: 0; aspect-ratio: auto; grid-area: auto; transform: none; translate: none;
+        container-type: size;
+    }
+    .stage > .lotus {
+        inset: auto; left: 50%; top: -8.6cqh; translate: -50% 0;
+        height: 93.8cqh; width: auto; aspect-ratio: 1120 / 960;
+        clip-path: inset(0 0 31.04% 0);
+        --lotus-size: 1; --lotus-shift: 0%; transform-origin: 50% 68.96%;
+    }
+    /* goldene Horizontlinie genau am Blütenboden */
+    .hero__main::before {
+        content: ""; position: absolute; z-index: 2; left: 0; right: 0; top: 56%; height: 2px;
+        background: linear-gradient(90deg, transparent, #F2C46B 25%, #F3A6BC 75%, transparent);
+        opacity: .9; pointer-events: none;
+    }
+    .stage > .hero__portfolio { top: 73%; font-size: min(13.4vw, 22cqh); letter-spacing: .08em; margin-right: -.08em; }
+    .hero__name { top: 92%; }
+}
+/* Die Blüte bleibt farbig – nur die Schrift wechselt von Weiß zu Farbe */
+.hero.is-faded .stage > .lotus--color { opacity: 1; }
+.hero.is-faded .stage > .lotus--line { opacity: 0; }
+/* Fassung B: Funkelsterne unter dem Horizont ausblenden */
+.sparkles .sparkle:nth-of-type(3), .sparkles .sparkle:nth-of-type(4) { display: none; }
+/* Fassung B am Handy: Blüte nach Breite bemessen, Horizont knapp unter der Mitte */
+@media (max-width: 600px) {
+    .stage > .lotus { height: auto; width: 116cqw; top: calc(46cqh - 68.6cqw); }
+    .hero__main::before { top: 46%; }
+    .stage > .hero__portfolio { top: calc(46cqh + 13vw); font-size: 14.6vw; letter-spacing: .06em; margin-right: -.06em; }
+    .hero__name { top: calc(46cqh + 30vw); }
+}
+/* Fassung B am Tablet (hochkant): Blüte nach Breite bemessen */
+@media (min-width: 601px) and (max-width: 960px) {
+    .stage > .lotus { height: auto; width: 96cqw; top: calc(50cqh - 56.7cqw); }
+    .hero__main::before { top: 50%; }
+    .stage > .hero__portfolio { top: calc(50cqh + 12cqw); font-size: 13.4vw; }
+    .hero__name { top: calc(50cqh + 26cqw); }
+}

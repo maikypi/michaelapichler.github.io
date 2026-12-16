@@ -141,3 +141,7 @@ html.dialog-open { overflow: hidden; }
 /* Einheitliche Abstände: zwischen zwei hellen Abschnitten nur einmal Luft
    (gleich viel wie zwischen Startseite und About) */
 .section:not(.section--dark) + .section:not(.section--dark) { padding-top: 0; }
+
+/* Raster ausgeschaltet: die goldene Horizontlinie auf der Titelseite ist jetzt die einzige Linie.
+   Zum Wiedereinschalten diese Zeilen löschen. */
+body, .section--dark, .hero { --grid-line: transparent; }

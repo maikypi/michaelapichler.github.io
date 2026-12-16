@@ -36,293 +36,6 @@
 
 export const projects = [
   {
-    id: "keksfunkeln",
-    group: "main",
-    featured: true,
-    title: "Keksfunkeln",
-    year: "2026",
-    kind: "Teamprojekt zu zweit · App-Konzept",
-    badge: "In Arbeit",
-    teaser: "Eine App zum Weihnachtskekse-Backen: Rezepte aus dem Dorf und von Food-Blogs, ein Back-Modus Schritt für Schritt und ein Familien-Modus für das Backen mit Kindern. Dunkelrot, Gold und ein bisschen Glitzer.",
-    tags: [
-      "Personas",
-      "iOS & Android",
-      "UI-Design"
-    ],
-    image: {
-      src: "assets/img/projekte/keks-cover.jpg",
-      alt: "Drei Screens der App Keksfunkeln auf dunkelrotem Hintergrund mit Goldstaub: Rezept Linzer Augen, Entdecken mit Rezept des Tages und Startscreen mit Mama und Kind beim Backen.",
-      width: 1200,
-      height: 655,
-      position: "50% 30%"
-    },
-    detail: {
-      lead: "Keksfunkeln ist eine App für alle, die zu Weihnachten Kekse backen wollen – auch ohne viel Erfahrung. Die Rezepte kommen von Food-Blogs und Backstuben aus der Region, die mit der App zusammenarbeiten. Das Projekt gestalte ich gemeinsam mit einer Kollegin, es ist noch nicht fertig.",
-      facts: [
-        {
-          label: "Team",
-          value: "Zu zweit mit einer Kollegin"
-        },
-        {
-          label: "Stand",
-          value: "In Arbeit – erste Screens"
-        },
-        {
-          label: "Methoden",
-          value: "Personas, UI-Design mit nativen iOS-Komponenten"
-        },
-        {
-          label: "Plattform",
-          value: "iOS-App"
-        }
-      ],
-      blocks: [
-        {
-          type: "text",
-          title: "Für wen?",
-          paragraphs: [
-            "Wir haben uns zwei Personas überlegt: eine junge Studentin, die zum ersten Mal Kekse backt, und eine Mama, die gemeinsam mit ihren Kindern backen möchte. Dazu kommen die Blogs: Sie teilen ihre Rezepte und bekommen dafür Links zu Instagram, TikTok und ihrer Website."
-          ]
-        },
-        {
-          type: "screens",
-          variant: "world",
-          label: "iOS-Screens von Keksfunkeln, seitlich scrollbar",
-          caption: "iOS – nach Apple Human Interface Guidelines: Tab-Leiste, Segment-Umschalter, gruppierte Listen und Schalter. Seitlich scrollbar.",
-          images: [
-            { src: "assets/img/projekte/keks-ios-start.jpg", alt: "iOS: Startscreen mit Logo, Illustration von Mama und Kind beim Backen und Button Los geht's", width: 780, height: 1688 },
-            { src: "assets/img/projekte/keks-ios-entdecken.jpg", alt: "iOS: Entdecken: Suche, Kategorien, Rezept des Tages und leichte Rezepte", width: 780, height: 1688 },
-            { src: "assets/img/projekte/keks-ios-rezept.jpg", alt: "iOS: Rezept Linzer Augen mit Zutatenliste und Stückzahl", width: 780, height: 1688 },
-            { src: "assets/img/projekte/keks-ios-gruenderinnen.jpg", alt: "iOS: Über uns: Illustration der beiden Gründerinnen mit kurzem Text", width: 780, height: 1688 },
-            { src: "assets/img/projekte/keks-ios-backmodus.jpg", alt: "iOS: Back-Modus Schritt 4 von 5 mit Timer und Familien-Modus", width: 780, height: 1688 },
-            { src: "assets/img/projekte/keks-ios-blogger.jpg", alt: "iOS: Profil der Backstube mit Links und Rezepten", width: 780, height: 1688 },
-            { src: "assets/img/projekte/keks-ios-anmeldung.jpg", alt: "iOS: Anmeldung für Blogs mit Formular und Schaltern", width: 780, height: 1688 }
-          ]
-        },
-        {
-          type: "screens",
-          variant: "world",
-          label: "Android-Screens von Keksfunkeln, seitlich scrollbar",
-          caption: "Android – dieselben Screens nach Material Design: Navigationsleiste mit aktivem Feld, Material-Schalter, Statusleiste und Gesten-Leiste. Seitlich scrollbar.",
-          images: [
-            { src: "assets/img/projekte/keks-android-start.jpg", alt: "Android: Startscreen mit Logo, Illustration von Mama und Kind beim Backen und Button Los geht's", width: 780, height: 1688 },
-            { src: "assets/img/projekte/keks-android-entdecken.jpg", alt: "Android: Entdecken: Suche, Kategorien, Rezept des Tages und leichte Rezepte", width: 780, height: 1688 },
-            { src: "assets/img/projekte/keks-android-rezept.jpg", alt: "Android: Rezept Linzer Augen mit Zutatenliste und Stückzahl", width: 780, height: 1688 },
-            { src: "assets/img/projekte/keks-android-gruenderinnen.jpg", alt: "Android: Über uns: Illustration der beiden Gründerinnen mit kurzem Text", width: 780, height: 1688 },
-            { src: "assets/img/projekte/keks-android-backmodus.jpg", alt: "Android: Back-Modus Schritt 4 von 5 mit Timer und Familien-Modus", width: 780, height: 1688 },
-            { src: "assets/img/projekte/keks-android-blogger.jpg", alt: "Android: Profil der Backstube mit Links und Rezepten", width: 780, height: 1688 },
-            { src: "assets/img/projekte/keks-android-anmeldung.jpg", alt: "Android: Anmeldung für Blogs mit Formular und Schaltern", width: 780, height: 1688 }
-          ]
-        },
-        {
-          type: "figure",
-          image: {
-            src: "assets/img/projekte/keks-poster.jpg",
-            alt: "Werbeposter A3: Schriftzug Keksfunkeln, Überschrift Kekse wie aus dem Dorf, ein Handy mit der App vor einem verschneiten Dorf, links Omas Rezeptkarte für Vanillekipferl, rechts ein rosa Notizzettel mit Lebkuchen-Cookies, unten: Bald im App Store und bei Google Play, powered by Michaela & Carina",
-            width: 1191,
-            height: 1684,
-            maxWidth: 520,
-            link: true
-          },
-          caption: "Werbeposter (A3): Omas Rezeptkarte trifft den Notizzettel vom Food-Blog – genau das bringt die App zusammen."
-        },
-        {
-          type: "text",
-          title: "Gestaltung",
-          list: [
-            "Dunkelrot und Gold für Weihnachtsstimmung, helle Schrift auf dunklem Grund",
-            "Zwei Plattformen: iOS nach Apple HIG und Android nach Material Design",
-            "Familien-Modus: Schritte für Kinder sind markiert, den Ofen übernehmen die Erwachsenen"
-          ]
-        },
-        {
-          type: "note",
-          text: "Das Projekt ist noch in Arbeit. Die Screens werden weiter überarbeitet."
-        }
-      ]
-    }
-  },
-  {
-    id: "ahoi",
-    group: "main",
-    featured: true,
-    title: "Ahoi Familienzeit",
-    year: "2026",
-    kind: "Übungsprojekt · allein gestaltet",
-    badge: null,
-    teaser: "Eine App, mit der Familien Events in Oberösterreich finden und buchen – und ein CMS, in dem Veranstalter ihre Events verwalten. Überarbeitet nach Apples Human Interface Guidelines.",
-    tags: [
-      "iOS-Komponenten",
-      "App & CMS",
-      "Figma"
-    ],
-    image: {
-      src: "assets/img/projekte/ahoi-cover.jpg",
-      alt: "Drei Screens der App Ahoi Familienzeit auf dunkelblauem Hintergrund: Entdecken, Startscreen mit Weihnachtsmütze und Ticket mit QR-Code.",
-      width: 1200,
-      height: 655,
-      position: "50% 30%"
-    },
-    detail: {
-      lead: "Ahoi Familienzeit ist eine App für Familien in Oberösterreich: Events finden, Tickets buchen und gemeinsam etwas erleben – oder auch mal Zeit für sich. Dazu gehört ein CMS, in dem Veranstalter ihre Events verwalten. Ich habe das Projekt allein gestaltet und danach nach Apples Human Interface Guidelines überarbeitet.",
-      facts: [
-        { label: "Team", value: "Einzelarbeit" },
-        { label: "Umfang", value: "iOS-App und CMS für Veranstalter" },
-        { label: "Methoden", value: "UI-Design mit nativen iOS-Komponenten" },
-        { label: "Tool", value: "Figma" }
-      ],
-      blocks: [
-        {
-          type: "screens",
-          variant: "world",
-          label: "Screens von Ahoi Familienzeit, seitlich scrollbar",
-          caption: "Start · Entdecken · Event · Ticket – seitlich scrollbar.",
-          images: [
-            { src: "assets/img/projekte/ahoi-hig-start.jpg", alt: "Startscreen „Gemeinsam was erleben – oder auch mal alleine.“", width: 402, height: 870 },
-            { src: "assets/img/projekte/ahoi-hig-home.jpg", alt: "Entdecken mit Segmented Control „Mit Kind / Für mich“, Filtern und Tab-Leiste", width: 402, height: 870 },
-            { src: "assets/img/projekte/ahoi-hig-detail.jpg", alt: "Event-Details als iOS-Liste mit Datum, Ort, Infos und Wetter", width: 402, height: 870 },
-            { src: "assets/img/projekte/ahoi-hig-ticket.jpg", alt: "Ticket mit QR-Code und „Zu Apple Wallet hinzufügen“", width: 402, height: 870 }
-          ]
-        },
-        {
-          type: "figure",
-          image: {
-            src: "assets/img/projekte/ahoi-hig-cms.jpg",
-            alt: "CMS für Veranstalter mit Events, Buchungen und Status",
-            width: 1400,
-            height: 875,
-            maxWidth: 760
-          },
-          caption: "Das CMS für Veranstalter: Events anlegen, Buchungen sehen, Status verwalten."
-        },
-        {
-          type: "text",
-          title: "Nativ nach Apple HIG",
-          list: [
-            "Tab-Leiste mit vier Bereichen",
-            "Segmented Control „Mit Kind / Für mich“",
-            "Gruppierte Listen für Datum, Ort und Infos",
-            "„Zu Apple Wallet hinzufügen“ beim Ticket",
-            "Tippflächen mindestens 44 pt, Schrift nach HIG: 17 pt Text, 34 pt Titel"
-          ]
-        }
-      ]
-    }
-  },
-  {
-    id: "fridgy",
-    group: "main",
-    featured: true,
-    title: "Fridgy",
-    year: "2026",
-    kind: "Teamprojekt zu viert · App-Konzept",
-    badge: null,
-    teaser: "Was koche ich heute? Fridgy scannt den Kühlschrank, zeigt, was bald abläuft, und schlägt Rezepte mit dem vor, was schon da ist. Von der Idee über Personas und Storyboard bis zum High-Fidelity-Prototyp und Pitch.",
-    tags: [
-      "Storyboard",
-      "Personas",
-      "Figma-Prototyp",
-      "Pitch"
-    ],
-    image: {
-      src: "assets/img/projekte/fridgy-cover.jpg",
-      alt: "Ausschnitt aus dem Storyboard „Ein Abend mit Fridgy“: Sofia steht abends ratlos vor dem offenen Kühlschrank und fotografiert ihn danach mit der App.",
-      width: 1200,
-      height: 655,
-      position: "0% 0%"
-    },
-    detail: {
-      lead: "Eine Koch-App, die zum Assistenten in der Küche wird: Fridgy erkennt Lebensmittel auf einem Foto vom Kühlschrank oder vom Kassabon, zeigt das ungefähre Ablaufdatum und schlägt Rezepte vor, die zum Vorrat passen. So landet weniger im Müll.",
-      facts: [
-        {
-          label: "Meine Rolle",
-          value: "Storyboard, Usability-Tests, High-Fidelity-Prototyp (zu zweit)"
-        },
-        {
-          label: "Kurs",
-          value: "Management Digitaler Produkte, FH OÖ Hagenberg"
-        },
-        {
-          label: "Methoden",
-          value: "Personas, Storyboard, Low- und High-Fidelity-Prototyp, Usability-Tests, Pitch"
-        },
-        {
-          label: "Tool",
-          value: "Figma"
-        }
-      ],
-      blocks: [
-        {
-          type: "figure",
-          image: {
-            src: "assets/img/projekte/fridgy-storyboard.jpg",
-            alt: "Storyboard „Ein Abend mit Fridgy“ in sechs Bildern: 1. Sofia steht abends nach der Uni ratlos vor dem Kühlschrank. 2. Sie fotografiert den Kühlschrank mit Fridgy. 3. Die App zeigt den Vorrat mit ungefährem Ablaufdatum. 4. Fridgy schlägt Pasta mit Tomaten in 20 Minuten vor, Basilikum kommt auf die Einkaufsliste. 5. Sofia kocht nach der Zubereitung in der App. 6. Sie isst mit ihrer Mitbewohnerin, nichts wurde weggeworfen.",
-            width: 1800,
-            height: 1192,
-            link: true
-          },
-          caption: "Storyboard „Ein Abend mit Fridgy“: Sofia, 23, Studentin in einer WG – zum Vergrößern anklicken."
-        },
-        {
-          type: "text",
-          title: "Die Idee",
-          paragraphs: [
-            "Viele kennen das: Man steht vor dem offenen Kühlschrank und hat keine Idee, was man daraus kochen soll. Am Ende wird etwas bestellt, und die Tomaten verderben. Fridgy soll genau da helfen – nicht als weiteres Rezeptbuch, sondern als Assistent, der weiß, was schon zuhause ist."
-          ]
-        },
-        {
-          type: "screens",
-          variant: "world",
-          label: "Screens aus dem Low-Fidelity-Prototyp von Fridgy, seitlich scrollbar",
-          caption: "Zuerst der Low-Fidelity-Prototyp in Graustufen: So haben wir Aufbau und Abläufe geklärt, bevor es um Farben und Details ging – seitlich scrollbar.",
-          images: [
-            { src: "assets/img/projekte/fridgy-lofi-home.jpg", alt: "Low-Fidelity: Startseite mit Rezeptvorschlägen, Kühlschrank scannen und Zutaten manuell hinzufügen", width: 390, height: 844 },
-            { src: "assets/img/projekte/fridgy-lofi-scanner.jpg", alt: "Low-Fidelity: Scanner mit Umschalter Kühlschrank oder Kassabon und Kamera-Sucher", width: 390, height: 844 },
-            { src: "assets/img/projekte/fridgy-lofi-vorrat.jpg", alt: "Low-Fidelity: Mein Vorrat mit Lebensmitteln und wie lange sie noch halten", width: 390, height: 844 },
-            { src: "assets/img/projekte/fridgy-lofi-rezept.jpg", alt: "Low-Fidelity: Rezept Pasta mit Tomaten, fehlendes Basilikum kann auf die Einkaufsliste", width: 390, height: 844 },
-            { src: "assets/img/projekte/fridgy-lofi-planer.jpg", alt: "Low-Fidelity: Wochenplaner mit einem Gericht pro Tag", width: 390, height: 844 }
-          ]
-        },
-        {
-          type: "screens",
-          variant: "world",
-          label: "Screens aus dem High-Fidelity-Prototyp von Fridgy, seitlich scrollbar",
-          caption: "Screens aus dem High-Fidelity-Prototyp, den ich gemeinsam mit einer Kollegin gestaltet habe – danach von mir überarbeitet: einheitliche Statusanzeige, gleiche Buttons, 44-pt-Tippflächen. Seitlich scrollbar.",
-          images: [
-            { src: "assets/img/projekte/fridgy-neu-home.jpg", alt: "Startseite: „Hallo, Sofia! Was kochen wir heute?“ mit 12 passenden Rezepten, Kühlschrank scannen und bald ablaufenden Lebensmitteln", width: 393, height: 852 },
-            { src: "assets/img/projekte/fridgy-neu-scanner.jpg", alt: "Scanner: Die Kamera erkennt Salat, Tomaten und Käse im Kühlschrank", width: 393, height: 852 },
-            { src: "assets/img/projekte/fridgy-neu-vorrat.jpg", alt: "Mein Vorrat: Lebensmittel mit Balken, wie lange sie noch halten – Tomaten heute verbrauchen", width: 393, height: 852 },
-            { src: "assets/img/projekte/fridgy-neu-rezept.jpg", alt: "Rezept Pasta mit Tomaten: Zutaten mit Häkchen, fehlendes Basilikum kann auf die Einkaufsliste", width: 393, height: 852 },
-            { src: "assets/img/projekte/fridgy-neu-planer.jpg", alt: "Wochenplaner mit einem Gericht pro Tag und dem Button „Einkaufsliste erstellen“", width: 393, height: 852 }
-          ]
-        },
-        {
-          type: "figure",
-          image: {
-            src: "assets/img/projekte/fridgy-pitch.jpg",
-            alt: "Pitch-Folie „Drei Lösungen mit Fridgy“: 1. Scannen und Vorrat, 2. Rezeptvorschläge aus dem Vorrat, 3. Einkaufsliste und Haushalt teilen – jeweils mit dem Problem, das gelöst wird, und den passenden Personas Sofia, Markus und Sarah.",
-            width: 1920,
-            height: 1080,
-            link: true
-          },
-          caption: "Aus dem Pitch: drei Lösungen für drei Personas – Sofia (Studentin in einer WG), Markus (alleinerziehend) und Sarah (Familie)."
-        },
-        {
-          type: "text",
-          title: "Mein Teil",
-          paragraphs: [
-            "Wir haben die Aufgaben im Team aufgeteilt, damit jede und jeder einen Teil übernimmt. Meiner war:"
-          ],
-          list: [
-            "Das Storyboard „Ein Abend mit Fridgy“ erstellt: Es erzählt in sechs Bildern, wie Sofia abends vor dem Kühlschrank steht und mit Fridgy doch noch etwas Gutes kocht",
-            "Gemeinsam mit einer Kollegin den High-Fidelity-Prototyp in Figma gestaltet",
-            "Die Usability-Tests durchgeführt"
-          ]
-        }
-      ]
-    }
-  },
-  {
     id: "mystic-care",
     group: "main",
     featured: true,
@@ -538,6 +251,350 @@ export const projects = [
             "Gamification motiviert nur, wenn sie ohne Druck auskommt. Veluna soll sich mit dir freuen und dich nicht bestrafen.",
             "Eine Figur und ihre Welt brauchen ein durchgehendes Branding, vom Logo bis zu den Store-Screens.",
             "In einem Dreierteam muss man früh klären, wer was übernimmt, und die Zwischenstände oft zusammenführen."
+          ]
+        }
+      ]
+    }
+  },
+  {
+    id: "keksfunkeln",
+    group: "main",
+    featured: true,
+    title: "Keksfunkeln",
+    year: "2026",
+    kind: "Teamprojekt zu zweit · App-Konzept",
+    badge: "In Arbeit",
+    teaser: "Eine App zum Weihnachtskekse-Backen: Rezepte aus dem Dorf und von Food-Blogs, ein Back-Modus Schritt für Schritt und ein Familien-Modus für das Backen mit Kindern. Dunkelrot, Gold und ein bisschen Glitzer.",
+    tags: [
+      "Personas",
+      "iOS & Android",
+      "UI-Design"
+    ],
+    image: {
+      src: "assets/img/projekte/keks-cover.jpg",
+      alt: "Drei Screens der App Keksfunkeln auf dunkelrotem Hintergrund mit Goldstaub: Rezept Linzer Augen, Entdecken mit Rezept des Tages und Startscreen mit Mama und Kind beim Backen.",
+      width: 1200,
+      height: 655,
+      position: "50% 30%"
+    },
+    detail: {
+      lead: "Keksfunkeln ist eine App für alle, die zu Weihnachten Kekse backen wollen – auch ohne viel Erfahrung. Die Rezepte kommen von Food-Blogs und Backstuben aus der Region, die mit der App zusammenarbeiten. Das Projekt gestalte ich gemeinsam mit einer Kollegin, es ist noch nicht fertig.",
+      facts: [
+        {
+          label: "Team",
+          value: "Zu zweit mit einer Kollegin"
+        },
+        {
+          label: "Stand",
+          value: "In Arbeit – erste Screens"
+        },
+        {
+          label: "Methoden",
+          value: "Personas, UI-Design mit nativen iOS-Komponenten"
+        },
+        {
+          label: "Plattform",
+          value: "iOS-App"
+        }
+      ],
+      blocks: [
+        {
+          type: "text",
+          title: "Für wen?",
+          paragraphs: [
+            "Wir haben uns zwei Personas überlegt: eine junge Studentin, die zum ersten Mal Kekse backt, und eine Mama, die gemeinsam mit ihren Kindern backen möchte. Dazu kommen die Blogs: Sie teilen ihre Rezepte und bekommen dafür Links zu Instagram, TikTok und ihrer Website."
+          ]
+        },
+        {
+          type: "screens",
+          variant: "world",
+          label: "iOS-Screens von Keksfunkeln, seitlich scrollbar",
+          caption: "iOS – nach Apple Human Interface Guidelines: Tab-Leiste, Segment-Umschalter, gruppierte Listen und Schalter. Seitlich scrollbar.",
+          images: [
+            { src: "assets/img/projekte/keks-ios-start.jpg", alt: "iOS: Startscreen mit Logo, Illustration von Mama und Kind beim Backen und Button Los geht's", width: 780, height: 1688 },
+            { src: "assets/img/projekte/keks-ios-entdecken.jpg", alt: "iOS: Entdecken: Suche, Kategorien, Rezept des Tages und leichte Rezepte", width: 780, height: 1688 },
+            { src: "assets/img/projekte/keks-ios-rezept.jpg", alt: "iOS: Rezept Linzer Augen mit Zutatenliste und Stückzahl", width: 780, height: 1688 },
+            { src: "assets/img/projekte/keks-ios-gruenderinnen.jpg", alt: "iOS: Über uns: Illustration der beiden Gründerinnen mit kurzem Text", width: 780, height: 1688 },
+            { src: "assets/img/projekte/keks-ios-backmodus.jpg", alt: "iOS: Back-Modus Schritt 4 von 5 mit Timer und Familien-Modus", width: 780, height: 1688 },
+            { src: "assets/img/projekte/keks-ios-blogger.jpg", alt: "iOS: Profil der Backstube mit Links und Rezepten", width: 780, height: 1688 },
+            { src: "assets/img/projekte/keks-ios-anmeldung.jpg", alt: "iOS: Anmeldung für Blogs mit Formular und Schaltern", width: 780, height: 1688 }
+          ]
+        },
+        {
+          type: "screens",
+          variant: "world",
+          label: "Android-Screens von Keksfunkeln, seitlich scrollbar",
+          caption: "Android – dieselben Screens nach Material Design: Navigationsleiste mit aktivem Feld, Material-Schalter, Statusleiste und Gesten-Leiste. Seitlich scrollbar.",
+          images: [
+            { src: "assets/img/projekte/keks-android-start.jpg", alt: "Android: Startscreen mit Logo, Illustration von Mama und Kind beim Backen und Button Los geht's", width: 780, height: 1688 },
+            { src: "assets/img/projekte/keks-android-entdecken.jpg", alt: "Android: Entdecken: Suche, Kategorien, Rezept des Tages und leichte Rezepte", width: 780, height: 1688 },
+            { src: "assets/img/projekte/keks-android-rezept.jpg", alt: "Android: Rezept Linzer Augen mit Zutatenliste und Stückzahl", width: 780, height: 1688 },
+            { src: "assets/img/projekte/keks-android-gruenderinnen.jpg", alt: "Android: Über uns: Illustration der beiden Gründerinnen mit kurzem Text", width: 780, height: 1688 },
+            { src: "assets/img/projekte/keks-android-backmodus.jpg", alt: "Android: Back-Modus Schritt 4 von 5 mit Timer und Familien-Modus", width: 780, height: 1688 },
+            { src: "assets/img/projekte/keks-android-blogger.jpg", alt: "Android: Profil der Backstube mit Links und Rezepten", width: 780, height: 1688 },
+            { src: "assets/img/projekte/keks-android-anmeldung.jpg", alt: "Android: Anmeldung für Blogs mit Formular und Schaltern", width: 780, height: 1688 }
+          ]
+        },
+        {
+          type: "figure",
+          image: {
+            src: "assets/img/projekte/keks-poster.jpg",
+            alt: "Werbeposter A3: Schriftzug Keksfunkeln, Überschrift Kekse wie aus dem Dorf, ein Handy mit der App vor einem verschneiten Dorf, links Omas Rezeptkarte für Vanillekipferl, rechts ein rosa Notizzettel mit Lebkuchen-Cookies, unten: Bald im App Store und bei Google Play, powered by Michaela & Carina",
+            width: 1191,
+            height: 1684,
+            maxWidth: 520,
+            link: true
+          },
+          caption: "Werbeposter (A3): Omas Rezeptkarte trifft den Notizzettel vom Food-Blog – genau das bringt die App zusammen."
+        },
+        {
+          type: "text",
+          title: "Gestaltung",
+          list: [
+            "Dunkelrot und Gold für Weihnachtsstimmung, helle Schrift auf dunklem Grund",
+            "Zwei Plattformen: iOS nach Apple HIG und Android nach Material Design",
+            "Familien-Modus: Schritte für Kinder sind markiert, den Ofen übernehmen die Erwachsenen"
+          ]
+        },
+        {
+          type: "note",
+          text: "Das Projekt ist noch in Arbeit. Die Screens werden weiter überarbeitet."
+        }
+      ]
+    }
+  },
+  {
+    id: "pink-hagenberg",
+    group: "main",
+    featured: false,
+    title: "Pink Hagenberg",
+    year: "2026",
+    kind: "Gruppenprojekt zu sechst · Branding & Businessplan",
+    badge: "In Arbeit",
+    teaser: "Ein Campus-Merch-Label von Frauen in der Technik: Sticker, Tote Bags und Hoodies, finanziert durch Webdesign. Ich habe Logo, Marke, die Merch-Designs und den Businessplan gestaltet.",
+    tags: [
+      "Branding",
+      "Merch-Design",
+      "Businessplan"
+    ],
+    image: {
+      src: "assets/img/projekte/pink-cover.jpg?v=3",
+      alt: "Entwurf des schwarzen Pink-Hagenberg-Hoodies vorne und hinten mit dem Code .hagenberg { color: pink; } auf rosa Hintergrund.",
+      width: 1200,
+      height: 720,
+      position: "50% 50%"
+    },
+    detail: {
+      lead: "Pink Hagenberg ist ein Businessplan aus dem Kurs Agiles Leadership. Wir sind sechs Studentinnen und wollen Frauen in der Technik am Campus sichtbar machen: mit Merch, Events und einer Community. Das Geld dafür soll aus Webdesign-Aufträgen für Vereine und kleine Firmen kommen. Im Team war ich für das Design zuständig: für die Marke, das Merch und die Gestaltung des Businessplans.",
+      facts: [
+        { label: "Team", value: "Sechs Studentinnen, agil mit Scrum" },
+        { label: "Mein Teil", value: "Logo, Marke, Merch-Designs und Gestaltung des Businessplans" },
+        { label: "Kurs", value: "Agiles Leadership, FH OÖ Hagenberg" },
+        { label: "Stand", value: "Businessplan im Wintersemester 2026/27" }
+      ],
+      blocks: [
+        {
+          type: "figure",
+          image: { src: "assets/img/projekte/pink-hoodie.jpg", alt: "Entwurf des schwarzen Hoodies: vorne klein <pink/>, hinten .hagenberg { color: pink; } und Campus Hagenberg", width: 1060, height: 674, maxWidth: 760 },
+          caption: "Entwurf für den Hoodie, vorne und hinten. Die Idee: Code als Botschaft, Pink als Haltung."
+        },
+        {
+          type: "figure",
+          image: { src: "assets/img/projekte/pink-merch.jpg", alt: "Das Merch im Überblick: Sticker, Tote Bag, Hoodie und T-Shirt mit Preisen", width: 1060, height: 454, maxWidth: 760 },
+          caption: "Das Merch im Überblick: Sticker, Tote Bag aus Bio-Baumwolle, Hoodie und ab Jahr 2 ein T-Shirt."
+        },
+        {
+          type: "text",
+          title: "Was mir wichtig war",
+          list: [
+            "Eine Marke, die man sofort erkennt: <pink/> als kleines Zeichen auf jedem Teil",
+            "Code-Sprache als Gestaltungsmittel, damit sich Leute aus der Technik angesprochen fühlen",
+            "Sticker als günstiger Einstieg, damit wirklich alle mitmachen können",
+            "Ein eigener Sticker <ally/> für alle, die uns unterstützen wollen"
+          ]
+        },
+        {
+          type: "note",
+          text: "Gruppenprojekt: Inhalte, Zahlen und Marketing des Businessplans hat das ganze Team erarbeitet, die Gestaltung war mein Teil. Die Sticker mit den Tier-Motiven hat eine Kollegin gezeichnet, deshalb zeige ich sie hier nicht."
+        }
+      ]
+    }
+  },
+  {
+    id: "ahoi",
+    group: "main",
+    featured: false,
+    title: "Ahoi Familienzeit",
+    year: "2026",
+    kind: "Übungsprojekt · allein gestaltet",
+    badge: null,
+    teaser: "Eine App, mit der Familien Events in Oberösterreich finden und buchen – und ein CMS, in dem Veranstalter ihre Events verwalten. Überarbeitet nach Apples Human Interface Guidelines.",
+    tags: [
+      "iOS-Komponenten",
+      "App & CMS",
+      "Figma"
+    ],
+    image: {
+      src: "assets/img/projekte/ahoi-cover.jpg",
+      alt: "Drei Screens der App Ahoi Familienzeit auf dunkelblauem Hintergrund: Entdecken, Startscreen mit Weihnachtsmütze und Ticket mit QR-Code.",
+      width: 1200,
+      height: 655,
+      position: "50% 30%"
+    },
+    detail: {
+      lead: "Ahoi Familienzeit ist eine App für Familien in Oberösterreich: Events finden, Tickets buchen und gemeinsam etwas erleben – oder auch mal Zeit für sich. Dazu gehört ein CMS, in dem Veranstalter ihre Events verwalten. Ich habe das Projekt allein gestaltet und danach nach Apples Human Interface Guidelines überarbeitet.",
+      facts: [
+        { label: "Team", value: "Einzelarbeit" },
+        { label: "Umfang", value: "iOS-App und CMS für Veranstalter" },
+        { label: "Methoden", value: "UI-Design mit nativen iOS-Komponenten" },
+        { label: "Tool", value: "Figma" }
+      ],
+      blocks: [
+        {
+          type: "screens",
+          variant: "world",
+          label: "Screens von Ahoi Familienzeit, seitlich scrollbar",
+          caption: "Start · Entdecken · Event · Ticket – seitlich scrollbar.",
+          images: [
+            { src: "assets/img/projekte/ahoi-hig-start.jpg", alt: "Startscreen „Gemeinsam was erleben – oder auch mal alleine.“", width: 402, height: 870 },
+            { src: "assets/img/projekte/ahoi-hig-home.jpg", alt: "Entdecken mit Segmented Control „Mit Kind / Für mich“, Filtern und Tab-Leiste", width: 402, height: 870 },
+            { src: "assets/img/projekte/ahoi-hig-detail.jpg", alt: "Event-Details als iOS-Liste mit Datum, Ort, Infos und Wetter", width: 402, height: 870 },
+            { src: "assets/img/projekte/ahoi-hig-ticket.jpg", alt: "Ticket mit QR-Code und „Zu Apple Wallet hinzufügen“", width: 402, height: 870 }
+          ]
+        },
+        {
+          type: "figure",
+          image: {
+            src: "assets/img/projekte/ahoi-hig-cms.jpg",
+            alt: "CMS für Veranstalter mit Events, Buchungen und Status",
+            width: 1400,
+            height: 875,
+            maxWidth: 760
+          },
+          caption: "Das CMS für Veranstalter: Events anlegen, Buchungen sehen, Status verwalten."
+        },
+        {
+          type: "text",
+          title: "Nativ nach Apple HIG",
+          list: [
+            "Tab-Leiste mit vier Bereichen",
+            "Segmented Control „Mit Kind / Für mich“",
+            "Gruppierte Listen für Datum, Ort und Infos",
+            "„Zu Apple Wallet hinzufügen“ beim Ticket",
+            "Tippflächen mindestens 44 pt, Schrift nach HIG: 17 pt Text, 34 pt Titel"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    id: "fridgy",
+    group: "main",
+    featured: false,
+    title: "Fridgy",
+    year: "2026",
+    kind: "Teamprojekt zu viert · App-Konzept",
+    badge: null,
+    teaser: "Was koche ich heute? Fridgy scannt den Kühlschrank, zeigt, was bald abläuft, und schlägt Rezepte mit dem vor, was schon da ist. Von der Idee über Personas und Storyboard bis zum High-Fidelity-Prototyp und Pitch.",
+    tags: [
+      "Storyboard",
+      "Personas",
+      "Figma-Prototyp",
+      "Pitch"
+    ],
+    image: {
+      src: "assets/img/projekte/fridgy-cover.jpg",
+      alt: "Ausschnitt aus dem Storyboard „Ein Abend mit Fridgy“: Sofia steht abends ratlos vor dem offenen Kühlschrank und fotografiert ihn danach mit der App.",
+      width: 1200,
+      height: 655,
+      position: "0% 0%"
+    },
+    detail: {
+      lead: "Eine Koch-App, die zum Assistenten in der Küche wird: Fridgy erkennt Lebensmittel auf einem Foto vom Kühlschrank oder vom Kassabon, zeigt das ungefähre Ablaufdatum und schlägt Rezepte vor, die zum Vorrat passen. So landet weniger im Müll.",
+      facts: [
+        {
+          label: "Meine Rolle",
+          value: "Storyboard, Usability-Tests, High-Fidelity-Prototyp (zu zweit)"
+        },
+        {
+          label: "Kurs",
+          value: "Management Digitaler Produkte, FH OÖ Hagenberg"
+        },
+        {
+          label: "Methoden",
+          value: "Personas, Storyboard, Low- und High-Fidelity-Prototyp, Usability-Tests, Pitch"
+        },
+        {
+          label: "Tool",
+          value: "Figma"
+        }
+      ],
+      blocks: [
+        {
+          type: "figure",
+          image: {
+            src: "assets/img/projekte/fridgy-storyboard.jpg",
+            alt: "Storyboard „Ein Abend mit Fridgy“ in sechs Bildern: 1. Sofia steht abends nach der Uni ratlos vor dem Kühlschrank. 2. Sie fotografiert den Kühlschrank mit Fridgy. 3. Die App zeigt den Vorrat mit ungefährem Ablaufdatum. 4. Fridgy schlägt Pasta mit Tomaten in 20 Minuten vor, Basilikum kommt auf die Einkaufsliste. 5. Sofia kocht nach der Zubereitung in der App. 6. Sie isst mit ihrer Mitbewohnerin, nichts wurde weggeworfen.",
+            width: 1800,
+            height: 1192,
+            link: true
+          },
+          caption: "Storyboard „Ein Abend mit Fridgy“: Sofia, 23, Studentin in einer WG – zum Vergrößern anklicken."
+        },
+        {
+          type: "text",
+          title: "Die Idee",
+          paragraphs: [
+            "Viele kennen das: Man steht vor dem offenen Kühlschrank und hat keine Idee, was man daraus kochen soll. Am Ende wird etwas bestellt, und die Tomaten verderben. Fridgy soll genau da helfen – nicht als weiteres Rezeptbuch, sondern als Assistent, der weiß, was schon zuhause ist."
+          ]
+        },
+        {
+          type: "screens",
+          variant: "world",
+          label: "Screens aus dem Low-Fidelity-Prototyp von Fridgy, seitlich scrollbar",
+          caption: "Zuerst der Low-Fidelity-Prototyp in Graustufen: So haben wir Aufbau und Abläufe geklärt, bevor es um Farben und Details ging – seitlich scrollbar.",
+          images: [
+            { src: "assets/img/projekte/fridgy-lofi-home.jpg", alt: "Low-Fidelity: Startseite mit Rezeptvorschlägen, Kühlschrank scannen und Zutaten manuell hinzufügen", width: 390, height: 844 },
+            { src: "assets/img/projekte/fridgy-lofi-scanner.jpg", alt: "Low-Fidelity: Scanner mit Umschalter Kühlschrank oder Kassabon und Kamera-Sucher", width: 390, height: 844 },
+            { src: "assets/img/projekte/fridgy-lofi-vorrat.jpg", alt: "Low-Fidelity: Mein Vorrat mit Lebensmitteln und wie lange sie noch halten", width: 390, height: 844 },
+            { src: "assets/img/projekte/fridgy-lofi-rezept.jpg", alt: "Low-Fidelity: Rezept Pasta mit Tomaten, fehlendes Basilikum kann auf die Einkaufsliste", width: 390, height: 844 },
+            { src: "assets/img/projekte/fridgy-lofi-planer.jpg", alt: "Low-Fidelity: Wochenplaner mit einem Gericht pro Tag", width: 390, height: 844 }
+          ]
+        },
+        {
+          type: "screens",
+          variant: "world",
+          label: "Screens aus dem High-Fidelity-Prototyp von Fridgy, seitlich scrollbar",
+          caption: "Screens aus dem High-Fidelity-Prototyp, den ich gemeinsam mit einer Kollegin gestaltet habe – danach von mir überarbeitet: einheitliche Statusanzeige, gleiche Buttons, 44-pt-Tippflächen. Seitlich scrollbar.",
+          images: [
+            { src: "assets/img/projekte/fridgy-neu-home.jpg", alt: "Startseite: „Hallo, Sofia! Was kochen wir heute?“ mit 12 passenden Rezepten, Kühlschrank scannen und bald ablaufenden Lebensmitteln", width: 393, height: 852 },
+            { src: "assets/img/projekte/fridgy-neu-scanner.jpg", alt: "Scanner: Die Kamera erkennt Salat, Tomaten und Käse im Kühlschrank", width: 393, height: 852 },
+            { src: "assets/img/projekte/fridgy-neu-vorrat.jpg", alt: "Mein Vorrat: Lebensmittel mit Balken, wie lange sie noch halten – Tomaten heute verbrauchen", width: 393, height: 852 },
+            { src: "assets/img/projekte/fridgy-neu-rezept.jpg", alt: "Rezept Pasta mit Tomaten: Zutaten mit Häkchen, fehlendes Basilikum kann auf die Einkaufsliste", width: 393, height: 852 },
+            { src: "assets/img/projekte/fridgy-neu-planer.jpg", alt: "Wochenplaner mit einem Gericht pro Tag und dem Button „Einkaufsliste erstellen“", width: 393, height: 852 }
+          ]
+        },
+        {
+          type: "figure",
+          image: {
+            src: "assets/img/projekte/fridgy-pitch.jpg",
+            alt: "Pitch-Folie „Drei Lösungen mit Fridgy“: 1. Scannen und Vorrat, 2. Rezeptvorschläge aus dem Vorrat, 3. Einkaufsliste und Haushalt teilen – jeweils mit dem Problem, das gelöst wird, und den passenden Personas Sofia, Markus und Sarah.",
+            width: 1920,
+            height: 1080,
+            link: true
+          },
+          caption: "Aus dem Pitch: drei Lösungen für drei Personas – Sofia (Studentin in einer WG), Markus (alleinerziehend) und Sarah (Familie)."
+        },
+        {
+          type: "text",
+          title: "Mein Teil",
+          paragraphs: [
+            "Wir haben die Aufgaben im Team aufgeteilt, damit jede und jeder einen Teil übernimmt. Meiner war:"
+          ],
+          list: [
+            "Das Storyboard „Ein Abend mit Fridgy“ erstellt: Es erzählt in sechs Bildern, wie Sofia abends vor dem Kühlschrank steht und mit Fridgy doch noch etwas Gutes kocht",
+            "Gemeinsam mit einer Kollegin den High-Fidelity-Prototyp in Figma gestaltet",
+            "Die Usability-Tests durchgeführt"
           ]
         }
       ]

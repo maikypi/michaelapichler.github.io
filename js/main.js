@@ -14,24 +14,36 @@
 
 // „import“ holt eine Klasse aus einer anderen Datei.
 // Die andere Datei muss sie dafür mit „export“ freigeben.
-import { ProjectModel } from "./model/ProjectModel.js?v=20261215k";
-import { PhotoModel } from "./model/PhotoModel.js?v=20261215k";
-import { CvModel } from "./model/CvModel.js?v=20261215k";
+import { ProjectModel } from "./model/ProjectModel.js?v=20261218e";
+import { PhotoModel } from "./model/PhotoModel.js?v=20261218e";
+import { CvModel } from "./model/CvModel.js?v=20261218e";
 
-import { HeroView } from "./view/HeroView.js?v=20261215k";
-import { ProjectView } from "./view/ProjectView.js?v=20261215k";
-import { PhotoView } from "./view/PhotoView.js?v=20261215k";
-import { CvView } from "./view/CvView.js?v=20261215k";
+import { HeroView } from "./view/HeroView.js?v=20261218e";
+import { ProjectView } from "./view/ProjectView.js?v=20261218e";
+import { PhotoView } from "./view/PhotoView.js?v=20261218e";
+import { CvView } from "./view/CvView.js?v=20261218e";
 
-import { HeroController } from "./controller/HeroController.js?v=20261215k";
-import { ProjectController } from "./controller/ProjectController.js?v=20261215k";
-import { PhotoController } from "./controller/PhotoController.js?v=20261215k";
+import { HeroController } from "./controller/HeroController.js?v=20261218e";
+import { ProjectController } from "./controller/ProjectController.js?v=20261218e";
+import { PhotoController } from "./controller/PhotoController.js?v=20261218e";
+import { NavController } from "./controller/NavController.js?v=20261218e";
+import { LotusDepthController } from "./controller/LotusDepthController.js?v=20261218e";
+import { ImpressumController } from "./controller/ImpressumController.js?v=20261218e";
 
 // 1. Lotusblüte im Startbereich (braucht keine Daten, nur View + Controller)
 // „new“ erzeugt ein Objekt aus einer Klasse (wie ein Bauplan → fertiges Haus).
 // init() startet danach den Controller: Er zeichnet die Inhalte und meldet die Klicks an.
 const heroController = new HeroController(new HeroView());
 heroController.init();
+
+// 1b. Mitscrollende Leiste oben
+new NavController().init();
+
+// 1c. Räumliche Lotus (Parallax bei Mausbewegung)
+new LotusDepthController().init();
+
+// 1d. Impressum-Fenster
+new ImpressumController().init();
 
 // 2. Projekte
 const projectController = new ProjectController(new ProjectModel(), new ProjectView());

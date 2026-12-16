@@ -40,8 +40,10 @@ export class HeroController {
         const title = hero.querySelector(".hero__portfolio");
         // Danach umgekehrt: Maus über der Blüte → Blüte wieder farbig, „Portfolio“ weiß.
         const fade = (on) => { clearTimeout(this.autoFade); hero.classList.toggle("is-faded", !on); };
+        // Hover nur bei einer echten Maus – am Handy färbt sich alles von selbst und per Antippen
+        const hasMouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
         for (const el of [stage, title]) {
-            if (!el) continue;
+            if (!el || !hasMouse) continue;
             el.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") fade(true); });
             el.addEventListener("pointerleave", (event) => { if (event.pointerType === "mouse") fade(false); });
         }

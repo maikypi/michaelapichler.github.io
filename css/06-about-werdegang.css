@@ -106,3 +106,97 @@
     .skills__group:nth-of-type(5) { justify-self: stretch; flex-direction: column; align-items: flex-start; gap: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { .skills__group { transition: none; } }
+
+/* Praktikumswunsch: gut sichtbar als heller Kasten unter dem Text */
+.about__text > p.about__goal {
+    font-style: normal; font-size: 17px; line-height: 1.6; color: var(--primary-dark);
+    padding: 14px 18px; background: #DDEBDF; border-left: 4px solid #F2C46B; border-radius: 4px; max-width: 62ch;
+}
+.about__goal b { font-weight: 600; color: var(--primary-dark); }
+
+/* Über mich: kurzer Einstieg und drei klare Zeilen statt langer Absätze */
+.about__text > p.about__lead { font-size: 21px; line-height: 1.5; color: var(--primary-dark); }
+.about__facts { margin: 4px 0 4px; display: flex; flex-direction: column; max-width: 640px; }
+.about__facts > div { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 12px 0; border-top: 1px solid rgba(22, 56, 42, .15); }
+.about__facts > div:last-child { border-bottom: 1px solid rgba(22, 56, 42, .15); }
+.about__facts dt { font-family: var(--font-dots); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--primary); padding-top: 4px; }
+.about__facts dd { margin: 0; font-size: 17px; line-height: 1.55; color: var(--text-body); }
+@media (max-width: 600px) { .about__facts > div { grid-template-columns: 1fr; gap: 4px; } }
+
+/* Anordnung: links Text, rechts der Praktikumswunsch als Zettel */
+.about__text { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); grid-template-areas: "title title" "lead side" "facts side"; column-gap: clamp(40px, 7vw, 110px); row-gap: 18px; max-width: none; align-items: start; }
+.about__text > .section__title { grid-area: title; }
+.about__text > .about__lead { grid-area: lead; }
+.about__text > .about__facts { grid-area: facts; }
+.about__side { grid-area: side; display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
+.about__side > p.about__goal {
+    position: relative; margin: 0; padding: 30px 26px 24px; border: 0; border-radius: 0;
+    background: #DDEBDF; rotate: 1.5deg; font-size: 17px; line-height: 1.6; color: var(--primary-dark);
+    box-shadow: 0 16px 32px -20px rgba(22, 56, 42, .5);
+}
+.about__side > p.about__goal::before { content: ""; position: absolute; top: -11px; left: 50%; width: 82px; height: 22px; translate: -50% 0; rotate: -3deg; background: rgba(242, 196, 107, .78); }
+.about__side .about__cv { margin-top: 6px; }
+@media (max-width: 860px) {
+    .about__text { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "lead" "facts" "side"; }
+    .about__side { margin-top: 18px; }
+}
+
+/* ---------- Über mich, Fassung 3: zentriert, kurz, Praktikum zuerst ---------- */
+.about__text { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px; max-width: 920px; margin: 0 auto clamp(48px, 7vw, 84px); }
+.about__text > .section__title { margin: 0; }
+.about__text > p.about__goal {
+    margin: 0; padding: 16px 28px; max-width: none; border: 0; border-radius: 999px; rotate: none;
+    background: #16382A; color: #F5EFE5; font-size: 17px; line-height: 1.55; box-shadow: none;
+}
+.about__text > p.about__goal::before { content: none; }
+.about__text > p.about__goal b { color: #F2C46B; font-weight: 600; }
+.about__text > p.about__lead { margin: 6px 0 0; font-size: 22px; }
+.about__facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; max-width: none; width: 100%; margin: 0; }
+.about__facts > div, .about__facts > div:last-child { display: flex; flex-direction: column; gap: 8px; padding: 6px 24px; border: 0; border-left: 1px solid rgba(22, 56, 42, .15); }
+.about__facts > div:first-child { border-left: 0; }
+.about__facts dt { padding: 0; }
+.about__facts dd { font-size: 16px; line-height: 1.5; }
+.about__text .about__cv { align-self: center; margin-top: 4px; }
+.about__skills-title { margin: 0 0 clamp(28px, 4vw, 44px); text-align: center; font-family: var(--font-display); font-weight: 700; font-size: clamp(26px, 3vw, 34px); color: var(--primary-dark); }
+@media (max-width: 700px) {
+    .about__text > p.about__goal { border-radius: 18px; padding: 16px 20px; }
+    .about__text > p.about__goal br { display: none; }
+    .about__facts { grid-template-columns: minmax(0, 1fr); }
+    .about__facts > div, .about__facts > div:first-child { border-left: 0; border-top: 1px solid rgba(22, 56, 42, .15); padding: 14px 0; }
+}
+.about__eyebrow { display: flex; width: fit-content; margin-inline: auto; }
+@media (max-width: 700px) {
+    .about__facts > div:last-child { border-left: 0; border-top: 1px solid rgba(22, 56, 42, .15); border-bottom: 1px solid rgba(22, 56, 42, .15); padding: 14px 0; }
+}
+
+/* ---------- Eigener dunkler Abschnitt „Meine Skills“ ---------- */
+.about__text { margin-bottom: 0; }
+.skills-section__head { text-align: center; display: flex; flex-direction: column; align-items: center; margin-bottom: clamp(40px, 6vw, 72px); }
+.skills-section .skills__group { box-shadow: 0 22px 40px -22px rgba(0, 0, 0, .7); }
+.skills-section .skills__group:nth-of-type(5) { background: #F2C46B; color: #16382A; }
+.skills-section .skills__group:nth-of-type(5) .skills__title { color: #16382A; }
+.skills-section .skills__group:nth-of-type(5) .skills__list li { color: #16382A; }
+.skills-section .skills__group:nth-of-type(5) .skills__level { color: rgba(22, 56, 42, .7); }
+.skills-section .skills__group:nth-of-type(5)::before { background: rgba(245, 239, 229, .75); }
+.skills-section .skills__group:not(:nth-of-type(5)) .skills__title,
+.skills-section .skills__group:not(:nth-of-type(5)) .skills__list li { color: #16382A; }
+.skills-section .skills__group:not(:nth-of-type(5)) .skills__level { color: #5E6F66; }
+.skills-section .section__head.skills-section__head { width: 100%; max-width: none; margin-inline: auto; text-align: center; align-items: center; }
+.skills-section .section__head.skills-section__head .section__title { margin-inline: auto; }
+
+/* Praktikumswunsch: warmer heller Goldton statt Dunkelgrün */
+.about__text > p.about__goal {
+    background: #F7E6BE; color: #16382A; border: 1px solid rgba(217, 169, 79, .55);
+}
+.about__text > p.about__goal b { color: #16382A; font-weight: 700; }
+/* „Zum Werdegang“: Textlink mit goldener Linie (wie „Kontakt aufnehmen“) */
+.about__text .about__cv--link {
+    display: inline-flex; align-items: center; gap: .55em; padding: 0 0 6px; margin-top: 6px;
+    background: none; border: 0; border-bottom: 2px solid #D9A94F; border-radius: 0; box-shadow: none;
+    font-family: var(--font-dots); font-size: 14px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase;
+    color: #16382A; text-decoration: none; transition: color .2s ease, border-color .2s ease;
+}
+.about__text .about__cv--link span { display: inline-block; transition: transform .25s ease; }
+.about__text .about__cv--link:hover, .about__text .about__cv--link:focus-visible { color: #2F6B4F; border-color: #E58C9E; }
+.about__text .about__cv--link:hover span, .about__text .about__cv--link:focus-visible span { transform: translateX(4px); }
+.about__text .about__cv--link { line-height: 1.2; min-height: 0; height: auto; }

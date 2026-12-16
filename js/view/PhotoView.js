@@ -7,7 +7,7 @@
  *  - die Galerie und die vergrößerte Ansicht (Lightbox)
  */
 
-import { escapeHtml } from "./helpers.js?v=20261215k";
+import { escapeHtml } from "./helpers.js?v=20261218e";
 
 export class PhotoView {
 

@@ -29,10 +29,10 @@
     <link rel="preload" href="assets/fonts/BricolageGrotesque-Bold.woff" as="font" type="font/woff" crossorigin>
 
     <!-- Alle Stylesheets werden über main.css geladen -->
-    <link rel="stylesheet" href="css/main.css?v=20261215k">
+    <link rel="stylesheet" href="css/main.css?v=20261218e">
 
     <!-- JavaScript als Modul: wird erst ausgeführt, wenn die Seite geladen ist -->
-    <script type="module" src="js/main.js?v=20261215k"></script>
+    <script type="module" src="js/main.js?v=20261218e"></script>
 </head>
 <body>
 
@@ -52,6 +52,19 @@
      1. STARTBEREICH (Hero) mit Navigation und Lotusblüte
      Aussehen: css/03-hero.css · Verhalten: js/controller/HeroController.js
      ============================================================= -->
+<!-- Mitscrollende Leiste (dieselbe wie unten auf der Titelseite): bleibt unten am Bildschirm, sobald die Titelseite aus dem Bild ist.
+     Steuerung: js/controller/NavController.js · Aussehen: css/03-hero.css (.sticky-nav) -->
+<nav class="sticky-nav" id="sticky-nav" aria-label="Bereiche">
+    <div class="sticky-nav__links">
+        <a href="#about" data-for="about skills"><span class="sticky-nav__num">01</span><span class="sticky-nav__title">Über mich</span></a>
+        <a href="#projekte" data-for="projekte"><span class="sticky-nav__num">02</span><span class="sticky-nav__title">Projekte</span></a>
+        <a href="#coding" data-for="coding"><span class="sticky-nav__num">03</span><span class="sticky-nav__title">Coding</span></a>
+        <a href="#fotografie" data-for="fotografie"><span class="sticky-nav__num">04</span><span class="sticky-nav__title">Fotografie</span></a>
+        <a href="#werdegang" data-for="werdegang"><span class="sticky-nav__num">05</span><span class="sticky-nav__title">Werdegang</span></a>
+        <a href="#kontakt" data-for="kontakt"><span class="sticky-nav__num">06</span><span class="sticky-nav__title">Kontakt</span></a>
+    </div>
+</nav>
+
 <div class="hero section--dark" id="hero">
 
     <header class="site-header">
@@ -65,8 +78,6 @@
 
     <main class="hero__main">
         <div class="hero__intro">
-            <!-- Stelle und Verfügbarkeit: sofort sichtbar -->
-            <p class="hero__avail">Suche ein <b>Vollzeit-Berufspraktikum</b> im <b>UI/UX Design</b><br>ab <b>August 2027</b> · mind. 70 Arbeitstage</p>
         </div>
 
         <!-- Bühne: zwei Lotus-Ebenen (Goldlinien + Farbe) und Funkeln – die Blüte steht allein -->
@@ -97,7 +108,7 @@
             </svg>
 
             <svg class="lotus lotus--color" viewBox="-240 -180 1120 960" aria-hidden="true">
-              <defs><linearGradient id="g-r1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E9A78"/><stop offset="1" stop-color="#BFDCC8" stop-opacity=".55"/></linearGradient><linearGradient id="g-r2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9A94F"/><stop offset="1" stop-color="#F4E1B5" stop-opacity=".6"/></linearGradient><linearGradient id="g-r3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E07F5F"/><stop offset="1" stop-color="#F7CDB8" stop-opacity=".6"/></linearGradient><linearGradient id="g-r4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E58C9E"/><stop offset="1" stop-color="#F8D6DD" stop-opacity=".65"/></linearGradient><linearGradient id="g-r5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9577A"/><stop offset="1" stop-color="#F4B9C8" stop-opacity=".75"/></linearGradient><linearGradient id="g-blue" x1="0" y1="0.1" x2="0.9" y2="1"><stop offset="0" style="stop-color:var(--petal-2);stop-opacity:0.95"/><stop offset="0.55" style="stop-color:var(--petal-3);stop-opacity:0.45"/><stop offset="1" style="stop-color:var(--petal-3);stop-opacity:0"/></linearGradient><linearGradient id="g-navy" x1="1" y1="0.1" x2="0.1" y2="1"><stop offset="0" style="stop-color:var(--petal-1);stop-opacity:0.9"/><stop offset="0.6" style="stop-color:var(--petal-2);stop-opacity:0.35"/><stop offset="1" style="stop-color:var(--petal-2);stop-opacity:0"/></linearGradient><linearGradient id="g-sand" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" style="stop-color:var(--petal-4);stop-opacity:0.7"/><stop offset="0.6" style="stop-color:var(--petal-5);stop-opacity:0.35"/><stop offset="1" style="stop-color:var(--petal-5);stop-opacity:0"/></linearGradient></defs>
+              <defs><filter id="petal-depth" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#0B2118" flood-opacity=".45"/></filter><linearGradient id="g-r1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E9A78"/><stop offset="1" stop-color="#BFDCC8" stop-opacity=".55"/></linearGradient><linearGradient id="g-r2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9A94F"/><stop offset="1" stop-color="#F4E1B5" stop-opacity=".6"/></linearGradient><linearGradient id="g-r3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E07F5F"/><stop offset="1" stop-color="#F7CDB8" stop-opacity=".6"/></linearGradient><linearGradient id="g-r4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E58C9E"/><stop offset="1" stop-color="#F8D6DD" stop-opacity=".65"/></linearGradient><linearGradient id="g-r5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9577A"/><stop offset="1" stop-color="#F4B9C8" stop-opacity=".75"/></linearGradient><linearGradient id="g-blue" x1="0" y1="0.1" x2="0.9" y2="1"><stop offset="0" style="stop-color:var(--petal-2);stop-opacity:0.95"/><stop offset="0.55" style="stop-color:var(--petal-3);stop-opacity:0.45"/><stop offset="1" style="stop-color:var(--petal-3);stop-opacity:0"/></linearGradient><linearGradient id="g-navy" x1="1" y1="0.1" x2="0.1" y2="1"><stop offset="0" style="stop-color:var(--petal-1);stop-opacity:0.9"/><stop offset="0.6" style="stop-color:var(--petal-2);stop-opacity:0.35"/><stop offset="1" style="stop-color:var(--petal-2);stop-opacity:0"/></linearGradient><linearGradient id="g-sand" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" style="stop-color:var(--petal-4);stop-opacity:0.7"/><stop offset="0.6" style="stop-color:var(--petal-5);stop-opacity:0.35"/><stop offset="1" style="stop-color:var(--petal-5);stop-opacity:0"/></linearGradient></defs>
               <g transform="translate(320 482)">
                 <path style="--sx:-1;--r:104deg" d="M0 0 C-84.5 -94.2 -84.5 -230.8 0 -325.0 C84.5 -230.8 84.5 -94.2 0 0 Z" fill="url(#g-r1)"/>
                 <path style="--sx:1;--r:104deg" d="M0 0 C-84.5 -94.2 -84.5 -230.8 0 -325.0 C84.5 -230.8 84.5 -94.2 0 0 Z" fill="url(#g-r1)"/>
@@ -121,9 +132,9 @@
 
             <!-- Kontakt-Button: immer sichtbar, sitzt dort, wo die Blätter zusammenlaufen (= Unterkante des Fotos) -->
             <!-- Großer Titel „Portfolio“ – liegt vor der Blüte -->
+            <p class="hero__name">Michaela Pichler</p>
             <p class="hero__portfolio">Portfolio</p>
 
-            <a class="btn hero__contact" href="#kontakt">Kontakt</a>
 
             <!-- Codezeilen, die beim Aufblühen eingetippt werden.
                  --n = Anzahl der Zeichen (damit die Tipp-Animation genau passt)
@@ -146,6 +157,7 @@
         <a href="#coding"><span class="hero__index-num">03</span><span class="hero__index-title">Coding</span></a>
         <a href="#fotografie"><span class="hero__index-num">04</span><span class="hero__index-title">Fotografie</span></a>
         <a href="#werdegang"><span class="hero__index-num">05</span><span class="hero__index-title">Werdegang</span></a>
+        <a href="#kontakt"><span class="hero__index-num">06</span><span class="hero__index-title">Kontakt</span></a>
     </nav>
 </div>
 
@@ -164,18 +176,44 @@
 
         <div class="about__text">
             <h2 class="section__title" id="about-title">Hallo, ich bin Michaela.</h2>
-            <p>Ich studiere Design of Digital Products in Hagenberg und gestalte digitale Produkte, die sich für Menschen richtig anfühlen.</p>
-            <p>Davor war ich acht Jahre im Sozialbereich tätig. Dort habe ich gelernt, genau hinzuhören und Bedürfnisse zu verstehen, die nicht laut ausgesprochen werden. Genau das bringe ich heute in meine Gestaltung mit.</p>
-            <p class="about__goal">Praktikum ab August 2027, möglich bis Ende Jänner 2028.</p>
-            <!-- Schneller Weg zum Lebenslauf (führt zum Werdegang) -->
-            <a class="btn about__cv" href="#werdegang">Zum Werdegang ›</a>
+            <div class="about__wish">
+                <span class="about__wish-label"><svg class="eyebrow__lotus" aria-hidden="true"><use href="#mini-lotus"/></svg>Ich suche</span>
+                <p class="about__wish-title">ein Vollzeit-Berufspraktikum im UI/UX Design</p>
+                <p class="about__wish-meta">ab August 2027 · mind. 70 Arbeitstage · möglich bis Ende Jänner 2028</p>
+            </div>
+            <p class="about__lead">Ich gestalte digitale Produkte mit Struktur und Gefühl.</p>
+            <dl class="about__facts">
+                <div><dt>Heute</dt><dd>Studium Design of Digital Products in Hagenberg</dd></div>
+                <div><dt>Davor</dt><dd>Acht Jahre im Sozialbereich, dort habe ich genau hinhören gelernt</dd></div>
+                <div><dt>Mein Ansatz</dt><dd>Ordnung in Komplexes bringen, damit es sich leicht anfühlt</dd></div>
+            </dl>
+            <a class="about__cv about__cv--link" href="#werdegang">Zum Werdegang <span aria-hidden="true">→</span></a>
+        </div>
+
 
 
         </div>
 
+    </div>
+</section>
+
+
+
+<!-- =============================================================
+     1b. SKILLS: Foto in der Mitte, Kenntnisse als Notizzettel
+     Aussehen: css/06-about-werdegang.css (.skills)
+     ============================================================= -->
+<section class="section section--dark skills-section" id="skills" aria-labelledby="skills-title">
+    <div class="section__inner">
+
+        <header class="section__head skills-section__head">
+            <span class="eyebrow"><svg class="eyebrow__lotus" aria-hidden="true"><use href="#mini-lotus"/></svg>Skills</span>
+            <h2 class="section__title" id="skills-title">Meine Skills</h2>
+        </header>
+
         <!-- Darunter: Foto in der Mitte, Kenntnisse als Notizzettel rundherum -->
         <div class="skills">
-            <figure class="about__foto"><img src="assets/img/person/about-collage-web.png?v=4" alt="Collage: Porträt von Michaela Pichler als festgeklebter Fotoabzug, mit, Lotus-Skizze, zwei Post-its und einem Handy-Screen mit Design, Empathie und Struktur" width="800" height="900" loading="lazy"></figure>
+            <figure class="about__foto"><img src="assets/img/person/about-collage-web.png?v=5" alt="Collage: Porträt von Michaela Pichler als festgeklebter Fotoabzug, mit, Lotus-Skizze, zwei Post-its und einem Handy-Screen mit Design, Empathie und Struktur" width="800" height="900" loading="lazy"></figure>
             <div class="skills__group">
                 <h3 class="skills__title">UX &amp; Design</h3>
                 <ul class="skills__list">
@@ -222,49 +260,9 @@
             </div>
         </div>
 
-        </div>
-
     </div>
 </section>
 
-
-<!-- =============================================================
-     2b. EINBLICK: Keksfunkeln auf einen Blick
-     Jedes Gerät öffnet beim Klick das passende Projekt (data-project-id).
-     Aussehen: css/04-projekte.css (.devices)
-     ============================================================= -->
-<section class="section einblick" id="einblick" aria-labelledby="einblick-title">
-    <div class="section__inner">
-        <header class="section__head">
-            <span class="eyebrow"><svg class="eyebrow__lotus" aria-hidden="true"><use href="#mini-lotus"/></svg>Einblick</span>
-            <h2 class="section__title" id="einblick-title">Screens auf einen Blick</h2>
-            <p class="section__lead">Keksfunkeln: eine App zum Weihnachtskekse-Backen mit Rezepten aus dem Dorf und von Food-Blogs. Gestaltet zu zweit mit einer Kollegin – für iOS nach Apple HIG und für Android nach Material Design.</p>
-        </header>
-        <!-- Keksfunkeln: Klick öffnet das Projekt -->
-        <div class="devices">
-            <a class="device device--phone device--tall" href="#projekte" data-project-id="keksfunkeln">
-                <span class="device__frame"><img src="assets/img/projekte/keks-ios-start.jpg" alt="Keksfunkeln: Startscreen mit Logo und Illustration von Mama und Kind beim Backen" width="780" height="1688" loading="lazy"></span>
-                <span class="device__cap">Keksfunkeln · Start</span>
-            </a>
-            <a class="device device--phone device--tall" href="#projekte" data-project-id="keksfunkeln">
-                <span class="device__frame"><img src="assets/img/projekte/keks-ios-entdecken.jpg" alt="Keksfunkeln: Entdecken mit Suche, Kategorien und Rezept des Tages" width="780" height="1688" loading="lazy"></span>
-                <span class="device__cap">Keksfunkeln · Entdecken</span>
-            </a>
-            <a class="device device--phone device--tall" href="#projekte" data-project-id="keksfunkeln">
-                <span class="device__frame"><img src="assets/img/projekte/keks-ios-rezept.jpg" alt="Keksfunkeln: Rezept Linzer Augen mit Zutatenliste" width="780" height="1688" loading="lazy"></span>
-                <span class="device__cap">Keksfunkeln · Rezept</span>
-            </a>
-            <a class="device device--phone device--tall" href="#projekte" data-project-id="keksfunkeln">
-                <span class="device__frame"><img src="assets/img/projekte/keks-ios-backmodus.jpg" alt="Keksfunkeln: Back-Modus mit Timer und Familien-Modus" width="780" height="1688" loading="lazy"></span>
-                <span class="device__cap">Keksfunkeln · Back-Modus</span>
-            </a>
-            <a class="device device--phone device--tall" href="#projekte" data-project-id="keksfunkeln">
-                <span class="device__frame"><img src="assets/img/projekte/keks-ios-blogger.jpg" alt="Keksfunkeln: Profil der Backstube mit Links und Rezepten" width="780" height="1688" loading="lazy"></span>
-                <span class="device__cap">Keksfunkeln · Blog-Profil</span>
-            </a>
-        </div>
-    </div>
-</section>
 
 <!-- =============================================================
      2. PROJEKTE
@@ -357,11 +355,14 @@
 
 
 
+
+
+
 <!-- =============================================================
      5. WERDEGANG
      Einträge: js/daten/werdegang.js · Aussehen: css/06-about-werdegang.css
      ============================================================= -->
-<section class="section" id="werdegang" aria-labelledby="werdegang-title">
+<section class="section section--dark werdegang" id="werdegang" aria-labelledby="werdegang-title">
     <div class="section__inner">
 
         <header class="section__head">
@@ -370,12 +371,13 @@
             <p class="section__lead">Seit 2025 studiere ich Design of Digital Products. Davor habe ich acht Jahre mit Menschen gearbeitet. Das hilft mir heute, Bedürfnisse zu verstehen und daraus klare digitale Produkte zu machen.</p>
         </header>
 
+
+
         <!-- Hier setzt CvView die zwei Spalten ein -->
         <div class="cv" id="cv-columns"></div>
 
     </div>
 </section>
-
 
 <!-- =============================================================
      6. KONTAKT + FOOTER
@@ -396,12 +398,16 @@
         </dl>
     </div>
 
-    <img class="garten" src="assets/img/deko/lotus-garten.svg" alt="" aria-hidden="true" width="1440" height="380" loading="eager" decoding="sync">
+
 
     <footer class="site-footer">
         <span class="site-footer__brand"><svg class="site-footer__logo" viewBox="0 0 88 56" aria-hidden="true" focusable="false"><g fill="#16382A"><circle cx="4" cy="4" r="3"/><circle cx="36" cy="4" r="3"/><circle cx="4" cy="12" r="3"/><circle cx="12" cy="12" r="3"/><circle cx="28" cy="12" r="3"/><circle cx="36" cy="12" r="3"/><circle cx="4" cy="20" r="3"/><circle cx="20" cy="20" r="3"/><circle cx="36" cy="20" r="3"/><circle cx="4" cy="28" r="3"/><circle cx="36" cy="28" r="3"/><circle cx="4" cy="36" r="3"/><circle cx="36" cy="36" r="3"/><circle cx="4" cy="44" r="3"/><circle cx="36" cy="44" r="3"/><circle cx="4" cy="52" r="3"/><circle cx="36" cy="52" r="3"/></g><g fill="#2F6B4F"><circle cx="60" cy="4" r="3"/><circle cx="68" cy="4" r="3"/><circle cx="76" cy="4" r="3"/><circle cx="60" cy="12" r="3"/><circle cx="84" cy="12" r="3"/><circle cx="60" cy="20" r="3"/><circle cx="84" cy="20" r="3"/><circle cx="60" cy="28" r="3"/><circle cx="68" cy="28" r="3"/><circle cx="76" cy="28" r="3"/><circle cx="60" cy="36" r="3"/><circle cx="60" cy="44" r="3"/><circle cx="60" cy="52" r="3"/></g></svg>© 2026 Michaela Pichler</span>
+        <button class="site-footer__impressum" type="button" data-open-impressum>Impressum</button>
         <a href="#">Nach oben <span aria-hidden="true">↑</span></a>
     </footer>
+
+    <img class="garten" src="assets/img/deko/lotus-garten.svg?v=2" alt="" aria-hidden="true" width="1440" height="380" loading="eager" decoding="sync">
+
 </section>
 
 
@@ -430,5 +436,19 @@
     <p class="lightbox__cap"><span class="lightbox__title"></span><span class="lightbox__exif"></span></p>
 </dialog>
 
+
+<!-- Impressum (Offenlegung nach § 25 Abs. 5 Mediengesetz, „kleine Website“) – öffnet sich als Fenster -->
+<dialog class="impressum" id="impressum" aria-labelledby="impressum-title">
+    <h2 id="impressum-title">Impressum</h2>
+    <p class="impressum__label">Offenlegung gemäß § 25 Mediengesetz</p>
+    <dl>
+        <div><dt>Medieninhaberin</dt><dd>Michaela Pichler</dd></div>
+        <div><dt>Wohnort</dt><dd>Linz, Österreich</dd></div>
+        <div><dt>Inhalt der Website</dt><dd>Persönliches Portfolio: Präsentation meiner Arbeiten aus Studium und Projekten</dd></div>
+        <div><dt>Kontakt</dt><dd><a href="mailto:pichler_michaela@gmx.at">pichler_michaela@gmx.at</a></dd></div>
+    </dl>
+    <p class="impressum__note">Gruppenprojekte sind auf der Website als solche gekennzeichnet. Die Rechte an den Projekten liegen bei den jeweiligen Teams.</p>
+    <button class="impressum__close" type="button" data-close-impressum>Schließen</button>
+</dialog>
 </body>
 </html>
