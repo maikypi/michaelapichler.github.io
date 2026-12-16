@@ -422,14 +422,14 @@ p.project__meta, p.project__text { color: var(--text-body); }
 .hero__index-title,
 .section--dark .section__title,
 .section--dark h2,
-.section--dark h3:not(.skills__title) {
+.section--dark h3:not(.skills__title):not(.project__title) {
     background-image: linear-gradient(100deg, #C9DECF 0%, #F5EFE5 22%, #EEF0E6 38%, #B9D6C2 52%, #F5EFE5 68%, #DCE9DE 84%, #C2DAC9 100%);
     background-size: 100% 100%;
     -webkit-background-clip: text; background-clip: text;
     -webkit-text-fill-color: transparent; color: transparent;
 }
 /* Fließtext auf Dunkel: kein hartes Weiß, sondern weiches Creme */
-.section--dark p, .section--dark li, .section--dark dd, .hero__index { color: rgba(245, 239, 229, .84); }
+.section--dark p:not(.project p), .section--dark li:not(.project li), .section--dark dd, .hero__index { color: rgba(245, 239, 229, .84); }
 
 .hero .hero__name, .site-header .site-role, .hero__index-title { opacity: 1 !important; text-shadow: none !important; }
 .hero .hero__name { font-weight: 600; }
@@ -438,3 +438,107 @@ p.project__meta, p.project__text { color: var(--text-body); }
     background-image: none !important; -webkit-text-fill-color: var(--dunkelgruen) !important; color: var(--dunkelgruen) !important;
 }
 #kontakt p, #kontakt li { color: rgba(22, 56, 42, .86) !important; }
+
+/* ---------- Kontaktkarte: persönliche Angaben in einem Rahmen ---------- */
+#kontakt .contact__card {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+    width: min(880px, 100%); margin: clamp(32px, 4vw, 48px) auto 0; padding: 0;
+    border: 1.5px solid var(--dunkelgruen); border-radius: 22px; overflow: hidden;
+    background: rgba(255, 255, 255, .35); text-align: left;
+}
+#kontakt .contact__row { position: relative; display: flex; align-items: center; gap: 14px; padding: 20px 22px; }
+#kontakt .contact__row + .contact__row { border-left: 1px solid rgba(22, 56, 42, .16); }
+#kontakt .contact__row:has(a) { cursor: pointer; transition: background .2s; }
+#kontakt .contact__row:has(a):hover { background: rgba(168, 205, 181, .25); }
+#kontakt .contact__row a::after { content: ""; position: absolute; inset: 0; }   /* ganze Zeile antippbar */
+#kontakt .contact__row a, #kontakt .contact__row a:hover { border: 0 !important; color: var(--dunkelgruen) !important; }
+#kontakt .contact__icon { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--mint); }
+#kontakt .contact__icon svg { width: 18px; height: 18px; fill: none; stroke: var(--dunkelgruen); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#kontakt .contact__card dt { margin: 0 0 4px; font: 500 10px/1 var(--font-body); letter-spacing: .16em; text-transform: uppercase; }
+#kontakt .contact__card dd { margin: 0; font-size: 15px; font-weight: 500; word-break: break-word; }
+#kontakt .contact__arrow { margin-left: auto; font-size: 18px; color: var(--dunkelgruen); }
+
+/* Fußzeile klar abgesetzt: eigene Linie, klein und leise, gehört nicht zum Kontakt */
+#kontakt .site-footer {
+    width: min(880px, calc(100% - 48px)); margin: clamp(56px, 7vw, 88px) auto 0 !important;
+    padding: 16px 0 18px !important; border-top: 1px solid rgba(22, 56, 42, .18) !important;
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 20px;
+    font-size: 13px; opacity: .75;
+}
+#kontakt .site-footer__logo { width: 22px; }
+#kontakt .site-footer__brand { gap: 8px; }
+
+@media (max-width: 760px) {
+    #kontakt .contact__card { grid-template-columns: 1fr; width: 100%; }
+    #kontakt .contact__row + .contact__row { border-left: 0; border-top: 1px solid rgba(22, 56, 42, .16); }
+    #kontakt .contact__row { padding: 16px 18px; }
+    #kontakt .site-footer { font-size: 12px; gap: 6px 14px; }
+}
+#kontakt .contact__card { grid-template-columns: 1.4fr 1fr 1fr; width: min(940px, 100%); }
+#kontakt .contact__card dd { word-break: normal; white-space: nowrap; }
+#kontakt .site-footer__impressum { font: inherit !important; }
+#kontakt .site-footer { width: min(940px, calc(100% - 48px)); }
+@media (max-width: 760px) {
+    #kontakt .contact__card { grid-template-columns: 1fr; }
+    #kontakt .contact__card dd { white-space: normal; overflow-wrap: anywhere; }
+    #kontakt .site-footer { flex-wrap: nowrap; gap: 14px; }
+    #kontakt .site-footer__name { display: none; }   /* am Handy nur „© 2026", damit alles in eine Zeile passt */
+}
+
+/* ---------- Kontakt Variante C: dunkle Karte, keine Linien ---------- */
+#kontakt .contact__big { border-bottom: 0 !important; text-decoration: none; }
+#kontakt .contact__card {
+    border: 0 !important; background: var(--dunkelgruen) !important; border-radius: 24px;
+    box-shadow: 0 22px 40px -26px rgba(22, 56, 42, .7);
+}
+#kontakt .contact__row + .contact__row { border: 0 !important; }
+#kontakt .contact__card dt { color: var(--mint) !important; }
+#kontakt .contact__card dd, #kontakt .contact__card dd a, #kontakt .contact__card a:hover,
+#kontakt .contact__arrow { color: var(--creme) !important; }
+#kontakt .contact__icon { background: rgba(168, 205, 181, .2); }
+#kontakt .contact__icon svg { stroke: var(--mint); }
+#kontakt .contact__row:has(a):hover { background: rgba(168, 205, 181, .12); }
+#kontakt .contact__row:has(a):hover .contact__arrow { translate: 3px 0; }
+#kontakt .contact__arrow { transition: translate .2s; }
+#kontakt .contact__row:focus-within { outline: 2px solid var(--mint); outline-offset: -4px; border-radius: 18px; }
+#kontakt .site-footer { border-top: 0 !important; opacity: .6; margin-top: clamp(64px, 8vw, 96px) !important; }
+@media (max-width: 760px) { #kontakt .contact__card { padding: 6px 0; } #kontakt .contact__row { padding: 13px 18px; } }
+#kontakt .site-footer__impressum { border: 0 !important; text-decoration: none !important; box-shadow: none !important; background: none !important; }
+
+/* ---------- Kontakt Variante B: persönlich mit Foto ---------- */
+#kontakt .contact__inner { display: flex; flex-direction: column; align-items: center; text-align: center; }
+#kontakt .contact__avatar {
+    width: clamp(96px, 9vw, 120px); height: clamp(96px, 9vw, 120px); border-radius: 50%;
+    object-fit: cover; object-position: center 22%; border: 4px solid var(--mint); margin: 0 0 22px;
+}
+#kontakt .contact__kicker { margin: 0 0 10px; }
+#kontakt .contact__big { margin: 0; border: 0 !important; cursor: default; }
+#kontakt .contact__say { max-width: 34ch; margin: 16px 0 28px; font-size: clamp(16px, 1.3vw, 18px); line-height: 1.55; }
+#kontakt .contact__mailbtn {
+    display: inline-flex; align-items: center; gap: 12px; padding: 16px 28px; border-radius: 999px;
+    background: var(--dunkelgruen); color: var(--creme) !important; font-weight: 600; font-size: 16px; text-decoration: none;
+    transition: translate .2s, box-shadow .2s;
+}
+#kontakt .contact__mailbtn svg { width: 19px; height: 19px; fill: none; stroke: var(--mint); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#kontakt .contact__mailbtn:hover, #kontakt .contact__mailbtn:focus-visible { translate: 0 -2px; box-shadow: 0 14px 26px -16px rgba(22, 56, 42, .8); }
+#kontakt .contact__mailbtn:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
+#kontakt .contact__more { display: flex; gap: 12px; justify-content: center; margin: 18px 0 0; font-size: 15px; }
+#kontakt .contact__more a { color: var(--dunkelgruen) !important; text-decoration: none; }
+#kontakt .contact__more a:hover { text-decoration: underline; text-decoration-color: var(--mint); text-underline-offset: 4px; }
+@media (max-width: 400px) { #kontakt .contact__mailbtn { padding: 15px 22px; font-size: 15px; } }
+#kontakt .contact__emblem { margin: 0 0 18px; }
+/* Fußzeile weiter nach unten, knapp über die Blumen (der transparente obere Teil der Wiese liegt darunter) */
+#kontakt .site-footer { margin-top: clamp(120px, 14vw, 180px) !important; position: relative; z-index: 2; }
+#kontakt .garten { margin-top: clamp(-150px, -9vw, -60px) !important; position: relative; z-index: 1; }
+/* Fußzeile sitzt als dunkelgrüner Boden direkt unter den Blumen, statt in der Luft zu hängen */
+#kontakt .garten { display: block; margin-top: clamp(56px, 7vw, 96px) !important; margin-bottom: -2px !important; }
+#kontakt .site-footer {
+    width: 100% !important; margin: 0 !important; padding: 16px 24px 18px !important;
+    background: var(--dunkelgruen) !important; opacity: 1 !important; border: 0 !important;
+}
+#kontakt .site-footer, #kontakt .site-footer a, #kontakt .site-footer span, #kontakt .site-footer__impressum { color: rgba(245, 239, 229, .8) !important; }
+#kontakt .site-footer a:hover, #kontakt .site-footer__impressum:hover { color: var(--mint) !important; }
+#kontakt .site-footer__logo g { fill: var(--mint) !important; }
+#kontakt .site-footer { width: 100vw !important; max-width: none !important; margin-left: calc(50% - 50vw) !important; margin-right: 0 !important; box-sizing: border-box; }
+#kontakt { overflow-x: clip; }
+@media (max-width: 760px) { #kontakt .garten { margin-top: 24px !important; } }
