@@ -10,7 +10,7 @@
  *  - die Detailansicht im Dialog-Fenster
  */
 
-import { escapeHtml, icons } from "./helpers.js?v=20261218o";
+import { escapeHtml, icons } from "./helpers.js?v=20261218s";
 
 export class ProjectView {
 

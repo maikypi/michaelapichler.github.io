@@ -542,3 +542,6 @@ p.project__meta, p.project__text { color: var(--text-body); }
 #kontakt .site-footer { width: 100vw !important; max-width: none !important; margin-left: calc(50% - 50vw) !important; margin-right: 0 !important; box-sizing: border-box; }
 #kontakt { overflow-x: clip; }
 @media (max-width: 760px) { #kontakt .garten { margin-top: 24px !important; } }
+
+/* Über mich: kurze Geschichte statt Spalten mit Linien */
+.about__story { max-width: 46ch; margin: 14px auto 26px; text-align: center; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.65; color: rgba(22, 56, 42, .82); }
