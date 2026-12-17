@@ -638,3 +638,24 @@ p.project__meta, p.project__text { color: var(--text-body); }
 @keyframes pond-sway { 0%, 100% { rotate: -2deg; } 50% { rotate: 2deg; } }
 /* Tablet und Handy: die große Blüte füllt die Breite, dort keine kleinen Blüten */
 @media (max-width: 960px) { .hero__pond { display: none; } }
+
+/* ---------- Mitscrollende Leiste mit den Farben der Lotusblüte ---------- */
+.sticky-nav { border-top: 0 !important; }
+.sticky-nav::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; pointer-events: none;
+    background: linear-gradient(90deg, #D9A94F, #E07F5F 22%, #E58C9E 40%, #C9577A 50%, #E58C9E 60%, #E07F5F 78%, #D9A94F);
+}
+/* aktiver Bereich: Markierung im Rosa der Blüte, Titel in zartem Rosa */
+.sticky-nav__links a::after { background: linear-gradient(90deg, #E58C9E, #C9577A) !important; height: 3px; }
+.sticky-nav__links a:hover .sticky-nav__title,
+.sticky-nav__links a.is-active .sticky-nav__title { color: #F4B9C8 !important; }
+.sticky-nav__links a.is-active .sticky-nav__num { color: #F3A6BC !important; }
+
+/* ---------- Schmalere Leiste: Nummer und Titel in einer Zeile ---------- */
+.sticky-nav__links a { flex-direction: row !important; align-items: baseline; gap: 8px !important; padding-block: 11px !important; }
+.sticky-nav__num { font-size: 11px !important; }
+.sticky-nav__title { font-size: 15px !important; }
+@media (max-width: 760px) {
+    .sticky-nav__links a { padding: 14px 12px !important; gap: 6px !important; }   /* Tippfläche ca. 44 px */
+    .sticky-nav__title { font-size: 14px !important; }
+}
