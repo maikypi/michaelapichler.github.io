@@ -8,7 +8,7 @@
  * Die eigentlichen Texte stehen in js/daten/projekte.js.
  */
 
-import { projects } from "../daten/projekte.js?v=20261219e";
+import { projects } from "../daten/projekte.js?v=20261219f";
 
 // „class“ ist ein Bauplan. „export“ erlaubt anderen Dateien, ihn zu importieren.
 export class ProjectModel {

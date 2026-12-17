@@ -604,3 +604,6 @@ p.project__meta, p.project__text { color: var(--text-body); }
 .project__link[data-project-id="taskzilla"] .project__media { background: #DDE7F7 !important; }   /* TaskZilla-Blau */
 .project__link[data-project-id="io-bot"] .project__media    { background: #E3E0F4 !important; }   /* Lila der Chat-Blasen */
 .project__link[data-project-id="poster"] .project__media    { background: #F7E6B8 !important; }   /* Gelb des Posters */
+/* Blumenwiese näher an den Kontakt: weniger Luft zwischen Links und Blumen */
+#kontakt .garten { margin-top: clamp(-40px, -2vw, 0px) !important; }
+@media (max-width: 760px) { #kontakt .garten { margin-top: -6px !important; } }
