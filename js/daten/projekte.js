@@ -772,7 +772,7 @@ export const projects = [
       "Dialog-Design"
     ],
     image: {
-      src: "assets/img/projekte/io-bot-karte.jpg?v=1",
+      src: "assets/img/projekte/io-bot-karte.jpg?v=2",
       alt: "Screenshot aus dem IO-Bot: Nach der Frage nach Funding and Scholarships fragt der Bot, ob das Ziel schon feststeht, und bietet drei Antworten an: Partneruni der FH OÖ, Nicht-Partneruni (Freemover) oder noch nicht entschieden.",
       width: 1200,
       height: 750,
