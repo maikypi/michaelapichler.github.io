@@ -14,21 +14,21 @@
 
 // „import“ holt eine Klasse aus einer anderen Datei.
 // Die andere Datei muss sie dafür mit „export“ freigeben.
-import { ProjectModel } from "./model/ProjectModel.js?v=20261219n";
-import { PhotoModel } from "./model/PhotoModel.js?v=20261219n";
-import { CvModel } from "./model/CvModel.js?v=20261219n";
+import { ProjectModel } from "./model/ProjectModel.js?v=20261219s";
+import { PhotoModel } from "./model/PhotoModel.js?v=20261219s";
+import { CvModel } from "./model/CvModel.js?v=20261219s";
 
-import { HeroView } from "./view/HeroView.js?v=20261219n";
-import { ProjectView } from "./view/ProjectView.js?v=20261219n";
-import { PhotoView } from "./view/PhotoView.js?v=20261219n";
-import { CvView } from "./view/CvView.js?v=20261219n";
+import { HeroView } from "./view/HeroView.js?v=20261219s";
+import { ProjectView } from "./view/ProjectView.js?v=20261219s";
+import { PhotoView } from "./view/PhotoView.js?v=20261219s";
+import { CvView } from "./view/CvView.js?v=20261219s";
 
-import { HeroController } from "./controller/HeroController.js?v=20261219n";
-import { ProjectController } from "./controller/ProjectController.js?v=20261219n";
-import { PhotoController } from "./controller/PhotoController.js?v=20261219n";
-import { NavController } from "./controller/NavController.js?v=20261219n";
-import { LotusDepthController } from "./controller/LotusDepthController.js?v=20261219n";
-import { ImpressumController } from "./controller/ImpressumController.js?v=20261219n";
+import { HeroController } from "./controller/HeroController.js?v=20261219s";
+import { ProjectController } from "./controller/ProjectController.js?v=20261219s";
+import { PhotoController } from "./controller/PhotoController.js?v=20261219s";
+import { NavController } from "./controller/NavController.js?v=20261219s";
+import { LotusDepthController } from "./controller/LotusDepthController.js?v=20261219s";
+import { ImpressumController } from "./controller/ImpressumController.js?v=20261219s";
 
 // 1. Lotusblüte im Startbereich (braucht keine Daten, nur View + Controller)
 // „new“ erzeugt ein Objekt aus einer Klasse (wie ein Bauplan → fertiges Haus).

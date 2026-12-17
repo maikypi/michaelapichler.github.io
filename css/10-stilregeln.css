@@ -659,3 +659,25 @@ p.project__meta, p.project__text { color: var(--text-body); }
     .sticky-nav__links a { padding: 14px 12px !important; gap: 6px !important; }   /* Tippfläche ca. 44 px */
     .sticky-nav__title { font-size: 14px !important; }
 }
+
+/* Titelseiten-Leiste etwas kleiner, damit sie zur schmalen mitlaufenden Leiste passt */
+.hero__index-title { font-size: 19px !important; }
+.hero__index-num { font-size: 13px !important; }
+/* Titelseiten-Leiste zentriert: jeder Eintrag mittig in seiner Spalte */
+@media (min-width: 761px) {
+    .hero__index a { align-items: center; text-align: center; }
+}
+/* Mitlaufende Leiste genauso zentriert wie auf der Titelseite */
+@media (min-width: 761px) { .sticky-nav__links a { justify-content: center; } }
+
+/* ---------- PORTFOLIO: ruhig Perlmutt, beim Hovern fließen die Lotusfarben ein ----------
+   Oben liegt eine Perlmutt-Schicht (links durchsichtig), darunter die Farben der Blüte.
+   Ruhezustand: Perlmutt deckt das Wort ab. Hover: die Schicht gleitet weg, Rosa bis Gold kommt durch. */
+.hero .hero__portfolio, .hero.is-faded .hero__portfolio {
+    background-image:
+        linear-gradient(90deg, rgba(245,239,229,0) 0%, rgba(245,239,229,0) 40%, #DCE9DE 50%, #F5EFE5 60%, #C9DECF 72%, #F5EFE5 84%, #DCE9DE 100%),
+        linear-gradient(90deg, #F4B9C8 0%, #E58C9E 22%, #E07F5F 48%, #F2C46B 74%, #F4B9C8 100%) !important;
+    background-size: 250% 100%, 100% 100% !important;
+}
+.hero.is-faded .hero__portfolio { background-position: 100% 0, 0 0 !important; }
+.hero:not(.is-faded) .hero__portfolio { background-position: 0 0, 0 0 !important; }
