@@ -29,10 +29,10 @@
     <link rel="preload" href="assets/fonts/BricolageGrotesque-Bold.woff" as="font" type="font/woff" crossorigin>
 
     <!-- Alle Stylesheets werden über main.css geladen -->
-    <link rel="stylesheet" href="css/main.css?v=20261219f">
+    <link rel="stylesheet" href="css/main.css?v=20261219k">
 
     <!-- JavaScript als Modul: wird erst ausgeführt, wenn die Seite geladen ist -->
-    <script type="module" src="js/main.js?v=20261219f"></script>
+    <script type="module" src="js/main.js?v=20261219k"></script>
 </head>
 <body>
 
@@ -123,12 +123,13 @@
               </g>
             </svg>
 
-            <svg class="sparkles" viewBox="0 0 640 560" aria-hidden="true">
-                <path class="sparkle" transform="translate(222 -24)" d="M0 -16 L3.5 -3.5 L16 0 L3.5 3.5 L0 16 L-3.5 3.5 L-16 0 L-3.5 -3.5 Z"/>
-                <path class="sparkle sparkle--dot" transform="translate(298 0) scale(.38)" d="M0 -16 L3.5 -3.5 L16 0 L3.5 3.5 L0 16 L-3.5 3.5 L-16 0 L-3.5 -3.5 Z"/>
-                <path class="sparkle" transform="translate(342 566)" d="M0 -16 L3.5 -3.5 L16 0 L3.5 3.5 L0 16 L-3.5 3.5 L-16 0 L-3.5 -3.5 Z"/>
-                <path class="sparkle sparkle--dot" transform="translate(284 582) scale(.38)" d="M0 -16 L3.5 -3.5 L16 0 L3.5 3.5 L0 16 L-3.5 3.5 L-16 0 L-3.5 -3.5 Z"/>
-            </svg>
+            <!-- kleine Lotusblüten am Horizont, wie Seerosen neben der großen Blüte -->
+            <div class="hero__pond" aria-hidden="true">
+                <span class="pond pond--l2"><svg class="hero__pond-lotus" viewBox="0 0 60 38"><use href="#mini-lotus" width="60" height="38"/></svg></span>
+                <span class="pond pond--l1"><svg class="hero__pond-lotus" viewBox="0 0 60 38"><use href="#mini-lotus" width="60" height="38"/></svg></span>
+                <span class="pond pond--r1"><svg class="hero__pond-lotus" viewBox="0 0 60 38"><use href="#mini-lotus" width="60" height="38"/></svg></span>
+                <span class="pond pond--r2"><svg class="hero__pond-lotus" viewBox="0 0 60 38"><use href="#mini-lotus" width="60" height="38"/></svg></span>
+            </div>
 
             <!-- Kontakt-Button: immer sichtbar, sitzt dort, wo die Blätter zusammenlaufen (= Unterkante des Fotos) -->
             <!-- Großer Titel „Portfolio“ – liegt vor der Blüte -->
@@ -421,7 +422,7 @@
 
 <!-- Detailansicht eines Projekts (Inhalt kommt aus js/daten/projekte.js) -->
 <dialog class="case" id="project-dialog" aria-labelledby="case-title">
-    <div class="case__inner">
+    <div class="case__inner" tabindex="-1" autofocus>
         <button class="case__close" type="button" aria-label="Schließen">
             <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>

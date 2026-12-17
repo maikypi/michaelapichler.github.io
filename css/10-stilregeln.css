@@ -607,3 +607,34 @@ p.project__meta, p.project__text { color: var(--text-body); }
 /* Blumenwiese näher an den Kontakt: weniger Luft zwischen Links und Blumen */
 #kontakt .garten { margin-top: clamp(-40px, -2vw, 0px) !important; }
 @media (max-width: 760px) { #kontakt .garten { margin-top: -6px !important; } }
+
+/* ---------- Schließen-Knopf in Projekten: ruhig, ein Kreis, ohne Doppelring ---------- */
+.case__close {
+    width: 40px; height: 40px; margin: 0 0 -40px auto;
+    border: 0 !important; background: var(--dunkelgruen) !important; color: var(--creme) !important;
+    box-shadow: 0 6px 16px -8px rgba(22, 56, 42, .6);
+    transition: background .25s var(--ease), color .25s var(--ease), rotate .3s var(--ease);
+}
+.case__close svg { width: 16px; height: 16px; }
+.case__close:hover { background: var(--mint) !important; color: var(--dunkelgruen) !important; rotate: 90deg; }
+.case__close:focus { outline: none; }
+.case__close:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .case__close:hover { rotate: none; } }
+.case__inner:focus { outline: none; }
+
+/* ---------- Kleine Lotusblüten am Horizont (statt Sterne) ---------- */
+.hero__pond { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.pond { position: absolute; top: 56%; translate: -50% calc(-100% + 2px); display: block; }
+.pond svg { display: block; width: 100%; height: auto; fill: none; stroke: var(--mint); stroke-width: 1.6; stroke-linejoin: round; overflow: visible; }
+.pond--l1 { left: 21%; width: 54px; opacity: .85; }
+.pond--r1 { left: 79%; width: 54px; opacity: .85; }
+.pond--l2 { left: 14%; width: 32px; opacity: .55; }
+.pond--r2 { left: 86%; width: 32px; opacity: .55; }
+/* ganz leises Wiegen, versetzt */
+@media (prefers-reduced-motion: no-preference) {
+    .pond svg { animation: pond-sway 6s ease-in-out infinite; transform-origin: 50% 100%; }
+    .pond--l2 svg { animation-delay: -1.5s; } .pond--r1 svg { animation-delay: -3s; } .pond--r2 svg { animation-delay: -4.5s; }
+}
+@keyframes pond-sway { 0%, 100% { rotate: -2deg; } 50% { rotate: 2deg; } }
+/* Tablet und Handy: die große Blüte füllt die Breite, dort keine kleinen Blüten */
+@media (max-width: 960px) { .hero__pond { display: none; } }

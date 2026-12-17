@@ -10,7 +10,7 @@
  *  - die Detailansicht im Dialog-Fenster
  */
 
-import { escapeHtml, icons } from "./helpers.js?v=20261219f";
+import { escapeHtml, icons } from "./helpers.js?v=20261219k";
 
 export class ProjectView {
 
@@ -124,7 +124,7 @@ export class ProjectView {
         // Der Browser übernimmt dabei: Esc schließt es, der Hintergrund wird abgedunkelt.
         this.dialog.showModal();
         this.dialog.querySelector(".case__inner").scrollTop = 0;
-        this.dialog.querySelector(".case__close").focus();
+        this.dialog.querySelector(".case__inner").focus({ preventScroll: true });   // Fokus auf den Inhalt, damit kein Ring am X-Knopf erscheint
         document.documentElement.classList.add("dialog-open");   // Seite dahinter nicht scrollen
     }
 
