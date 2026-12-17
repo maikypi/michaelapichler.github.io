@@ -8,14 +8,14 @@
  * Farben ändern?  →  nur 01-variablen.css bearbeiten.
  */
 
-@import url("00-schriften.css?v=20261218s");     /* Schriften aus assets/fonts */
-@import url("01-variablen.css?v=20261218s");     /* Farben, Schriften, Zeiten */
-@import url("02-basis.css?v=20261218s");         /* Grundlagen: Seite, Buttons, Abschnitte */
-@import url("03-hero.css?v=20261218s");          /* Startbereich mit Lotusblüte */
-@import url("04-projekte.css?v=20261218s");      /* Projektkarten und Coding-Übungen */
-@import url("05-fotografie.css?v=20261218s");    /* Dunkelkammer und Galerie */
-@import url("06-about-werdegang.css?v=20261218s");
-@import url("07-kontakt.css?v=20261218s");       /* Kontakt und Footer */
-@import url("08-dialoge.css?v=20261218s");       /* Detailansicht und Lightbox */
-@import url("09-responsive.css?v=20261218s");    /* Anpassungen für Tablet und Handy */
-@import url("10-stilregeln.css?v=20261218s");    /* Feste Regeln: 2 Schriften, 3 Farben */
+@import url("00-schriften.css?v=20261219d");     /* Schriften aus assets/fonts */
+@import url("01-variablen.css?v=20261219d");     /* Farben, Schriften, Zeiten */
+@import url("02-basis.css?v=20261219d");         /* Grundlagen: Seite, Buttons, Abschnitte */
+@import url("03-hero.css?v=20261219d");          /* Startbereich mit Lotusblüte */
+@import url("04-projekte.css?v=20261219d");      /* Projektkarten und Coding-Übungen */
+@import url("05-fotografie.css?v=20261219d");    /* Dunkelkammer und Galerie */
+@import url("06-about-werdegang.css?v=20261219d");
+@import url("07-kontakt.css?v=20261219d");       /* Kontakt und Footer */
+@import url("08-dialoge.css?v=20261219d");       /* Detailansicht und Lightbox */
+@import url("09-responsive.css?v=20261219d");    /* Anpassungen für Tablet und Handy */
+@import url("10-stilregeln.css?v=20261219d");    /* Feste Regeln: 2 Schriften, 3 Farben */

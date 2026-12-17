@@ -537,9 +537,9 @@ export const projects = [
             alt: "Storyboard „Ein Abend mit Fridgy“ in sechs Bildern: 1. Sofia steht abends nach der Uni ratlos vor dem Kühlschrank. 2. Sie fotografiert den Kühlschrank mit Fridgy. 3. Die App zeigt den Vorrat mit ungefährem Ablaufdatum. 4. Fridgy schlägt Pasta mit Tomaten in 20 Minuten vor, Basilikum kommt auf die Einkaufsliste. 5. Sofia kocht nach der Zubereitung in der App. 6. Sie isst mit ihrer Mitbewohnerin, nichts wurde weggeworfen.",
             width: 1800,
             height: 1192,
-            link: true
+            link: false
           },
-          caption: "Storyboard „Ein Abend mit Fridgy“: Sofia, 23, Studentin in einer WG – zum Vergrößern anklicken."
+          caption: "Storyboard „Ein Abend mit Fridgy“: Sofia, 23, Studentin in einer WG."
         },
         {
           type: "text",
@@ -772,12 +772,12 @@ export const projects = [
       "Dialog-Design"
     ],
     image: {
-      src: "assets/img/projekte/io-bot-chat.png",
+      src: "assets/img/projekte/io-bot-karte.jpg?v=1",
       alt: "Screenshot aus dem IO-Bot: Nach der Frage nach Funding and Scholarships fragt der Bot, ob das Ziel schon feststeht, und bietet drei Antworten an: Partneruni der FH OÖ, Nicht-Partneruni (Freemover) oder noch nicht entschieden.",
-      width: 566,
-      height: 575,
-      position: "50% 35%",
-      frame: true
+      width: 1200,
+      height: 750,
+      position: "50% 50%",
+      frame: false
     },
     detail: {
       lead: "Ein KI-Agent in Microsoft Copilot Studio, der Studierenden vor dem Auslandssemester rund um die Uhr Fragen beantwortet – auch wenn das International Office nicht besetzt ist.",
@@ -1144,11 +1144,11 @@ export const projects = [
       "Excel-Automatisierung"
     ],
     image: {
-      src: "assets/img/projekte/rpa-karte.jpg",
+      src: "assets/img/projekte/rpa-karte.jpg?v=4",
       alt: "Dialogfenster „Dein Haushalts-Bot“: Heute fällig (45 Min): Staubsaugen (20 Min) und Bad putzen (25 Min). Darunter die Frage „Welche Musik willst du dazu?“ mit den Optionen Chillig, Energie und Fokus.",
       width: 640,
-      height: 760,
-      position: "50% 50%"
+      height: 900,
+      position: "50% 88%"
     },
     detail: {
       lead: "Im Elective „Robotic Process Automation“ habe ich einen eigenen Use Case umgesetzt: einen Bot, der statt Bürodaten den Haushalt organisiert – mit denselben Bausteinen, die Firmen für echte Abläufe nutzen.",

@@ -5,7 +5,7 @@
  * Die Texte stehen in js/daten/werdegang.js.
  */
 
-import { cvColumns } from "../daten/werdegang.js?v=20261218s";
+import { cvColumns } from "../daten/werdegang.js?v=20261219d";
 
 export class CvModel {
 

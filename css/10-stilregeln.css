@@ -545,3 +545,57 @@ p.project__meta, p.project__text { color: var(--text-body); }
 
 /* Über mich: kurze Geschichte statt Spalten mit Linien */
 .about__story { max-width: 46ch; margin: 14px auto 26px; text-align: center; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.65; color: rgba(22, 56, 42, .82); }
+
+/* ---------- Projekt-Hover: neutral statt Mint-Fläche, passt zu jeder Projektfarbe ---------- */
+.project__link:hover { background: var(--creme) !important; transform: translateY(-6px); box-shadow: 0 22px 44px -22px rgba(22, 56, 42, .55); }
+.project__link .project__title { background: linear-gradient(var(--mint), var(--mint)) 0 92% / 0% 8px no-repeat; transition: background-size .35s var(--ease); }
+.project__link:hover .project__title, .project__link:focus-visible .project__title { background-size: 100% 8px; }
+.project__link:hover .project__more svg { transform: translateX(6px); }
+@media (prefers-reduced-motion: reduce) { .project__link:hover { transform: none; } }
+/* Handy: Bild in Coding-Karten füllt den Bildbereich, damit object-position greift */
+.project--code .project__media img { height: 100%; width: 100%; object-fit: cover; }
+
+/* Hover ohne Unterstrich: „Projekt ansehen" wird zum gefüllten Button */
+.project__link .project__title, .project__link:hover .project__title { background: none !important; }
+.project__link .project__more { padding: 8px 0; border-radius: 999px; transition: background .3s var(--ease), color .3s var(--ease), padding .3s var(--ease); }
+.project__link:hover .project__more, .project__link:focus-visible .project__more { background: var(--dunkelgruen); color: var(--creme) !important; padding: 8px 18px; }
+
+/* ---------- Einheitliche Bild-Rahmen für Screenshots: Fenster auf Mint, gut sichtbar auf jedem Hintergrund ---------- */
+.project__link[data-project-id="taskzilla"] .project__media,
+.project__link[data-project-id="poster"] .project__media,
+.project__link[data-project-id="vier-gewinnt"] .project__media,
+.project__link[data-project-id="uhr"] .project__media,
+.project__link[data-project-id="grader"] .project__media {
+    background: #C9E0CF !important; padding: 18px 18px 0 !important; overflow: hidden;
+}
+.project__link[data-project-id="taskzilla"] .project__media img,
+.project__link[data-project-id="poster"] .project__media img,
+.project__link[data-project-id="vier-gewinnt"] .project__media img,
+.project__link[data-project-id="uhr"] .project__media img,
+.project__link[data-project-id="grader"] .project__media img {
+    width: 100%; height: 100%; object-fit: cover; object-position: 50% 0 !important;
+    border-radius: 14px 14px 0 0 !important; box-shadow: 0 10px 30px -8px rgba(22, 56, 42, .45);
+}
+.project__link[data-project-id="haushalts-bot"] .project__media,
+.project__link[data-project-id="io-bot"] .project__media { background: #C9E0CF !important; }
+.project--code .project__link[data-project-id="haushalts-bot"] .project__media { padding: 0 !important; }
+.project--code .project__link[data-project-id="haushalts-bot"] .project__media img { border-radius: 0 !important; }
+.project__link[data-project-id="grader"] .project__media img { object-position: 0 0 !important; }
+.project__link[data-project-id="uhr"] .project__media img { object-position: 50% 50% !important; }
+.project__link .project__more { align-self: flex-start; width: fit-content; }
+
+/* ---------- Etwas mehr Hover, aber ruhig ---------- */
+.project__link { transition: transform .45s var(--ease), box-shadow .45s var(--ease); }
+.project__link:hover, .project__link:focus-visible {
+    transform: translateY(-8px);
+    box-shadow: 0 0 0 3px var(--mint), 0 26px 50px -24px rgba(22, 56, 42, .6);
+}
+.project__link .project__media img { transition: transform .6s var(--ease), translate .45s var(--ease); }
+.project__link:hover .project__media img { transform: scale(1.05); }
+/* Screenshots im Mint-Rahmen: das Fenster schiebt sich ein Stück nach oben */
+.project__link[data-project-id] .project__media img[style*="object-position"] { }
+.project__link:is([data-project-id="taskzilla"],[data-project-id="poster"],[data-project-id="vier-gewinnt"],[data-project-id="uhr"],[data-project-id="grader"]):hover .project__media img { transform: none; translate: 0 -8px; }
+@media (prefers-reduced-motion: reduce) {
+    .project__link:hover, .project__link:focus-visible { transform: none; }
+    .project__link:hover .project__media img { transform: none; translate: none; }
+}
