@@ -14,22 +14,22 @@
 
 // „import“ holt eine Klasse aus einer anderen Datei.
 // Die andere Datei muss sie dafür mit „export“ freigeben.
-import { ProjectModel } from "./model/ProjectModel.js?v=20261221d";
-import { PhotoModel } from "./model/PhotoModel.js?v=20261221d";
-import { CvModel } from "./model/CvModel.js?v=20261221d";
+import { ProjectModel } from "./model/ProjectModel.js?v=20261221e";
+import { PhotoModel } from "./model/PhotoModel.js?v=20261221e";
+import { CvModel } from "./model/CvModel.js?v=20261221e";
 
-import { HeroView } from "./view/HeroView.js?v=20261221d";
-import { ProjectView } from "./view/ProjectView.js?v=20261221d";
-import { PhotoView } from "./view/PhotoView.js?v=20261221d";
-import { CvView } from "./view/CvView.js?v=20261221d";
+import { HeroView } from "./view/HeroView.js?v=20261221e";
+import { ProjectView } from "./view/ProjectView.js?v=20261221e";
+import { PhotoView } from "./view/PhotoView.js?v=20261221e";
+import { CvView } from "./view/CvView.js?v=20261221e";
 
-import { HeroController } from "./controller/HeroController.js?v=20261221d";
-import { ProjectController } from "./controller/ProjectController.js?v=20261221d";
-import { PhotoController } from "./controller/PhotoController.js?v=20261221d";
-import { NavController } from "./controller/NavController.js?v=20261221d";
-import { LotusDepthController } from "./controller/LotusDepthController.js?v=20261221d";
-import { ImpressumController } from "./controller/ImpressumController.js?v=20261221d";
-import { DragonflyController } from "./controller/DragonflyController.js?v=20261221d";
+import { HeroController } from "./controller/HeroController.js?v=20261221e";
+import { ProjectController } from "./controller/ProjectController.js?v=20261221e";
+import { PhotoController } from "./controller/PhotoController.js?v=20261221e";
+import { NavController } from "./controller/NavController.js?v=20261221e";
+import { LotusDepthController } from "./controller/LotusDepthController.js?v=20261221e";
+import { ImpressumController } from "./controller/ImpressumController.js?v=20261221e";
+import { DragonflyController } from "./controller/DragonflyController.js?v=20261221e";
 
 // 1. Lotusblüte im Startbereich (braucht keine Daten, nur View + Controller)
 // „new“ erzeugt ein Objekt aus einer Klasse (wie ein Bauplan → fertiges Haus).

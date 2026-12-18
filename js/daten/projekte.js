@@ -192,8 +192,8 @@ export const projects = [
       "Figma-Prototyp"
     ],
     image: {
-      src: "assets/img/projekte/mc-cover.jpg",
-      alt: "Poster zu Mystic Care: die Katzen-Begleiterin Veluna vor lila Kristallen, daneben das Logo, der Slogan „Selfcare made magical“, drei Funktionen und der Homescreen der App.",
+      src: "assets/img/projekte/mc-cover.jpg?v=2",
+      alt: "Die vier App-Store-Screens von Mystic Care nebeneinander: Deine magische Begleitung, Dein Tag. Deine Magie., Arbeite mit Veluna an deinen Aufgaben und Erschaffe deine magische Welt.",
       width: 1536,
       height: 1024
     },
@@ -362,7 +362,7 @@ export const projects = [
           type: "text",
           title: "Überarbeitet nach Apple HIG",
           paragraphs: [
-            "Nach dem Projekt habe ich die wichtigsten Screens allein überarbeitet – nach den Human Interface Guidelines von Apple. Die Hauptfarben, die Schriften und Velunas Zauberwald sind wie im Original geblieben. Neu sind native iOS-Bausteine: eine beschriftete Tab-Leiste, „Neue Aufgabe“ als Sheet mit „Abbrechen“ und „Sichern“ oben, gruppierte Listen, ein echter Schalter, beschriftete Buttons in Velunas Welt, Tippflächen ab 44 pt und durchgehend deutsche Texte."
+            "Nach dem Projekt habe ich die wichtigsten Screens allein überarbeitet – nach den Human Interface Guidelines von Apple. Aufbau, Farben und Schriften sind wie im Original geblieben. Angepasst habe ich nur die nativen Bausteine: eine beschriftete Tab-Leiste, der Plus-Button wandert nach oben, „Neue Aufgabe“ und der Magic Shop öffnen sich als Sheet, dazu gruppierte Listen, ein echter Schalter, Segmented Controls, beschriftete Buttons in Velunas Welt, Tippflächen ab 44 pt und durchgehend deutsche Texte."
           ]
         },
         {
@@ -370,12 +370,12 @@ export const projects = [
           variant: "world",
           label: "Überarbeitete Screens nach Apple HIG, seitlich scrollbar",
           images: [
-            { src: "assets/img/projekte/mc-hig-main.jpg?v=2", alt: "Heute: Veluna mit Level-Anzeige, Serie über sieben Tage, Werte-Karten in Rosa und Lila und ein Tipp von Veluna", width: 780, height: 1688 },
-            { src: "assets/img/projekte/mc-hig-aufgabe.jpg?v=2", alt: "Neue Aufgabe als iOS-Sheet über Velunas Zauberwald, mit gruppierten Listen, Schalter und Hinweis auf den Kristall", width: 780, height: 1688 },
-            { src: "assets/img/projekte/mc-hig-welt.jpg?v=2", alt: "Velunas Welt im Zauberwald mit Level-Karte, Kristallen und den beschrifteten Buttons Dekorieren und Füttern", width: 780, height: 1688 },
-            { src: "assets/img/projekte/mc-hig-stimmung.jpg?v=2", alt: "Stimmung: Veluna fragt, wie es dir geht, sechs Stimmungen zur Auswahl, Notiz und Wochenverlauf", width: 780, height: 1688 }
+            { src: "assets/img/projekte/mc-hig-main.jpg?v=3", alt: "Heute im Original-Look: Veluna im Kreis, Herzen-Serie über sieben Tage, lila Werte-Karten und die rosa Tab-Leiste, jetzt mit Beschriftung", width: 780, height: 1688 },
+            { src: "assets/img/projekte/mc-hig-aufgabe.jpg?v=3", alt: "Neue Aufgabe als iOS-Sheet mit Abbrechen und Sichern, gruppierten Listen, Schalter und Segmented Control", width: 780, height: 1688 },
+            { src: "assets/img/projekte/mc-hig-welt.jpg?v=3", alt: "Velunas Welt im Zauberwald mit Level-Karte, Kristallen und den beschrifteten Buttons Dekorieren und Füttern", width: 780, height: 1688 },
+            { src: "assets/img/projekte/mc-hig-shop.jpg?v=1", alt: "Magic Shop als iOS-Sheet mit Schließen-Button, Segmented Control Dekorationen und Kleidung und den Artikeln mit Kristall-Preisen", width: 780, height: 1688 }
           ],
-          caption: "Von mir überarbeitet: Heute · Neue Aufgabe · Velunas Welt · Stimmung. Seitlich scrollbar."
+          caption: "Von mir überarbeitet: Heute · Neue Aufgabe · Velunas Welt · Magic Shop. Seitlich scrollbar."
         },
         {
           type: "text",
