@@ -820,3 +820,20 @@ p.project__meta, p.project__text { color: var(--text-body); }
    clip statt hidden: schneidet nur seitlich ab und macht keinen eigenen Scroll-Bereich,
    so bleibt die mitlaufende Leiste (sticky) erhalten. */
 html, body { overflow-x: clip; max-width: 100%; overscroll-behavior-x: none; }   /* auch kein seitliches Federn beim Wischen mit dem Trackpad */
+
+/* ---------- Über mich: kleine Figur und Lotus schauen hinter dem „Ich suche“-Zettel hervor ---------- */
+.about__wish-wrap { position: relative; margin-top: 64px; }
+.about__wish-wrap .about__wish { position: relative; z-index: 2; margin-top: 0 !important; }
+.hallo-figur, .hallo-lotus { position: absolute; z-index: 1; bottom: 100%; height: auto; pointer-events: none; }
+.hallo-figur { width: 104px; left: 6px; margin-bottom: -26px; }
+.hallo-lotus { width: 108px; right: 20px; margin-bottom: -26px; transform: rotate(5deg); }
+@media (max-width: 760px) {
+    .about__wish-wrap { margin-top: 58px; }
+    .hallo-figur { width: 76px; left: 4px; margin-bottom: -20px; }
+    .hallo-lotus { width: 74px; right: 10px; margin-bottom: -18px; }
+}
+/* „Ich suche“ in Lotus-Farbe – dunkles Rosa, damit es auf dem Mint gut lesbar bleibt */
+.about__wish-label { color: #8E2F52 !important; }
+.about__wish-label .eyebrow__lotus { stroke: #C9577A !important; color: #C9577A !important; }
+/* Werdegang: aktuelle Ausbildung (Design of Digital Products) in hellem Lotus-Rosa hervorheben */
+.timeline__item--now strong { color: #EFA3BE !important; }
