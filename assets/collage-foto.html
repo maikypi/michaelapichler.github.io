@@ -1,0 +1,102 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="css/00-schriften.css"><link rel="stylesheet" href="css/01-variablen.css">
+<style>html,body{margin:0;background:transparent}svg{display:block}
+.tag{font-family:var(--font-dots);font-weight:600;letter-spacing:.06em}</style></head><body>
+<script>
+const dark=location.hash==='#dark';
+const P=(a,L,w)=>`<path transform="rotate(${a})" d="M0 0 C ${w} ${-L*.3}, ${w*.75} ${-L*.78}, 0 ${-L} C ${-w*.75} ${-L*.78}, ${-w} ${-L*.3}, 0 0Z"/>`;
+const lotus=[[-80,95,30],[80,95,30],[-52,125,38],[52,125,38],[-25,145,40],[25,145,40],[0,152,40]].map(p=>P(...p)).join('');
+const tag=(x,y,rot,bg,fg,txt,w)=>`<g transform="translate(${x} ${y}) rotate(${rot})"><rect x="6" y="6" width="${w}" height="38" fill="#16382A"/><rect width="${w}" height="38" fill="${bg}" stroke="#16382A" stroke-width="2"/><text class="tag" x="${w/2}" y="25" text-anchor="middle" font-size="14" fill="${fg}">${txt}</text></g>`;
+document.body.innerHTML=`<svg width="800" height="900" viewBox="0 0 800 900">
+<defs>
+<filter id="torn" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter>
+<filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="14"/></filter>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .22"/></feComponentTransfer><feComposite in2="SourceGraphic" operator="in"/></filter>
+<pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#2F6B4F" stroke-opacity=".25" stroke-width="1"/></pattern>
+<pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#16382A" fill-opacity=".55"/></pattern>
+<clipPath id="scr"><rect x="0" y="0" width="176" height="250"/></clipPath>
+</defs>
+
+<!-- großer Kreis hinter dem Kopf -->
+
+<!-- feine Skizzenlinien -->
+<g fill="none" stroke="${dark?'#C9E0CF':'#16382A'}" stroke-opacity=".45" stroke-width="1.3" stroke-linecap="round">
+  <path d="M150 640 C 200 600, 260 610, 300 560"/><path d="M660 470 l60 -40 M670 495 l70 -45"/>
+</g>
+
+<!-- dein Foto als Abzug, oben mit Klebestreifen festgemacht -->
+<defs>
+  <clipPath id="abzug"><rect x="242" y="98" width="446" height="690"/></clipPath>
+  <filter id="schatten" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<g transform="rotate(-2 465 445)">
+  <rect x="236" y="98" width="470" height="726" fill="#16382A" opacity=".22" filter="url(#schatten)" transform="translate(4 12)"/>
+  <rect x="226" y="82" width="478" height="722" fill="#FFFDF8"/>
+  <rect x="242" y="98" width="446" height="690" fill="${dark?'#1E4A37':'#DDEBDF'}"/>
+  <image href="assets/img/person/portraet-frei-clean.png" x="218" y="118" width="490" height="874" preserveAspectRatio="xMidYMin meet" clip-path="url(#abzug)"/>
+</g>
+<!-- Klebestreifen oben auf dem Foto -->
+<rect x="410" y="58" width="130" height="40" fill="#A8CDB5" opacity=".9" transform="rotate(-4 475 78)"/>
+
+<!-- Schnipsel unten links: Lotus-Skizze -->
+<g transform="rotate(-6 210 760)">
+  <rect x="80" y="620" width="240" height="250" fill="#F5EFE5" filter="url(#torn)"/>
+  <rect x="80" y="620" width="240" height="250" fill="url(#grid)" filter="url(#torn)"/>
+  <g transform="translate(200 830)" fill="none" stroke="#2F6B4F" stroke-width="2.2" stroke-linejoin="round">${lotus}</g>
+  <path d="M120 845 H 285" stroke="#2F6B4F" stroke-width="2" stroke-linecap="round"/>
+</g>
+<!-- Klebeband -->
+<rect x="160" y="600" width="90" height="34" fill="#A8CDB5" opacity=".9" transform="rotate(-14 205 617)"/>
+
+<!-- Post-it in Rosa: klebt oben, unten leicht abgehoben -->
+<defs>
+  <linearGradient id="pi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3C1CE"/><stop offset=".22" stop-color="#F8D6DD"/><stop offset="1" stop-color="#FBE3E9"/></linearGradient>
+  <linearGradient id="curl" x1="1" y1="1" x2=".55" y2=".55"><stop offset="0" stop-color="#E7A3B5"/><stop offset="1" stop-color="#F8D6DD" stop-opacity="0"/></linearGradient>
+  <filter id="lift" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="6"/></filter>
+</defs>
+<!-- zweiter Post-it in Mint, liegt schräg unter dem rosa -->
+<defs>
+  <linearGradient id="pi2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93BFA3"/><stop offset=".22" stop-color="#B7D7C2"/><stop offset="1" stop-color="#CFE5D6"/></linearGradient>
+  <linearGradient id="curl2" x1="1" y1="1" x2=".55" y2=".55"><stop offset="0" stop-color="#8DB89C"/><stop offset="1" stop-color="#B7D7C2" stop-opacity="0"/></linearGradient>
+</defs>
+<g transform="translate(26 556) rotate(-7 650 165)">
+  <path d="M570 92 H732 V250 Q700 262 650 258 Q600 256 570 252 Z" fill="#000" opacity=".18" filter="url(#lift)" transform="translate(4 10)"/>
+  <path d="M566 78 H734 V236 Q722 250 700 252 L566 248 Z" fill="url(#pi2)"/>
+  <path d="M734 236 Q722 250 700 252 Q712 236 734 236 Z" fill="url(#curl2)"/>
+  <rect x="566" y="78" width="168" height="26" fill="#8DB89C" opacity=".35"/>
+  <rect x="590" y="122" width="120" height="100" fill="url(#dots)" opacity=".45"/>
+</g>
+<g transform="translate(-4 520) rotate(5 650 165)">
+  <path d="M570 92 H732 V250 Q700 262 650 258 Q600 256 570 252 Z" fill="#000" opacity=".18" filter="url(#lift)" transform="translate(4 10)"/>
+  <path d="M566 78 H734 V236 Q722 250 700 252 L566 248 Z" fill="url(#pi)"/>
+  <path d="M734 236 Q722 250 700 252 Q712 236 734 236 Z" fill="url(#curl)"/>
+  <rect x="566" y="78" width="168" height="26" fill="#E7A3B5" opacity=".35"/>
+  <rect x="590" y="122" width="120" height="100" fill="url(#dots)" opacity=".45"/>
+</g>
+
+<!-- Handy links oben: Empathie & Struktur -->
+<g transform="translate(46 96) rotate(-6)">
+  <rect x="-10" y="-10" width="190" height="330" fill="${dark?'#F8D6DD':'#16382A'}" filter="url(#torn)" opacity="${dark?.9:1}"/>
+  <rect x="8" y="6" width="154" height="300" rx="26" fill="#0F241B"/>
+  <rect x="15" y="13" width="140" height="286" rx="20" fill="#F5EFE5"/>
+  <rect x="62" y="20" width="46" height="12" rx="6" fill="#0F241B"/>
+  <text x="28" y="56" font-family="var(--font-dots)" font-size="9" letter-spacing="1.5" fill="#2F6B4F">MEIN ANSATZ</text>
+  <rect x="26" y="74" width="118" height="44" rx="22" fill="#F2C46B"/>
+  <text x="85" y="103" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="22" fill="#16382A">Design</text>
+  <rect x="26" y="130" width="118" height="44" rx="22" fill="#F8D6DD"/>
+  <text x="85" y="159" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="22" fill="#16382A">Empathie</text>
+  <rect x="26" y="186" width="118" height="44" rx="12" fill="#A8CDB5"/>
+  <text x="85" y="215" text-anchor="middle" font-family="var(--font-display)" font-weight="600" font-size="22" fill="#16382A">Struktur</text>
+  <g fill="#C9E0CF"><rect x="30" y="256" width="20" height="20" rx="5"/><rect x="56" y="256" width="20" height="20" rx="5"/><rect x="82" y="256" width="20" height="20" rx="5"/></g><rect x="108" y="256" width="20" height="20" rx="5" fill="#2F6B4F"/>
+  <rect x="62" y="287" width="46" height="4" rx="2" fill="#16382A" opacity=".35"/>
+</g>
+<rect x="88" y="74" width="80" height="30" fill="#A8CDB5" opacity=".9" transform="rotate(-12 128 89)"/>
+
+<!-- Etiketten -->
+
+
+<!-- kleine Funken -->
+<g fill="#F3A6BC"><path transform="translate(735 420) scale(1.2)" d="M0-10 C1-3 3-1 10 0 C3 1 1 3 0 10 C-1 3-3 1-10 0 C-3-1-1-3 0-10Z"/></g>
+<g fill="#A8CDB5"><path transform="translate(250 520) scale(.9)" d="M0-10 C1-3 3-1 10 0 C3 1 1 3 0 10 C-1 3-3 1-10 0 C-3-1-1-3 0-10Z"/></g>
+</svg>`;
+</script></body></html>

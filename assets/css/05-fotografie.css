@@ -1,0 +1,142 @@
+/*
+ * 05 · FOTOGRAFIE
+ * ---------------------------------------------------------------
+ * Teil 1: Dunkelkammer – das bearbeitete Foto „entwickelt“ sich
+ *         aus dem Rohbild (Klasse .is-developed).
+ * Teil 2: Galerie mit Porträts und Natur.
+ */
+
+.photo__inner { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.3fr); gap: clamp(36px, 6vw, 88px); align-items: center; }
+
+/* ---------- Text links ---------- */
+.photo__text { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.photo__text > p:not(.photo__hint) { margin: 0; max-width: 52ch; font-size: 17px; line-height: 1.7; color: var(--text-body); }
+
+/* Hinweis mit pulsierendem Punkt */
+.photo__hint { margin: 0; display: inline-flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text-muted); }
+.photo__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse {
+    0%, 100% { opacity: .35; transform: scale(.8); }
+    50%      { opacity: 1;   transform: scale(1.15); }
+}
+
+/* Aufnahmedaten in drei Spalten */
+.exif { margin: 8px 0 0; padding-top: 20px; border-top: 1px solid rgba(22, 56, 42, .20); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 20px; }
+.exif div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.exif dt { font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--text-muted); }
+.exif dd { margin: 0; font-family: var(--font-body); font-weight: 600; font-size: 16px; color: var(--primary); overflow-wrap: anywhere; }
+
+
+/* ---------- Dunkelkammer ---------- */
+.photo__stage { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+.darkroom {
+    --develop: 3.6s;   /* Dauer des „Entwickelns“ */
+    position: relative; display: block; width: 100%;
+    aspect-ratio: 3 / 2; margin: 0; padding: 0;
+    border: 1px solid rgba(22, 56, 42, .17); border-radius: 22px; overflow: hidden;
+    background: var(--primary-dark);
+    box-shadow: 0 30px 60px color-mix(in srgb, var(--primary-dark) 14%, transparent);
+    cursor: pointer; font: inherit; color: inherit;
+    -webkit-tap-highlight-color: transparent;
+}
+/* Beide Bilder liegen genau übereinander */
+.darkroom__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* Vorher: das Rohbild vom Greenscreen */
+.darkroom__before { transition: opacity calc(var(--develop) * .8) var(--ease-soft), filter var(--develop) var(--ease-soft); }
+
+/* Nachher: erscheint blass und unscharf und wird langsam klar – wie ein Abzug im Entwicklerbad */
+.darkroom__after {
+    opacity: 0;
+    filter: grayscale(1) brightness(1.45) contrast(.55) blur(6px);
+    transition: opacity 1.4s var(--ease-soft), filter var(--develop) var(--ease-soft);
+}
+.darkroom.is-developed .darkroom__after  { opacity: 1; filter: none; }
+.darkroom.is-developed .darkroom__before { opacity: 0; filter: saturate(.3) brightness(1.2); }
+
+/* Rotes Dunkelkammerlicht, das beim Entwickeln kurz aufglimmt */
+.darkroom__glow {
+    position: absolute; inset: 0; pointer-events: none; opacity: 0;
+    background: radial-gradient(90% 80% at 70% 30%, rgba(214, 72, 48, .55), rgba(120, 20, 20, .25) 60%, transparent 85%);
+    mix-blend-mode: multiply;
+}
+.darkroom.is-developed .darkroom__glow { animation: safelight var(--develop) var(--ease-soft); }
+@keyframes safelight { 0% { opacity: 0; } 25% { opacity: .32; } 100% { opacity: 0; } }
+
+/* Etikett „Vorher“ / „Nachher“ */
+.darkroom__label {
+    position: absolute; left: 16px; bottom: 16px;
+    display: grid; padding: 8px 14px; border-radius: 999px;
+    background: rgba(246, 240, 228, .92); color: var(--primary-dark);
+    font-family: var(--font-body); font-weight: 600; font-size: 15px; letter-spacing: .2px;
+}
+.darkroom__state { grid-area: 1 / 1; transition: opacity .8s var(--ease-soft); }   /* beide Wörter liegen übereinander */
+.darkroom__state--after { opacity: 0; }
+.darkroom.is-developed .darkroom__state--before { opacity: 0; }
+.darkroom.is-developed .darkroom__state--after  { opacity: 1; transition-delay: 1s; }
+
+/* Beim Wechsel des Fotopaars kurz ausblenden */
+.darkroom.is-swapping .darkroom__img { opacity: 0 !important; transition: opacity .35s ease; }
+
+/* Auswahl-Knöpfe */
+.photo__picker { display: flex; flex-wrap: wrap; gap: 12px; }
+.pick {
+    display: flex; align-items: center; gap: 10px;
+    min-height: 44px; padding: 6px 14px 6px 6px;
+    border: 1px solid rgba(22, 56, 42, .17); border-radius: 999px;
+    background: var(--surface);
+    font: inherit; font-size: 13px; color: var(--primary-dark);
+    cursor: pointer; transition: border-color .3s, background .3s;
+}
+.pick img { width: 44px; height: 32px; object-fit: cover; border-radius: 999px; }
+.pick:hover { border-color: color-mix(in srgb, var(--primary) 50%, transparent); }
+.pick.is-active { background: #fff; border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary) inset; }
+
+
+/* ---------- Galerie ---------- */
+.gallery { margin-top: clamp(64px, 8vw, 104px); display: flex; flex-direction: column; gap: clamp(48px, 6vw, 80px); }
+
+/* Pro Gruppe: links Titel und Lernsätze, rechts das Bildraster */
+.gallery__group { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 2.6fr); gap: clamp(28px, 4vw, 56px); align-items: start; }
+.gallery__head { position: sticky; top: 24px; display: flex; flex-direction: column; gap: 16px; padding-top: 22px; border-top: 1px solid rgba(22, 56, 42, .23); }
+.gallery__title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 28px; letter-spacing: 0; color: var(--primary); }
+.gallery__learn { display: flex; flex-direction: column; gap: 10px; }
+.gallery__learn li { position: relative; padding-left: 22px; font-size: 15px; line-height: 1.55; color: var(--text-body); }
+.gallery__learn li::before { content: ""; position: absolute; left: 3px; top: .62em; width: 6px; height: 6px; background: var(--gold); transform: rotate(45deg); }   /* kleine goldene Raute als Aufzählungszeichen */
+
+/*
+ * Bildraster: 3 Spalten. Die Fotos ordnen sich automatisch an.
+ * Über „slot“ in den Daten bekommt ein Foto mehr Platz:
+ *   gross = 2 Reihen hoch · hoch = 2 Reihen hoch · breit = 2 Spalten breit
+ */
+.gallery__grid {
+    display: grid; gap: 12px;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    aspect-ratio: 16 / 8.2;
+}
+.gallery__grid--tall { grid-template-rows: repeat(3, minmax(0, 1fr)); aspect-ratio: 16 / 12; }   /* für 6 Fotos */
+.gallery__item { min-width: 0; min-height: 0; }
+.gallery__item--gross { grid-row: span 2; }
+.gallery__item--hoch  { grid-row: span 2; }
+.gallery__item--breit { grid-column: span 2; }
+
+/* Ein Foto (ist ein Button, damit man es auch per Tastatur öffnen kann) */
+.shot {
+    position: relative; display: block; width: 100%; height: 100%; padding: 0;
+    border: 1px solid rgba(22, 56, 42, .15); border-radius: 18px; overflow: hidden;
+    background: var(--surface); font: inherit; cursor: zoom-in;
+}
+.shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+.shot:hover img, .shot:focus-visible img { transform: scale(1.05); }
+/* Bildtitel erscheint beim Hovern */
+.shot__cap {
+    position: absolute; left: 12px; bottom: 12px;
+    padding: 6px 12px; border-radius: 999px;
+    background: rgba(246, 240, 228, .92);
+    font-size: 12px; font-weight: 600; color: var(--primary-dark);
+    opacity: 0; transform: translateY(6px);
+    transition: opacity .4s var(--ease), transform .4s var(--ease);
+}
+.shot:hover .shot__cap, .shot:focus-visible .shot__cap { opacity: 1; transform: none; }

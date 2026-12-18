@@ -10,7 +10,7 @@
  *  - die Detailansicht im Dialog-Fenster
  */
 
-import { escapeHtml, icons } from "./helpers.js?v=20261219s";
+import { escapeHtml, icons } from "./helpers.js?v=20261220x";
 
 export class ProjectView {
 
@@ -202,6 +202,36 @@ export class ProjectView {
                                 <ul class="case__list">${column.list.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
                             </section>`).join("")}
                     </div>`;
+
+            case "persona": {
+                // Persona-Karte: Bild links, Steckbrief rechts
+                const facts = block.facts.map((f) => `<div><dt>${escapeHtml(f.label)}</dt><dd>${escapeHtml(f.value)}</dd></div>`).join("");
+                return `
+                    <section class="persona">
+                        <img class="persona__bild" src="${block.image.src}" alt="${escapeHtml(block.image.alt)}" width="${block.image.width}" height="${block.image.height}" loading="lazy">
+                        <div class="persona__text">
+                            <p class="persona__label">${escapeHtml(block.label)}</p>
+                            <h3 class="persona__name">${escapeHtml(block.name)}</h3>
+                            <p class="persona__zitat">„${escapeHtml(block.quote)}“</p>
+                            <dl class="persona__facts">${facts}</dl>
+                        </div>
+                    </section>`;
+            }
+
+            case "canvas": {
+                // Business Model Canvas als echtes Raster: Felder sind Text, nicht Bild
+                const feld = (f) => `
+                    <section class="bmc__feld bmc__feld--${f.area} bmc__feld--${f.side}">
+                        <h4>${escapeHtml(f.title)}</h4>
+                        <ul>${f.items.map((i) => `<li>${escapeHtml(i)}</li>`).join("")}</ul>
+                    </section>`;
+                return `
+                    <figure class="case__fig">
+                        <h3 class="bmc__titel">${escapeHtml(block.title)}</h3>
+                        <div class="bmc">${block.fields.map(feld).join("")}</div>
+                        ${block.caption ? `<figcaption>${escapeHtml(block.caption)}</figcaption>` : ""}
+                    </figure>`;
+            }
 
             case "note":
                 return `<p class="case__note">${escapeHtml(block.text)}</p>`;

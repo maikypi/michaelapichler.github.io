@@ -36,6 +36,147 @@
 
 export const projects = [
   {
+    id: "fridgy",
+    group: "main",
+    featured: true,
+    title: "Fridgy",
+    year: "2026",
+    kind: "Teamprojekt zu viert · App-Konzept",
+    badge: null,
+    teaser: "Was koche ich heute? Fridgy scannt den Kühlschrank, zeigt, was bald abläuft, und schlägt Rezepte mit dem vor, was schon da ist. Von der Idee über Personas und Storyboard bis zum High-Fidelity-Prototyp und Pitch.",
+    tags: [
+      "Storyboard",
+      "Personas",
+      "Figma-Prototyp",
+      "Pitch"
+    ],
+    image: {
+      src: "assets/img/projekte/fridgy-titel.jpg?v=2",
+      alt: "Aus dem Pitch: die drei Personas Sofia, Markus und Sarah neben Handyscreens von Fridgy – links der Vorrat, rechts ein Rezept mit Pasta und Tomaten.",
+      width: 1400,
+      height: 827,
+      position: "50% 50%"
+    },
+    detail: {
+      lead: "Eine Koch-App, die zum Assistenten in der Küche wird: Fridgy erkennt Lebensmittel auf einem Foto vom Kühlschrank oder vom Kassabon, zeigt das ungefähre Ablaufdatum und schlägt Rezepte vor, die zum Vorrat passen. So landet weniger im Müll.",
+      facts: [
+        {
+          label: "Meine Rolle",
+          value: "Storyboard, Usability-Tests, High-Fidelity-Prototyp (zu zweit)"
+        },
+        {
+          label: "Kurs",
+          value: "Management Digitaler Produkte, FH OÖ Hagenberg"
+        },
+        {
+          label: "Methoden",
+          value: "Personas, Storyboard, Low- und High-Fidelity-Prototyp, Usability-Tests, Pitch"
+        },
+        {
+          label: "Tool",
+          value: "Figma"
+        }
+      ],
+      blocks: [
+        {
+          type: "persona",
+          label: "Für wen wir Fridgy gestaltet haben",
+          name: "Sofia, 23",
+          quote: "Ich steh abends vor dem Kühlschrank und weiß nicht, was ich daraus kochen soll.",
+          image: { src: "assets/img/projekte/fridgy-sofia.png", alt: "Illustration von Sofia: Sie lacht, reckt eine Hand in die Luft und hält ein Handy mit Fridgy, das drei Rezepte aus ihren Resten zeigt.", width: 640, height: 618 },
+          facts: [
+            { label: "Lebt", value: "Studiert und wohnt in einer WG" },
+            { label: "Möchte", value: "Abends schnell etwas kochen, aus dem, was schon da ist" },
+            { label: "Ärgert sich", value: "Lebensmittel verderben, am Ende wird doch bestellt" }
+          ]
+        },
+        {
+          type: "figure",
+          image: {
+            src: "assets/img/projekte/fridgy-storyboard.jpg?v=2",
+            alt: "Storyboard „Ein Abend mit Fridgy“ in sechs Bildern: 1. Sofia steht abends nach der Uni ratlos vor dem Kühlschrank. 2. Sie fotografiert den Kühlschrank mit Fridgy. 3. Die App zeigt den Vorrat mit ungefährem Ablaufdatum. 4. Fridgy schlägt Pasta mit Tomaten in 20 Minuten vor, Basilikum kommt auf die Einkaufsliste. 5. Sofia kocht nach der Zubereitung in der App. 6. Sie isst mit ihrer Mitbewohnerin, nichts wurde weggeworfen.",
+            width: 1800,
+            height: 1064,
+            link: false
+          },
+          caption: "Storyboard „Ein Abend mit Fridgy“: Sofia, 23, Studentin in einer WG."
+        },
+        {
+          type: "text",
+          title: "Die Idee",
+          paragraphs: [
+            "Viele kennen das: Man steht vor dem offenen Kühlschrank und hat keine Idee, was man daraus kochen soll. Am Ende wird etwas bestellt, und die Tomaten verderben. Fridgy soll genau da helfen – nicht als weiteres Rezeptbuch, sondern als Assistent, der weiß, was schon zuhause ist."
+          ]
+        },
+        {
+          type: "screens",
+          variant: "world",
+          label: "Screens aus dem Low-Fidelity-Prototyp von Fridgy, seitlich scrollbar",
+          caption: "Zuerst der Low-Fidelity-Prototyp in Graustufen: So haben wir Aufbau und Abläufe geklärt, bevor es um Farben und Details ging – seitlich scrollbar.",
+          images: [
+            { src: "assets/img/projekte/fridgy-lofi-home.jpg", alt: "Low-Fidelity: Startseite mit Rezeptvorschlägen, Kühlschrank scannen und Zutaten manuell hinzufügen", width: 390, height: 844 },
+            { src: "assets/img/projekte/fridgy-lofi-scanner.jpg", alt: "Low-Fidelity: Scanner mit Umschalter Kühlschrank oder Kassabon und Kamera-Sucher", width: 390, height: 844 },
+            { src: "assets/img/projekte/fridgy-lofi-vorrat.jpg", alt: "Low-Fidelity: Mein Vorrat mit Lebensmitteln und wie lange sie noch halten", width: 390, height: 844 },
+            { src: "assets/img/projekte/fridgy-lofi-rezept.jpg", alt: "Low-Fidelity: Rezept Pasta mit Tomaten, fehlendes Basilikum kann auf die Einkaufsliste", width: 390, height: 844 },
+            { src: "assets/img/projekte/fridgy-lofi-planer.jpg", alt: "Low-Fidelity: Wochenplaner mit einem Gericht pro Tag", width: 390, height: 844 }
+          ]
+        },
+        {
+          type: "screens",
+          variant: "world",
+          label: "Screens aus dem High-Fidelity-Prototyp von Fridgy, seitlich scrollbar",
+          caption: "Screens aus dem High-Fidelity-Prototyp, den ich gemeinsam mit einer Kollegin gestaltet habe – danach von mir überarbeitet: einheitliche Statusanzeige, gleiche Buttons, 44-pt-Tippflächen. Seitlich scrollbar.",
+          images: [
+            { src: "assets/img/projekte/fridgy-neu-home.jpg", alt: "Startseite: „Hallo, Sofia! Was kochen wir heute?“ mit 12 passenden Rezepten, Kühlschrank scannen und bald ablaufenden Lebensmitteln", width: 393, height: 852 },
+            { src: "assets/img/projekte/fridgy-neu-scanner.jpg", alt: "Scanner: Die Kamera erkennt Salat, Tomaten und Käse im Kühlschrank", width: 393, height: 852 },
+            { src: "assets/img/projekte/fridgy-neu-vorrat.jpg", alt: "Mein Vorrat: Lebensmittel mit Balken, wie lange sie noch halten – Tomaten heute verbrauchen", width: 393, height: 852 },
+            { src: "assets/img/projekte/fridgy-neu-rezept.jpg", alt: "Rezept Pasta mit Tomaten: Zutaten mit Häkchen, fehlendes Basilikum kann auf die Einkaufsliste", width: 393, height: 852 },
+            { src: "assets/img/projekte/fridgy-neu-planer.jpg", alt: "Wochenplaner mit einem Gericht pro Tag und dem Button „Einkaufsliste erstellen“", width: 393, height: 852 }
+          ]
+        },
+        {
+          type: "figure",
+          image: {
+            src: "assets/img/projekte/fridgy-pitch.jpg",
+            alt: "Pitch-Folie „Drei Lösungen mit Fridgy“: 1. Scannen und Vorrat, 2. Rezeptvorschläge aus dem Vorrat, 3. Einkaufsliste und Haushalt teilen – jeweils mit dem Problem, das gelöst wird, und den passenden Personas Sofia, Markus und Sarah.",
+            width: 1920,
+            height: 1080,
+            link: true
+          },
+          caption: "Aus dem Pitch: drei Lösungen für drei Personas – Sofia (Studentin in einer WG), Markus (alleinerziehend) und Sarah (Familie)."
+        },
+        {
+          type: "canvas",
+          title: "Business Model Canvas",
+          caption: "Im Team erarbeitet: Rechts steht, was Nutzer:innen erleben (blau), links, was im Hintergrund läuft (lila). Die Preise sind ein Vorschlag.",
+          fields: [
+            { area: "partner", side: "hinten", title: "Partner", items: ["Supermärkte (BILLA, SPAR, HOFER, Lidl)", "Lieferdienste", "KI-Anbieter", "Cloud & Hosting", "Initiativen gegen Verschwendung", "Expert:innen für Ernährung & Nachhaltigkeit"] },
+            { area: "aufgaben", side: "hinten", title: "Hauptaufgaben", items: ["App entwickeln & warten", "KI-Erkennung trainieren", "KI-Rezepte zusammenstellen und verbessern", "Usability-Tests auswerten", "Marketing & Social Media", "Datenschutz & Sicherheit"] },
+            { area: "ressourcen", side: "hinten", title: "Ressourcen", items: ["App & technische Plattform", "KI für Bilderkennung und Rezepte", "Lebensmittel-Datenbank mit Haltbarkeiten", "Team & Marke Fridgy"] },
+            { area: "nutzen", side: "vorne", title: "Nutzen", items: ["Ein Foto genügt: Kühlschrank oder Kassabon scannen", "Sehen, was bald weg muss", "Kochen mit dem, was da ist", "Filter nach Zeit, Schwierigkeit und Ernährung", "Auch ohne Kocherfahrung, Schritt für Schritt", "Wochenplaner & Einkaufsliste gratis zum Ausprobieren", "Zeit und Geld sparen, weniger wegwerfen"] },
+            { area: "beziehung", side: "vorne", title: "Kundenbeziehung", items: ["Kurzes Kennenlernen beim ersten Öffnen", "Bewertungen machen Vorschläge besser", "„Diesen Monat 12 Lebensmittel gerettet“", "Premium 1 Monat gratis testen", "Hilfe & FAQ direkt in der App"] },
+            { area: "kanaele", side: "vorne", title: "Kanäle", items: ["App Store & Google Play", "Instagram & TikTok", "Food-Influencer:innen", "Uni, Mensa, Studierenden\u00adheime", "Elternforen"] },
+            { area: "kunden", side: "vorne", title: "Zielgruppen", items: ["Studierende in WGs (Sofia)", "Familien mit Kindern (Sarah)", "Alleinerziehende (Markus)", "Berufstätige mit wenig Zeit", "Kochanfänger:\u00adinnen"] },
+            { area: "kosten", side: "hinten", title: "Kosten", items: ["Team: Entwicklung, Design, Marketing", "KI-Kosten pro Scan und Rezept", "Server & Cloud", "App-Store-Gebühren (15–30 %)", "Datenschutz & Recht"] },
+            { area: "einnahmen", side: "vorne", title: "Einnahmen · Freemium", items: ["Gratis: 5 Scans pro Woche, mit Werbung", "Premium: 3,99 € im Monat oder 34,99 € im Jahr", "Provision, wenn fehlende Zutaten bestellt werden", "Passende Supermarkt-Angebote", "Küchen-Helfer von Partner-Shops"] }
+          ]
+        },
+        {
+          type: "text",
+          title: "Mein Teil",
+          paragraphs: [
+            "Wir haben die Aufgaben im Team aufgeteilt, damit jede und jeder einen Teil übernimmt. Meiner war:"
+          ],
+          list: [
+            "Das Storyboard „Ein Abend mit Fridgy“ erstellt: Es erzählt in sechs Bildern, wie Sofia abends vor dem Kühlschrank steht und mit Fridgy doch noch etwas Gutes kocht",
+            "Gemeinsam mit einer Kollegin den High-Fidelity-Prototyp in Figma gestaltet",
+            "Die Usability-Tests durchgeführt"
+          ]
+        }
+      ]
+    }
+  },
+  {
     id: "mystic-care",
     group: "main",
     featured: true,
@@ -259,7 +400,7 @@ export const projects = [
   {
     id: "keksfunkeln",
     group: "main",
-    featured: true,
+    featured: false,
     title: "Keksfunkeln",
     year: "2026",
     kind: "Teamprojekt zu zweit · App-Konzept",
@@ -482,119 +623,6 @@ export const projects = [
             "Gruppierte Listen für Datum, Ort und Infos",
             "„Zu Apple Wallet hinzufügen“ beim Ticket",
             "Tippflächen mindestens 44 pt, Schrift nach HIG: 17 pt Text, 34 pt Titel"
-          ]
-        }
-      ]
-    }
-  },
-  {
-    id: "fridgy",
-    group: "main",
-    featured: false,
-    title: "Fridgy",
-    year: "2026",
-    kind: "Teamprojekt zu viert · App-Konzept",
-    badge: null,
-    teaser: "Was koche ich heute? Fridgy scannt den Kühlschrank, zeigt, was bald abläuft, und schlägt Rezepte mit dem vor, was schon da ist. Von der Idee über Personas und Storyboard bis zum High-Fidelity-Prototyp und Pitch.",
-    tags: [
-      "Storyboard",
-      "Personas",
-      "Figma-Prototyp",
-      "Pitch"
-    ],
-    image: {
-      src: "assets/img/projekte/fridgy-cover.jpg",
-      alt: "Ausschnitt aus dem Storyboard „Ein Abend mit Fridgy“: Sofia steht abends ratlos vor dem offenen Kühlschrank und fotografiert ihn danach mit der App.",
-      width: 1200,
-      height: 655,
-      position: "0% 0%"
-    },
-    detail: {
-      lead: "Eine Koch-App, die zum Assistenten in der Küche wird: Fridgy erkennt Lebensmittel auf einem Foto vom Kühlschrank oder vom Kassabon, zeigt das ungefähre Ablaufdatum und schlägt Rezepte vor, die zum Vorrat passen. So landet weniger im Müll.",
-      facts: [
-        {
-          label: "Meine Rolle",
-          value: "Storyboard, Usability-Tests, High-Fidelity-Prototyp (zu zweit)"
-        },
-        {
-          label: "Kurs",
-          value: "Management Digitaler Produkte, FH OÖ Hagenberg"
-        },
-        {
-          label: "Methoden",
-          value: "Personas, Storyboard, Low- und High-Fidelity-Prototyp, Usability-Tests, Pitch"
-        },
-        {
-          label: "Tool",
-          value: "Figma"
-        }
-      ],
-      blocks: [
-        {
-          type: "figure",
-          image: {
-            src: "assets/img/projekte/fridgy-storyboard.jpg",
-            alt: "Storyboard „Ein Abend mit Fridgy“ in sechs Bildern: 1. Sofia steht abends nach der Uni ratlos vor dem Kühlschrank. 2. Sie fotografiert den Kühlschrank mit Fridgy. 3. Die App zeigt den Vorrat mit ungefährem Ablaufdatum. 4. Fridgy schlägt Pasta mit Tomaten in 20 Minuten vor, Basilikum kommt auf die Einkaufsliste. 5. Sofia kocht nach der Zubereitung in der App. 6. Sie isst mit ihrer Mitbewohnerin, nichts wurde weggeworfen.",
-            width: 1800,
-            height: 1192,
-            link: false
-          },
-          caption: "Storyboard „Ein Abend mit Fridgy“: Sofia, 23, Studentin in einer WG."
-        },
-        {
-          type: "text",
-          title: "Die Idee",
-          paragraphs: [
-            "Viele kennen das: Man steht vor dem offenen Kühlschrank und hat keine Idee, was man daraus kochen soll. Am Ende wird etwas bestellt, und die Tomaten verderben. Fridgy soll genau da helfen – nicht als weiteres Rezeptbuch, sondern als Assistent, der weiß, was schon zuhause ist."
-          ]
-        },
-        {
-          type: "screens",
-          variant: "world",
-          label: "Screens aus dem Low-Fidelity-Prototyp von Fridgy, seitlich scrollbar",
-          caption: "Zuerst der Low-Fidelity-Prototyp in Graustufen: So haben wir Aufbau und Abläufe geklärt, bevor es um Farben und Details ging – seitlich scrollbar.",
-          images: [
-            { src: "assets/img/projekte/fridgy-lofi-home.jpg", alt: "Low-Fidelity: Startseite mit Rezeptvorschlägen, Kühlschrank scannen und Zutaten manuell hinzufügen", width: 390, height: 844 },
-            { src: "assets/img/projekte/fridgy-lofi-scanner.jpg", alt: "Low-Fidelity: Scanner mit Umschalter Kühlschrank oder Kassabon und Kamera-Sucher", width: 390, height: 844 },
-            { src: "assets/img/projekte/fridgy-lofi-vorrat.jpg", alt: "Low-Fidelity: Mein Vorrat mit Lebensmitteln und wie lange sie noch halten", width: 390, height: 844 },
-            { src: "assets/img/projekte/fridgy-lofi-rezept.jpg", alt: "Low-Fidelity: Rezept Pasta mit Tomaten, fehlendes Basilikum kann auf die Einkaufsliste", width: 390, height: 844 },
-            { src: "assets/img/projekte/fridgy-lofi-planer.jpg", alt: "Low-Fidelity: Wochenplaner mit einem Gericht pro Tag", width: 390, height: 844 }
-          ]
-        },
-        {
-          type: "screens",
-          variant: "world",
-          label: "Screens aus dem High-Fidelity-Prototyp von Fridgy, seitlich scrollbar",
-          caption: "Screens aus dem High-Fidelity-Prototyp, den ich gemeinsam mit einer Kollegin gestaltet habe – danach von mir überarbeitet: einheitliche Statusanzeige, gleiche Buttons, 44-pt-Tippflächen. Seitlich scrollbar.",
-          images: [
-            { src: "assets/img/projekte/fridgy-neu-home.jpg", alt: "Startseite: „Hallo, Sofia! Was kochen wir heute?“ mit 12 passenden Rezepten, Kühlschrank scannen und bald ablaufenden Lebensmitteln", width: 393, height: 852 },
-            { src: "assets/img/projekte/fridgy-neu-scanner.jpg", alt: "Scanner: Die Kamera erkennt Salat, Tomaten und Käse im Kühlschrank", width: 393, height: 852 },
-            { src: "assets/img/projekte/fridgy-neu-vorrat.jpg", alt: "Mein Vorrat: Lebensmittel mit Balken, wie lange sie noch halten – Tomaten heute verbrauchen", width: 393, height: 852 },
-            { src: "assets/img/projekte/fridgy-neu-rezept.jpg", alt: "Rezept Pasta mit Tomaten: Zutaten mit Häkchen, fehlendes Basilikum kann auf die Einkaufsliste", width: 393, height: 852 },
-            { src: "assets/img/projekte/fridgy-neu-planer.jpg", alt: "Wochenplaner mit einem Gericht pro Tag und dem Button „Einkaufsliste erstellen“", width: 393, height: 852 }
-          ]
-        },
-        {
-          type: "figure",
-          image: {
-            src: "assets/img/projekte/fridgy-pitch.jpg",
-            alt: "Pitch-Folie „Drei Lösungen mit Fridgy“: 1. Scannen und Vorrat, 2. Rezeptvorschläge aus dem Vorrat, 3. Einkaufsliste und Haushalt teilen – jeweils mit dem Problem, das gelöst wird, und den passenden Personas Sofia, Markus und Sarah.",
-            width: 1920,
-            height: 1080,
-            link: true
-          },
-          caption: "Aus dem Pitch: drei Lösungen für drei Personas – Sofia (Studentin in einer WG), Markus (alleinerziehend) und Sarah (Familie)."
-        },
-        {
-          type: "text",
-          title: "Mein Teil",
-          paragraphs: [
-            "Wir haben die Aufgaben im Team aufgeteilt, damit jede und jeder einen Teil übernimmt. Meiner war:"
-          ],
-          list: [
-            "Das Storyboard „Ein Abend mit Fridgy“ erstellt: Es erzählt in sechs Bildern, wie Sofia abends vor dem Kühlschrank steht und mit Fridgy doch noch etwas Gutes kocht",
-            "Gemeinsam mit einer Kollegin den High-Fidelity-Prototyp in Figma gestaltet",
-            "Die Usability-Tests durchgeführt"
           ]
         }
       ]

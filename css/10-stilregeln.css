@@ -681,3 +681,142 @@ p.project__meta, p.project__text { color: var(--text-body); }
 }
 .hero.is-faded .hero__portfolio { background-position: 100% 0, 0 0 !important; }
 .hero:not(.is-faded) .hero__portfolio { background-position: 0 0, 0 0 !important; }
+
+/* ---------- Titelseiten-Leiste: statt Pfeil wächst beim Hovern die Lotus-Linie unter dem Eintrag ---------- */
+.hero__index a::after {
+    content: "" !important; position: absolute; left: 50%; right: auto; top: auto; bottom: -2px;
+    width: 56px; height: 2px; border-radius: 2px; font-size: 0;
+    background: linear-gradient(90deg, #D9A94F, #E07F5F 30%, #C9577A 50%, #E07F5F 70%, #D9A94F);
+    opacity: 1; transform: translateX(-50%) scaleX(0); transform-origin: 50% 50%;
+    transition: transform .45s cubic-bezier(.2, .8, .2, 1);
+}
+.hero__index a:hover::after, .hero__index a:focus-visible::after { transform: translateX(-50%) scaleX(1); }
+.hero__index a .hero__index-title, .hero__index a .hero__index-num { transition: color .3s ease; }
+.hero__index a:hover .hero__index-title { color: #F4B9C8 !important; -webkit-text-fill-color: #F4B9C8; background: none; }
+.hero__index a:hover .hero__index-num { color: #F3A6BC !important; }
+
+
+/* ---------- Libelle über der Blumenwiese ---------- */
+.libelle-anker { position: relative; height: 0; z-index: 3; pointer-events: none; }
+.libelle {
+    position: absolute; left: 77%; top: calc(-14px - min(2vw, 40px)); width: 84px; height: auto;
+    rotate: -24deg; overflow: visible;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .libelle { animation: libelle-schweben 5s ease-in-out infinite; }
+}
+@keyframes libelle-schweben { 0%, 100% { translate: 0 0; } 50% { translate: 3px -6px; } }
+@media (max-width: 760px) { .libelle { left: 76%; top: 24px; width: 54px; } }
+
+/* ---------- Libelle fliegt zu „Schreib mir gerne“, die Überschrift wird bunt ---------- */
+/* Während des Flugs schweben aus, die Flügel flattern leicht */
+.libelle.is-fliegend, .libelle.is-gelandet { animation: none; }
+.libelle.is-fliegend path:nth-of-type(-n+8) { animation: libelle-flattern .12s ease-in-out infinite alternate; transform-box: view-box; transform-origin: 0 -12px; }
+@keyframes libelle-flattern { from { scale: 1 1; } to { scale: 1 .55; } }
+.libelle { will-change: transform; }
+
+/* Überschrift: dunkelgrün, dann fließen die Lotusfarben von links ein (kräftige Töne, gut lesbar auf Creme) */
+#kontakt .contact__big {
+    background-image:
+        linear-gradient(90deg, rgba(22,56,42,0) 0%, rgba(22,56,42,0) 40%, #16382A 50%, #16382A 100%),
+        linear-gradient(90deg, #C9577A 0%, #D0674A 35%, #B07A1F 65%, #C9577A 100%) !important;
+    background-size: 250% 100%, 100% 100% !important; background-repeat: no-repeat !important;
+    background-position: 100% 0, 0 0;
+    -webkit-background-clip: text !important; background-clip: text !important;
+    -webkit-text-fill-color: transparent !important; color: transparent !important;
+    transition: background-position 1.8s cubic-bezier(.65, 0, .35, 1);
+}
+#kontakt .contact__big.is-bunt { background-position: 0 0, 0 0; }
+#kontakt .contact__big .contact__smiley circle { transition: fill 1s ease 1.2s; }
+#kontakt .contact__big .contact__smiley path { transition: stroke 1s ease 1.2s; }
+#kontakt .contact__big.is-bunt .contact__smiley circle { fill: #C9577A !important; }
+#kontakt .contact__big.is-bunt .contact__smiley path { stroke: #C9577A !important; }
+.libelle { transform-origin: 50% 100%; }
+/* Drehung über transform (nicht über „rotate“), damit der Flug genau ankommt.
+   Die Libelle fliegt HINTER den Buchstaben: der Kontakt-Inhalt liegt eine Ebene höher. */
+.libelle { rotate: none !important; transform: rotate(-24deg); transform-origin: 50% 50% !important; }
+.libelle-anker { z-index: 1 !important; }
+#kontakt .contact__inner { position: relative; z-index: 2; }
+/* Libelle kleiner und ruhiger: langsamer Flügelschlag */
+.libelle { width: 60px !important; }
+@media (max-width: 760px) { .libelle { width: 42px !important; } }
+.libelle.is-fliegend path:nth-of-type(-n+8) { animation-duration: .22s; }
+.libelle.is-aufgeloest { visibility: hidden; }
+/* Libelle startet links aus der Wiese */
+.libelle { left: 16% !important; transform: rotate(24deg); }
+@media (max-width: 760px) { .libelle { left: 10% !important; } }
+
+/* ---------- Farbe folgt der Libelle über „Schreib mir gerne“ ----------
+   --r = wie weit (in px von links) die Lotusfarben schon sichtbar sind */
+#kontakt .contact__big {
+    background-image:
+        linear-gradient(90deg, rgba(22,56,42,0) 0, rgba(22,56,42,0) var(--r, -40px), #16382A calc(var(--r, -40px) + 36px), #16382A 100%),
+        linear-gradient(90deg, #C9577A 0%, #D0674A 35%, #B07A1F 65%, #C9577A 100%) !important;
+    background-size: 100% 100%, 100% 100% !important; background-position: 0 0, 0 0 !important;
+    transition: none !important;
+}
+#kontakt .contact__big.is-bunt { --r: 140%; }
+.libelle-anker.is-vorne { z-index: 3 !important; }
+/* Libelle wartet unsichtbar zwischen den Blumen (kein Schweben vorher, also kein Sprung beim Start) */
+.libelle { opacity: 0; animation: none !important; top: 40px !important; }
+@media (max-width: 760px) { .libelle { top: 70px !important; } }
+
+/* ---------- Fridgy: Persona-Karte ---------- */
+.persona {
+    display: grid; grid-template-columns: minmax(180px, 260px) 1fr; gap: clamp(20px, 3vw, 40px); align-items: center;
+    margin: 0 0 clamp(28px, 4vw, 44px); padding: clamp(20px, 3vw, 32px);
+    background: #F1ECFA; border-radius: 24px;
+}
+.persona__bild { width: 100%; height: auto; display: block; }
+.persona__label { margin: 0 0 6px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: #6E3FB0; font-weight: 600; }
+.persona__name { margin: 0 0 10px; font-family: var(--font-display); font-size: clamp(26px, 3vw, 34px); color: var(--dunkelgruen); }
+.persona__zitat { margin: 0 0 18px; font-size: clamp(17px, 1.5vw, 19px); line-height: 1.5; font-style: italic; color: var(--dunkelgruen); }
+.persona__facts { margin: 0; display: grid; gap: 10px; }
+.persona__facts div { display: grid; grid-template-columns: 110px 1fr; gap: 12px; }
+.persona__facts dt { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: rgba(22,56,42,.65); padding-top: 3px; }
+.persona__facts dd { margin: 0; color: var(--dunkelgruen); line-height: 1.45; }
+@media (max-width: 640px) {
+    .persona { grid-template-columns: 1fr; text-align: left; }
+    .persona__bild { max-width: 220px; margin: 0 auto; }
+    .persona__facts div { grid-template-columns: 1fr; gap: 2px; }
+}
+
+/* ---------- Fridgy: Business Model Canvas als Raster ---------- */
+.bmc__titel { margin: 0 0 14px; font-family: var(--font-display); color: var(--dunkelgruen); }
+.bmc {
+    display: grid; gap: 8px;
+    grid-template-columns: repeat(10, 1fr);
+    grid-template-areas:
+        "partner partner aufgaben aufgaben nutzen nutzen beziehung beziehung kunden kunden"
+        "partner partner ressourcen ressourcen nutzen nutzen kanaele kanaele kunden kunden"
+        "kosten kosten kosten kosten kosten einnahmen einnahmen einnahmen einnahmen einnahmen";
+}
+.bmc__feld { border-radius: 14px; padding: 14px 14px 12px; }
+.bmc__feld--vorne { background: #E4ECFB; }
+.bmc__feld--hinten { background: #EEE6FA; }
+.bmc__feld h4 { margin: 0 0 8px; font-family: var(--font-display); font-size: 15px; color: var(--dunkelgruen); }
+.bmc__feld ul { margin: 0; padding-left: 16px; display: grid; gap: 4px; }
+.bmc__feld li { font-size: 13.5px; line-height: 1.4; color: var(--dunkelgruen); }
+.bmc__feld--partner { grid-area: partner; } .bmc__feld--aufgaben { grid-area: aufgaben; } .bmc__feld--ressourcen { grid-area: ressourcen; }
+.bmc__feld--nutzen { grid-area: nutzen; } .bmc__feld--beziehung { grid-area: beziehung; } .bmc__feld--kanaele { grid-area: kanaele; }
+.bmc__feld--kunden { grid-area: kunden; } .bmc__feld--kosten { grid-area: kosten; } .bmc__feld--einnahmen { grid-area: einnahmen; }
+@media (max-width: 860px) {
+    .bmc { grid-template-columns: 1fr 1fr; grid-template-areas:
+        "nutzen kunden" "beziehung kanaele" "partner aufgaben" "ressourcen ressourcen" "einnahmen einnahmen" "kosten kosten"; }
+}
+@media (max-width: 520px) {
+    .bmc { grid-template-columns: 1fr; grid-template-areas: "nutzen" "kunden" "beziehung" "kanaele" "partner" "aufgaben" "ressourcen" "einnahmen" "kosten"; }
+}
+.bmc__feld { min-width: 0; }
+.bmc__feld ul { grid-template-columns: minmax(0, 1fr); padding-left: 14px; }
+.bmc__feld li, .bmc__feld h4 { overflow-wrap: break-word; }
+.bmc { gap: 6px; }
+.bmc__feld { padding: 12px 11px 11px; }
+.bmc__feld h4 { font-size: 14px; }
+.bmc__feld ul { padding-left: 12px; }
+.bmc__feld li { font-size: 13px; overflow-wrap: normal; hyphens: manual; -webkit-hyphens: manual; }
+
+/* Die Seite soll sich nicht nach links oder rechts schieben lassen (Bildschirm und Handy).
+   clip statt hidden: schneidet nur seitlich ab und macht keinen eigenen Scroll-Bereich,
+   so bleibt die mitlaufende Leiste (sticky) erhalten. */
+html, body { overflow-x: clip; max-width: 100%; overscroll-behavior-x: none; }   /* auch kein seitliches Federn beim Wischen mit dem Trackpad */

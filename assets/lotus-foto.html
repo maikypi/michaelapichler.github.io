@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent}svg{display:block}</style></head><body>
+<script>
+const dark=location.hash==='#dark';
+const P=(a,L,w)=>`<path transform="rotate(${a})" d="M0 0 C ${w} ${-L*.3}, ${w*.75} ${-L*.78}, 0 ${-L} C ${-w*.75} ${-L*.78}, ${-w} ${-L*.3}, 0 0Z"/>`;
+const pf=dark?'rgba(245,239,229,.10)':'rgba(255,255,255,.35)', ps=dark?'rgba(201,224,207,.55)':'rgba(47,107,79,.35)';
+const pf2=dark?'rgba(245,239,229,.16)':'rgba(255,255,255,.6)';
+// Funkenspirale
+let sp='';for(let i=0;i<46;i++){const t=i/45;const y=248-t*215;const x=350+Math.sin(t*Math.PI*3.2)*(70-t*45);const r=(2.6-t*1.6)*(i%3?1:1.5);const o=(0.95-t*0.6)*(i%4?1:.7);sp+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="${i%5?'#F7D98A':'#FFF6E0'}" opacity="${o.toFixed(2)}"/>`}
+const IMG='assets/img/person/hero-portraet.jpg';
+document.body.innerHTML=`<svg width="700" height="700" viewBox="0 0 700 700">
+<defs>
+<radialGradient id="glow"><stop offset=".55" stop-color="#F7D98A" stop-opacity=".55"/><stop offset=".72" stop-color="#F2C46B" stop-opacity=".28"/><stop offset="1" stop-color="#F2C46B" stop-opacity="0"/></radialGradient>
+<radialGradient id="mist" cx=".5" cy=".6"><stop offset="0" stop-color="${dark?'#A8CDB5':'#C9E0CF'}" stop-opacity="${dark?.25:.6}"/><stop offset="1" stop-color="#C9E0CF" stop-opacity="0"/></radialGradient>
+<clipPath id="c"><circle cx="350" cy="380" r="128"/></clipPath>
+<filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter>
+</defs>
+<ellipse cx="350" cy="420" rx="330" ry="250" fill="url(#mist)"/>
+<g transform="translate(350 590)" fill="${pf}" stroke="${ps}" stroke-width="1.4">${P(-80,230,70)}${P(80,230,70)}${P(-55,300,90)}${P(55,300,90)}${P(-28,350,95)}${P(28,350,95)}${P(0,370,95)}</g>
+<circle cx="350" cy="380" r="200" fill="url(#glow)"/>
+<g filter="url(#b)">${sp}</g>${sp}
+<g clip-path="url(#c)"><image href="${IMG}" x="170" y="190" width="360" height="637" preserveAspectRatio="xMidYMid slice"/></g>
+<circle cx="350" cy="380" r="129" fill="none" stroke="#F7D98A" stroke-width="2.5"/>
+<circle cx="350" cy="380" r="140" fill="none" stroke="#F7D98A" stroke-opacity=".45" stroke-width="1"/>
+<g transform="translate(350 590)" fill="${pf2}" stroke="${ps}" stroke-width="1.4">${P(-62,150,62)}${P(62,150,62)}${P(-38,120,48)}${P(38,120,48)}${P(-14,88,36)}${P(14,88,36)}</g>
+</svg>`;
+</script></body></html>

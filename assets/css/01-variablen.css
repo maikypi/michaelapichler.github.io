@@ -1,0 +1,47 @@
+/*
+ * 01 · VARIABLEN
+ * ---------------------------------------------------------------
+ * Alle Farben, Schriften und Animationszeiten an einer Stelle.
+ * Verwendet werden sie im restlichen CSS mit var(--name).
+ * Wer hier eine Farbe ändert, ändert sie auf der ganzen Seite.
+ */
+
+:root {
+    /* ---- Farbpalette: Grün und Gold ---- */
+    --cream:        #F5EFE5;   /* Hintergrund der Seite */
+    --surface:      #F9F1DE;   /* Karten und Flächen */
+    --sand:         #C9E0CF;   /* Buttons, Tags, Ränder – helles Grün statt Sand */
+    --gold:         #16382A;   /* feine Linien, Lotus-Umrisse – früher Gold, jetzt dunkles Grün */
+    --primary:      #2F6B4F;   /* Hauptfarbe: Grün (Akzente, Links, Überschriften in Punkt-Schrift) */
+    --primary-dark: #16382A;   /* dunkles Tannengrün: Überschriften und Text */
+    --text-body:    #3E4A43;   /* Fließtext */
+    --text-muted:   #5D6B61;   /* gedämpfter Text, z. B. Untertitel */
+    --accent:       #C8553D;   /* warmer Terrakotta-Akzent – nur ganz sparsam! */
+    --grid-line:    rgba(22, 56, 42, .06);   /* Linien des Hintergrund-Rasters */
+
+    /* ---- Schriften ---- */
+    --font-display: "Bricolage Grotesque", system-ui, sans-serif;   /* große Überschriften */
+    --font-body:    "DM Sans", system-ui, sans-serif;               /* Fließtext – klar und gut lesbar */
+    --font-dots:    "JetBrains Mono", ui-monospace, monospace;      /* Mono-Schrift als Akzent: Labels, „UI & UX Design“ und Code */
+
+    /* ---- Animation ---- */
+    --bloom-time:  2.4s;    /* Ring, Foto, Text beim Aufblühen */
+    --reveal-time: 6s;      /* Ausbreiten der Farbe ab der Berührung */
+    --deepen-time: 7s;      /* Farben werden langsam kräftiger */
+    --ease:        cubic-bezier(.22, .8, .25, 1);
+    --ease-soft:   cubic-bezier(.45, .05, .3, 1);
+}
+
+/*
+ * Farben der Lotusblüte.
+ * @property macht Farben „animierbar“: So kann der Browser weich von
+ * den blassen Ruhe-Farben zu den kräftigen Blüten-Farben überblenden.
+ */
+@property --petal-1 { syntax: "<color>"; inherits: true; initial-value: #CFD9D2; }
+@property --petal-2 { syntax: "<color>"; inherits: true; initial-value: #DDE7E0; }
+@property --petal-3 { syntax: "<color>"; inherits: true; initial-value: #EEF3EF; }
+@property --petal-4 { syntax: "<color>"; inherits: true; initial-value: #F1E6CF; }
+@property --petal-5 { syntax: "<color>"; inherits: true; initial-value: #F5EFE5; }
+
+/* Radius des Farbkreises, der sich beim Aufblühen ausbreitet */
+@property --reveal { syntax: "<length>"; inherits: false; initial-value: 0px; }

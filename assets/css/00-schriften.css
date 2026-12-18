@@ -1,0 +1,64 @@
+/*
+ * 00 · SCHRIFTEN
+ * ---------------------------------------------------------------
+ * Die Schriften liegen direkt im Projekt (assets/fonts/)
+ * und werden NICHT von Google geladen. Vorteile:
+ *  - funktioniert auch offline und lädt schneller
+ *  - Datenschutz: Es werden keine Daten an Google übertragen
+ *    (wichtig in der EU / DSGVO)
+ *
+ * Alle Schriften stehen unter der SIL Open Font License
+ * und dürfen frei verwendet werden (siehe OFL-*.txt in assets/fonts/).
+ *
+ *  Bricolage Grotesque → große Überschriften, Projekttitel
+ *                        (moderne Grotesk mit etwas Charakter, immer fett)
+ *  DM Sans             → Fließtext, Buttons, kleine Beschriftungen
+ *                        (variable Schrift, Strichstärken 100–1000)
+ *  JetBrains Mono      → Labels, „UI & UX Design“ und Code-Beispiele
+ */
+
+/* Überschriften sind immer fett: die fette Datei gilt für alle Stärken ab 400 */
+@font-face {
+    font-family: "Bricolage Grotesque";
+    src: url("../assets/fonts/BricolageGrotesque-Bold.woff") format("woff");
+    font-weight: 400 900;
+    font-style: normal;
+    font-display: swap;   /* Text sofort zeigen, Schrift tauscht sich ein, sobald sie geladen ist */
+}
+@font-face {
+    font-family: "Bricolage Grotesque";
+    src: url("../assets/fonts/BricolageGrotesque-Regular.woff") format("woff");
+    font-weight: 100 399;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "DM Sans";
+    src: url("../assets/fonts/DMSans-Variable.woff") format("woff");
+    font-weight: 100 1000;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: "DM Sans";
+    src: url("../assets/fonts/DMSans-Italic-Variable.woff") format("woff");
+    font-weight: 100 1000;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "JetBrains Mono";
+    src: url("../assets/fonts/JetBrainsMono-Regular.woff") format("woff");
+    font-weight: 100 549;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: "JetBrains Mono";
+    src: url("../assets/fonts/JetBrainsMono-Bold.woff") format("woff");
+    font-weight: 550 900;
+    font-style: normal;
+    font-display: swap;
+}

@@ -1,0 +1,822 @@
+/*
+ * 10 · STILREGELN
+ * ---------------------------------------------------------------
+ * Diese Datei wird als letzte geladen und sorgt dafür, dass die
+ * ganze Website zwei feste Regeln einhält:
+ *
+ *   1. Zwei Schriften:  Bricolage Grotesque (Überschriften, PORTFOLIO)
+ *                       DM Sans (alles andere: Text, Labels, Leiste, Code)
+ *   2. Drei Farben:     Dunkelgrün #16382A · Creme #F5EFE5 · Mint #A8CDB5
+ *      (auch als hellere/transparente Abstufungen derselben Farbe)
+ *
+ * Ausnahmen, die bunt bleiben dürfen: die Lotusblüte, die Foto-Collage,
+ * der Blumengarten beim Kontakt, Projekt-Screens und Fotos.
+ */
+
+:root {
+    --dunkelgruen: #16382A;
+    --creme:       #F5EFE5;
+    --mint:        #A8CDB5;
+
+    /* alle alten Variablen auf die drei Farben zurückführen */
+    --cream:        var(--creme);
+    --surface:      var(--creme);
+    --sand:         rgba(168, 205, 181, .45);
+    --gold:         var(--dunkelgruen);
+    --primary:      var(--dunkelgruen);
+    --primary-dark: var(--dunkelgruen);
+    --text-body:    rgba(22, 56, 42, .86);
+    --text-muted:   rgba(22, 56, 42, .7);
+    --accent:       var(--mint);
+
+    /* Mono-Schrift fällt weg: alles, was sie benutzt hat, nimmt DM Sans */
+    --font-dots:    var(--font-body);
+}
+.section--dark, .hero {
+    --primary:    var(--mint);
+    --gold:       var(--mint);
+    --text-body:  var(--creme);
+    --text-muted: var(--mint);
+}
+code, kbd, pre, samp { font-family: var(--font-body); }
+
+/* Raster nur auf den zwei dunklen Bühnen: Titelseite und „Meine Skills“ */
+.hero, .skills-section { --grid-line: rgba(245, 239, 229, .05); }
+
+/* ---------- Titelseite ---------- */
+.site-role, .hero__accent { font-family: var(--font-body); }
+.hero__accent { color: var(--mint); }
+.hero .hero__portfolio, .hero.is-faded .hero__portfolio {
+    font-family: var(--font-display); font-weight: 700; letter-spacing: .03em; margin-right: -.03em;
+    background-image:
+        linear-gradient(90deg, rgba(245, 239, 229, 0) 0%, rgba(245, 239, 229, 0) 40%, var(--creme) 50%, var(--creme) 100%),
+        linear-gradient(90deg, var(--mint) 0%, var(--creme) 50%, var(--mint) 100%);
+}
+.hero__name { font-family: var(--font-body); font-weight: 500; }
+.hero__main::before { background: linear-gradient(90deg, transparent, var(--mint) 25%, var(--mint) 75%, transparent); }
+.stage::before { background: radial-gradient(circle, rgba(168, 205, 181, .22), rgba(245, 239, 229, .06) 45%, transparent 70%); }
+.hero__index-num { color: var(--mint); }
+
+/* ---------- Mitscrollende Leiste ---------- */
+.sticky-nav { background: rgba(22, 56, 42, .95); }
+.sticky-nav__num { color: rgba(168, 205, 181, .75); }
+.sticky-nav__links a::after { background: var(--mint); }
+.sticky-nav__links a:hover .sticky-nav__title,
+.sticky-nav__links a.is-active .sticky-nav__title,
+.sticky-nav__links a.is-active .sticky-nav__num { color: var(--mint); }
+
+/* ---------- Über mich ---------- */
+.about__eyebrow, .about__facts dt { color: var(--dunkelgruen); }
+.about__facts dd { color: var(--text-body); }
+.about__text > p.about__goal { background: rgba(168, 205, 181, .38); border: 1px solid rgba(22, 56, 42, .12); color: var(--dunkelgruen); }
+.about__text .about__cv--link { border-bottom-color: var(--mint); }
+.about__text .about__cv--link:hover, .about__text .about__cv--link:focus-visible { color: var(--dunkelgruen); border-bottom-color: var(--dunkelgruen); }
+
+/* ---------- Meine Skills: Zettel abwechselnd Creme und Mint ---------- */
+.skills-section .skills__group,
+.skills-section .skills__group:nth-of-type(3),
+.skills-section .skills__group:nth-of-type(5) { background: var(--creme); color: var(--dunkelgruen); }
+.skills-section .skills__group:nth-of-type(2),
+.skills-section .skills__group:nth-of-type(4) { background: var(--mint); }
+.skills-section .skills__group::before { background: rgba(168, 205, 181, .85); }
+.skills-section .skills__group:nth-of-type(2)::before,
+.skills-section .skills__group:nth-of-type(4)::before { background: rgba(245, 239, 229, .8); }
+.skills-section .skills__group .skills__title,
+.skills-section .skills__group .skills__list li { color: var(--dunkelgruen); }
+.skills-section .skills__group .skills__level { color: rgba(22, 56, 42, .68); }
+
+/* ---------- Projekte ---------- */
+.section__lead, .project__meta, .project__text { color: var(--text-body); }
+.project__media { background: var(--dunkelgruen); }
+.project__link, .project__link[style] { background: var(--creme) !important; border-color: var(--dunkelgruen); color: var(--dunkelgruen); }
+.project__link:hover { background: var(--mint) !important; }
+.project li, .tags li, .project__tags li { background: rgba(168, 205, 181, .45); color: var(--dunkelgruen); }
+.pick, .pick.is-active { background: var(--creme); }
+.pick.is-active { background: var(--mint); }
+
+/* ---------- Coding: Terminal und Code nur in Grün, Creme, Mint ---------- */
+.code-line { background: rgba(22, 56, 42, .92); color: var(--creme); }
+.tok-key { color: var(--mint); }
+.terminal__bar { background: var(--dunkelgruen); color: var(--mint); }
+.terminal__line, .terminal__input { color: var(--creme); }
+.terminal__line--success { color: var(--mint); }
+
+/* ---------- Fotografie ---------- */
+.photo__dot { background: var(--mint); }
+.darkroom__label, .shot__cap { background: rgba(245, 239, 229, .92); color: var(--dunkelgruen); }
+
+/* ---------- Werdegang ---------- */
+.timeline__item--now::before { background: var(--mint); border-color: var(--dunkelgruen); }
+
+/* ---------- Kontakt ---------- */
+.contact::before { background: radial-gradient(circle at 50% 40%, rgba(168, 205, 181, .16), transparent 60%); }
+.contact__big { border-bottom-color: var(--mint); }
+.contact__smiley circle { fill: var(--mint); }
+.contact__smiley path { stroke: var(--mint); }
+.site-footer, .site-footer__brand, .site-footer a, .site-footer span { color: var(--creme); }
+/* Nachzügler mit höherer Spezifität */
+.hero__intro .code-line, .code-lines .code-line, .code-line.code-line--1, .code-line.code-line--2, .code-line.code-line--3 { background: rgba(22, 56, 42, .92); }
+.skills-section .skills__group .skills__list .skills__level { color: rgba(22, 56, 42, .68); }
+.project .project__badge { background: rgba(168, 205, 181, .45); }
+.project .project__media, div.project__media { background: var(--dunkelgruen); }
+.project .project__meta, .project .project__text { color: var(--text-body); }
+.project .project__year, .project .project__more { color: var(--dunkelgruen); }
+.sticky-nav .sticky-nav__links a .sticky-nav__title { transition: color .2s; }
+section.contact::before, #kontakt::before { background: radial-gradient(circle at 50% 40%, rgba(168, 205, 181, .16), transparent 60%); }
+p.project__meta, p.project__text { color: var(--text-body); }
+.terminal, div.terminal { background: var(--dunkelgruen); }
+/* Karten auf dunklem Grund (z. B. Coding): dunkle Schrift in den 3 Farben */
+.section--dark .project, .section--dark .card, .section--dark article {
+    --primary-dark: var(--dunkelgruen); --primary: var(--dunkelgruen); --text-body: rgba(22, 56, 42, .86); --text-muted: rgba(22, 56, 42, .7);
+}
+
+/* Keine runden Lichtkreise mehr: weder hinter der Lotus auf der Titelseite noch beim Kontakt */
+.stage::before, .hero .stage::before { content: none; animation: none; display: none; }
+.contact::before, .section--dark.contact::before, section.contact::before, #kontakt::before { content: none; display: none; }
+
+/* Kein „Tafel-Effekt“: kein Raster, dafür ein sanfter Verlauf von oben (etwas heller) nach unten (etwas dunkler),
+   alles in Abstufungen desselben Tannengrüns. PORTFOLIO wird am Ende reines Creme statt kreidigem Mint. */
+.hero, .skills-section { --grid-line: transparent !important; }
+.section--dark, .hero { background-image: linear-gradient(180deg, #1C4433 0%, #16382A 45%, #112C21 100%) !important; background-size: 100% 100% !important; background-repeat: no-repeat !important; }
+.hero .hero__portfolio, .hero.is-faded .hero__portfolio {
+  background-image: linear-gradient(90deg, rgba(245,239,229,0) 0%, rgba(245,239,229,0) 40%, #F5EFE5 50%, #F5EFE5 100%), linear-gradient(90deg, #F5EFE5 0%, #F5EFE5 100%) !important; }
+
+/* Hover-Effekt der Lotus (wieder da):
+   nach dem Laden tritt die Blüte zurück, beim Darüberfahren blüht sie wieder voll auf */
+.hero .stage > .lotus--color { transition: opacity 1.2s ease, transform 1.2s cubic-bezier(.2, .8, .2, 1), filter 1.2s ease; }
+.hero.is-faded .stage > .lotus--color { opacity: .9; filter: none; transform: scale(.9); }
+.hero:not(.is-faded) .stage > .lotus--color { opacity: 1; filter: none; transform: scale(1.05); }
+@media (prefers-reduced-motion: reduce) { .hero .stage > .lotus--color { transition: none; transform: none; } }
+
+/* Ende der Seite: Fußzeile über dem Blumengarten, die Blumen sind der Abschluss */
+.contact .site-footer { padding-bottom: 20px; border-top: 0; position: relative; z-index: 2; }
+.contact .garten { display: block; margin-bottom: 0; }
+/* Platz für die mitlaufende Leiste, damit sie die Blumen unten nicht verdeckt */
+.contact { padding-bottom: 72px; }
+@media (max-width: 600px) { .contact { padding-bottom: 60px; } }
+.contact__big:hover, .contact__big:focus-visible { color: var(--mint); border-bottom-color: var(--creme); }
+.contact .site-footer { margin-top: clamp(40px, 5vw, 64px); }
+.contact .garten { margin-top: clamp(-20px, 0vw, 0px); }
+@media (max-width: 600px) { .contact .garten { margin-top: -40px; } }
+.contact .contact__inner { min-height: 0; }
+
+/* ---------- Räumliche Lotus ----------
+ * Jede Blätter-Reihe wirft einen weichen Schatten auf die Reihe dahinter und hat eine feine helle Kante.
+ * Bei Mausbewegung verschieben sich die Reihen unterschiedlich stark (--d): vorne mehr, hinten weniger. */
+.lotus--color g path {
+    filter: url(#petal-depth);
+    stroke: rgba(245, 239, 229, .28); stroke-width: 1.4px;
+    translate: calc(var(--px, 0) * var(--d, 0) * 1px) calc(var(--py, 0) * var(--d, 0) * .6px);
+    transition: translate .6s cubic-bezier(.2, .8, .2, 1);
+}
+.lotus--color path[fill="url(#g-r1)"] { --d: 3; }
+.lotus--color path[fill="url(#g-r2)"] { --d: 7; }
+.lotus--color path[fill="url(#g-r3)"] { --d: 12; }
+.lotus--color path[fill="url(#g-r4)"] { --d: 18; }
+.lotus--color path[fill="url(#g-r5)"] { --d: 26; }
+@media (prefers-reduced-motion: reduce) { .lotus--color g path { translate: none; transition: none; } }
+/* Die goldene Umriss-Lotus wird nicht mehr gebraucht (sonst doppelte Linien beim Bewegen) */
+.hero .stage > .lotus--line { display: none; }
+
+/* Fußzeile mittig und näher an den Blumen */
+.contact .site-footer {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    text-align: center; margin-top: clamp(80px, 10vw, 140px); padding-bottom: 8px;
+}
+.contact .site-footer__brand { display: inline-flex; align-items: center; gap: 10px; }
+
+/* PORTFOLIO: kein reines Weiß, sondern ein zarter Perlmutt-Schimmer aus Creme und Mint */
+.hero .hero__portfolio, .hero.is-faded .hero__portfolio {
+    background-image:
+        linear-gradient(90deg, rgba(245, 239, 229, 0) 0%, rgba(245, 239, 229, 0) 40%, var(--creme) 50%, var(--creme) 100%),
+        linear-gradient(100deg, #C9DECF 0%, #F5EFE5 22%, #EEF0E6 38%, #B9D6C2 52%, #F5EFE5 68%, #DCE9DE 84%, #C2DAC9 100%) !important;
+}
+
+/* ---------- Praktikumswunsch als Zettel mit Klebestreifen (wie Skills und Collage) ---------- */
+.about__wish {
+    position: relative; margin: 10px 0 6px; padding: 30px 40px 26px; max-width: 620px;
+    background: var(--mint); color: var(--dunkelgruen); text-align: center;
+    rotate: -1.2deg; box-shadow: 0 18px 34px -22px rgba(22, 56, 42, .55);
+    transition: rotate .4s cubic-bezier(.2, .8, .2, 1), translate .4s cubic-bezier(.2, .8, .2, 1);
+}
+.about__wish::before {   /* Klebestreifen */
+    content: ""; position: absolute; top: -12px; left: 50%; width: 96px; height: 24px;
+    translate: -50% 0; rotate: 3deg; background: rgba(245, 239, 229, .82);
+}
+.about__wish:hover { rotate: 0deg; translate: 0 -3px; }
+.about__wish-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--font-body); font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
+}
+.about__wish-label .eyebrow__lotus { width: 18px; height: 18px; }
+.about__wish-title { margin: 8px 0 6px; font-family: var(--font-display); font-weight: 700; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.2; }
+.about__wish-meta { margin: 0; font-size: 15px; color: rgba(22, 56, 42, .8); }
+@media (max-width: 600px) { .about__wish { padding: 26px 22px 22px; } }
+@media (prefers-reduced-motion: reduce) { .about__wish { transition: none; } }
+.about__wish { max-width: 720px; } .about__wish-title { font-size: clamp(22px, 2.2vw, 27px); }
+/* Fußzeile doch unter den Blumen, mittig */
+.contact .site-footer { margin-top: 0; padding-top: 18px; padding-bottom: 18px; }
+.contact .garten { margin-top: 0; }
+
+/* ---------- Abschluss: Fußzeile über den Blumen, Blumen ganz unten ---------- */
+.contact { padding-bottom: 0; }
+@media (max-width: 600px) { .contact { padding-bottom: 0; } }
+.contact .site-footer {
+    flex-direction: row; flex-wrap: wrap; gap: 10px 22px; justify-content: center; align-items: center;
+    margin-top: clamp(56px, 7vw, 96px); padding: 0 16px 8px;
+}
+.contact .garten { margin-top: clamp(-24px, -1vw, 0px); margin-bottom: 0; display: block; }
+.site-footer__impressum {
+    background: none; border: 0; padding: 0; cursor: pointer;
+    font: inherit; font-size: 14px; color: var(--creme); text-decoration: underline; text-decoration-color: var(--mint); text-underline-offset: 4px;
+}
+.site-footer__impressum:hover, .site-footer__impressum:focus-visible { color: var(--mint); }
+/* die mitlaufende Leiste gleitet weg, wenn man bei den Blumen ist */
+.sticky-nav.is-visible.is-at-end { translate: 0 100%; opacity: 0; pointer-events: none; }
+
+/* ---------- Impressum-Fenster ---------- */
+.impressum {
+    width: min(520px, calc(100vw - 32px)); padding: 32px 32px 26px; border: 0; border-radius: 18px;
+    background: var(--creme); color: var(--dunkelgruen); font-family: var(--font-body);
+    box-shadow: 0 30px 60px -20px rgba(22, 56, 42, .6);
+}
+.impressum::backdrop { background: rgba(22, 56, 42, .6); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.impressum h2 { margin: 0; font-family: var(--font-display); font-size: 28px; }
+.impressum__label { margin: 4px 0 18px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: rgba(22, 56, 42, .7); }
+.impressum dl { margin: 0; }
+.impressum dl > div { display: grid; grid-template-columns: 150px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(22, 56, 42, .12); }
+.impressum dt { font-weight: 600; font-size: 14px; }
+.impressum dd { margin: 0; font-size: 15px; }
+.impressum dd a { color: var(--dunkelgruen); }
+.impressum__note { margin: 16px 0 20px; font-size: 13px; line-height: 1.5; color: rgba(22, 56, 42, .75); }
+.impressum__close {
+    padding: 10px 22px; border: 0; border-radius: 999px; cursor: pointer;
+    background: var(--dunkelgruen); color: var(--creme); font: inherit; font-size: 14px;
+}
+.impressum__close:hover, .impressum__close:focus-visible { background: var(--mint); color: var(--dunkelgruen); }
+@media (max-width: 600px) { .impressum dl > div { grid-template-columns: 1fr; gap: 2px; } }
+
+/* ---------- Zettel mit Muster und gut sichtbarem Washi-Tape ----------
+ * Creme-Zettel: Linien wie ein Notizblock
+ * Mint-Zettel:  zartes Lotusmuster
+ * Klebestreifen: gestreiftes Washi-Tape in Creme und Mint mit leichtem Schatten */
+:root {
+    --muster-lotus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52' viewBox='0 0 52 52'%3E%3Cg fill='none' stroke='%2316382A' stroke-opacity='.16' stroke-width='1.2'%3E%3Cpath d='M26 36 C21 30 21 22 26 16 C31 22 31 30 26 36Z'/%3E%3Cpath d='M26 36 C19 34 15 29 14 23 C20 24 24 29 26 36Z'/%3E%3Cpath d='M26 36 C33 34 37 29 38 23 C32 24 28 29 26 36Z'/%3E%3C/g%3E%3C/svg%3E");
+    --muster-linien: repeating-linear-gradient(180deg, transparent 0 27px, rgba(22, 56, 42, .11) 27px 28px);
+    --washi: repeating-linear-gradient(-45deg, rgba(245, 239, 229, .96) 0 7px, rgba(168, 205, 181, .96) 7px 14px);
+}
+.skills-section .skills__group,
+.skills-section .skills__group:nth-of-type(3),
+.skills-section .skills__group:nth-of-type(5) {
+    background-color: var(--creme); background-image: var(--muster-linien); background-position: 0 54px;
+}
+.skills-section .skills__group:nth-of-type(2),
+.skills-section .skills__group:nth-of-type(4),
+.about__wish {
+    background-color: var(--mint); background-image: var(--muster-lotus); background-size: 52px 52px;
+}
+.skills-section .skills__group::before,
+.skills-section .skills__group:nth-of-type(2)::before,
+.skills-section .skills__group:nth-of-type(4)::before,
+.about__wish::before {
+    background: var(--washi); opacity: 1;
+    box-shadow: 0 2px 5px rgba(11, 33, 24, .28);
+    width: 104px; height: 26px; top: -13px;
+}
+.skills-section .skills__group:nth-of-type(5)::before { background: var(--washi); box-shadow: 0 2px 5px rgba(11, 33, 24, .28); width: 104px; height: 26px; top: -13px; }
+/* Lotusmuster etwas zarter, damit der Text ruhig lesbar bleibt */
+:root {
+    --muster-lotus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52' viewBox='0 0 52 52'%3E%3Cg fill='none' stroke='%2316382A' stroke-opacity='.11' stroke-width='1.2'%3E%3Cpath d='M26 36 C21 30 21 22 26 16 C31 22 31 30 26 36Z'/%3E%3Cpath d='M26 36 C19 34 15 29 14 23 C20 24 24 29 26 36Z'/%3E%3Cpath d='M26 36 C33 34 37 29 38 23 C32 24 28 29 26 36Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+.skills-section .skills__group:nth-of-type(5) { background-image: none; }
+
+/* ---------- Zettel: nur Karomuster (wie das Papier der Lotus-Skizze), Klebestreifen einfarbig ---------- */
+:root {
+    --muster-karo:
+        linear-gradient(90deg, rgba(22, 56, 42, .09) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(22, 56, 42, .09) 1px, transparent 1px);
+}
+.skills-section .skills__group,
+.skills-section .skills__group:nth-of-type(2),
+.skills-section .skills__group:nth-of-type(3),
+.skills-section .skills__group:nth-of-type(4),
+.skills-section .skills__group:nth-of-type(5),
+.about__wish {
+    background-image: var(--muster-karo); background-size: 16px 16px; background-position: 0 0;
+}
+/* Klebestreifen: auf Creme-Zetteln mint, auf Mint-Zetteln creme – deckend genug, mit leichtem Schatten */
+.skills-section .skills__group::before,
+.skills-section .skills__group:nth-of-type(3)::before,
+.skills-section .skills__group:nth-of-type(5)::before { background: rgba(168, 205, 181, .95); }
+.skills-section .skills__group:nth-of-type(2)::before,
+.skills-section .skills__group:nth-of-type(4)::before,
+.about__wish::before { background: rgba(245, 239, 229, .95); }
+.skills-section .skills__group::before, .about__wish::before { box-shadow: 0 2px 5px rgba(11, 33, 24, .25); }
+
+/* ---------- Werdegang: eigener Abschnitt, klar getrennt von der Fotografie ----------
+ * Heller Mint-Hintergrund (Abstufung der Grundfarbe Mint) und wieder voller Abstand oben. */
+#werdegang {
+    background-color: rgba(168, 205, 181, .32);
+    padding-top: clamp(80px, 10vw, 128px);
+    border-top: 1px solid rgba(22, 56, 42, .1);
+}
+#werdegang .timeline__item::before { background: var(--creme); }
+#werdegang .timeline__item--now::before { background: var(--mint); }
+
+/* ---------- Kleine Projektkarten: ruhiger ----------
+ * Bild, Art, Titel, zwei Zeilen Text und der Link – Tags und Abzeichen nur auf den großen Karten. */
+.projects .project:not(.project--featured):not(.project--code) .project__media { aspect-ratio: 16 / 10; }
+.projects .project:not(.project--featured):not(.project--code) .project__tags,
+.projects .project:not(.project--featured):not(.project--code) .project__badge { display: none; }
+.projects .project:not(.project--featured):not(.project--code) .project__title { font-size: clamp(22px, 2vw, 27px); }
+.projects .project:not(.project--featured):not(.project--code) .project__text {
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 15px;
+}
+.projects .project:not(.project--featured):not(.project--code) .project__body { gap: 10px; }
+.projects .project:not(.project--featured):not(.project--code) .tags { display: none; }
+.projects .project:not(.project--featured):not(.project--code) .project__more { margin-top: auto; padding-top: 6px; }
+/* Pink Hagenberg auf der kleinen Karte: Hoodie und Sticker ganz zeigen */
+.project:not(.project--featured) a[data-project-id="pink-hagenberg"] .project__media img { object-fit: contain; background: #FCE4EF; }
+
+/* Werdegang wieder auf Creme – getrennt von der Fotografie durch vollen Abstand und eine feine Linie mit Lotus */
+#werdegang { background-color: transparent; border-top: 0; position: relative; padding-top: clamp(96px, 11vw, 140px); }
+#werdegang::before {
+    content: ""; position: absolute; top: 0; left: 50%; translate: -50% 0;
+    width: min(1200px, calc(100% - 48px)); height: 1px; background: rgba(22, 56, 42, .18);
+}
+#werdegang::after {
+    content: ""; position: absolute; top: -14px; left: 50%; translate: -50% 0; width: 44px; height: 28px;
+    background: var(--creme) url("assets/img/deko/lotus-1-knospe.svg") center / 22px auto no-repeat;
+}
+#werdegang .timeline__item::before { background: var(--creme); }
+
+/* Werdegang gehört jetzt zu „Über mich“: gleicher heller Grund, ohne Trennlinie,
+   so wechseln sich hell und dunkel auf der ganzen Seite ab */
+#werdegang { background-color: transparent; border-top: 0; padding-top: clamp(32px, 5vw, 64px); }
+#werdegang::before, #werdegang::after { content: none; }
+#about { padding-bottom: clamp(32px, 5vw, 64px); }
+
+/* =====================================================================
+ * Werdegang unten, dunkel, mit Schnappschuss-Board
+ * ===================================================================== */
+#werdegang.werdegang { padding-top: clamp(96px, 11vw, 140px); }
+#about { padding-bottom: clamp(96px, 11vw, 140px); }
+.werdegang .section__head { text-align: left; }
+.werdegang .section__title { color: var(--creme); }
+.werdegang .section__lead { color: rgba(245, 239, 229, .82); }
+
+.snaps {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(18px, 3vw, 40px);
+    margin: clamp(36px, 5vw, 56px) 0 clamp(56px, 7vw, 88px);
+}
+.snap {
+    position: relative; margin: 0; padding: 12px 12px 14px; background: var(--creme);
+    box-shadow: 0 20px 36px -22px rgba(0, 0, 0, .7);
+    transition: rotate .4s cubic-bezier(.2, .8, .2, 1), translate .4s cubic-bezier(.2, .8, .2, 1);
+}
+.snap::before {   /* Klebestreifen */
+    content: ""; position: absolute; top: -12px; left: 50%; width: 84px; height: 24px; translate: -50% 0;
+    background: rgba(168, 205, 181, .95); box-shadow: 0 2px 5px rgba(11, 33, 24, .25);
+}
+.snap:nth-child(1) { rotate: -3deg; } .snap:nth-child(1)::before { rotate: 4deg; }
+.snap:nth-child(2) { rotate: 2deg; translate: 0 18px; } .snap:nth-child(2)::before { rotate: -5deg; }
+.snap:nth-child(3) { rotate: -1.5deg; translate: 0 -6px; } .snap:nth-child(3)::before { rotate: 3deg; }
+.snap:nth-child(4) { rotate: 3deg; translate: 0 12px; } .snap:nth-child(4)::before { rotate: -3deg; }
+.snap:hover { rotate: 0deg; translate: 0 -4px; }
+.snap img, .snap__todo { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.snap__todo {
+    display: grid; place-items: center; background: rgba(168, 205, 181, .35);
+    background-image: linear-gradient(90deg, rgba(22,56,42,.08) 1px, transparent 1px), linear-gradient(rgba(22,56,42,.08) 1px, transparent 1px);
+    background-size: 16px 16px; color: rgba(22, 56, 42, .6); font-size: 14px;
+}
+.snap figcaption { margin-top: 10px; text-align: center; font-size: 15px; color: var(--dunkelgruen); }
+@media (max-width: 760px) {
+    .snaps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 34px; }
+}
+@media (prefers-reduced-motion: reduce) { .snap { transition: none; } }
+
+/* Zeitstrahl auf dunklem Grund */
+.werdegang .cv h3, .werdegang .cv__title { color: var(--creme); }
+.werdegang .timeline__item, .werdegang .timeline__item * { color: var(--creme); }
+.werdegang .timeline__item p, .werdegang .timeline__meta, .werdegang .timeline__item small { color: rgba(245, 239, 229, .75); }
+.werdegang .timeline__item::before, #werdegang .timeline__item::before { background: var(--dunkelgruen); border-color: var(--mint); }
+.werdegang .timeline__item--now::before, #werdegang .timeline__item--now::before { background: var(--mint); }
+.werdegang .timeline, .werdegang .timeline__item { border-color: rgba(168, 205, 181, .35); }
+.snaps { grid-template-columns: repeat(3, minmax(0, 260px)); justify-content: center; }
+.werdegang .section__head { margin-bottom: clamp(40px, 5vw, 64px); }
+
+/* Kontakt hell: „Schreib mir gerne“ und die Blumenwiese auf Creme – so wechseln sich hell und dunkel auf der ganzen Seite ab */
+#kontakt.contact { background: var(--creme) !important; background-image: none !important; color: var(--dunkelgruen);
+  --primary: #16382A; --text-body: rgba(22,56,42,.86); --text-muted: rgba(22,56,42,.7); }
+#kontakt .contact__kicker, #kontakt dt { color: rgba(22,56,42,.7) !important; }
+#kontakt .contact__big, #kontakt dd, #kontakt dd a, #kontakt .site-footer, #kontakt .site-footer a, #kontakt .site-footer span, #kontakt .site-footer__impressum { color: var(--dunkelgruen) !important; }
+#kontakt .contact__big { border-bottom-color: var(--dunkelgruen) !important; }
+#kontakt .contact__smiley circle { fill: var(--dunkelgruen); } #kontakt .contact__smiley path { stroke: var(--dunkelgruen); }
+#kontakt .site-footer__logo g { fill: var(--dunkelgruen); }
+#kontakt .contact__big:hover, #kontakt .contact__big:focus-visible { color: #2F6B4F !important; }
+#kontakt .contact__emblem, #kontakt .contact__emblem * { color: var(--dunkelgruen) !important; stroke: var(--dunkelgruen) !important; }
+
+/* ---------- Perlmutt-Schimmer auch für alle hellen Schriften auf Dunkelgrün (wie PORTFOLIO) ---------- */
+.hero .hero__name,
+.site-header .site-role,
+.hero__index-title,
+.section--dark .section__title,
+.section--dark h2,
+.section--dark h3:not(.skills__title):not(.project__title) {
+    background-image: linear-gradient(100deg, #C9DECF 0%, #F5EFE5 22%, #EEF0E6 38%, #B9D6C2 52%, #F5EFE5 68%, #DCE9DE 84%, #C2DAC9 100%);
+    background-size: 100% 100%;
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+}
+/* Fließtext auf Dunkel: kein hartes Weiß, sondern weiches Creme */
+.section--dark p:not(.project p), .section--dark li:not(.project li), .section--dark dd, .hero__index { color: rgba(245, 239, 229, .84); }
+
+.hero .hero__name, .site-header .site-role, .hero__index-title { opacity: 1 !important; text-shadow: none !important; }
+.hero .hero__name { font-weight: 600; }
+/* Kontakt ist hell: dort kein Schimmer, sondern Dunkelgrün */
+#kontakt h2, #kontakt h3, #kontakt .section__title, #kontakt .contact__big {
+    background-image: none !important; -webkit-text-fill-color: var(--dunkelgruen) !important; color: var(--dunkelgruen) !important;
+}
+#kontakt p, #kontakt li { color: rgba(22, 56, 42, .86) !important; }
+
+/* ---------- Kontaktkarte: persönliche Angaben in einem Rahmen ---------- */
+#kontakt .contact__card {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+    width: min(880px, 100%); margin: clamp(32px, 4vw, 48px) auto 0; padding: 0;
+    border: 1.5px solid var(--dunkelgruen); border-radius: 22px; overflow: hidden;
+    background: rgba(255, 255, 255, .35); text-align: left;
+}
+#kontakt .contact__row { position: relative; display: flex; align-items: center; gap: 14px; padding: 20px 22px; }
+#kontakt .contact__row + .contact__row { border-left: 1px solid rgba(22, 56, 42, .16); }
+#kontakt .contact__row:has(a) { cursor: pointer; transition: background .2s; }
+#kontakt .contact__row:has(a):hover { background: rgba(168, 205, 181, .25); }
+#kontakt .contact__row a::after { content: ""; position: absolute; inset: 0; }   /* ganze Zeile antippbar */
+#kontakt .contact__row a, #kontakt .contact__row a:hover { border: 0 !important; color: var(--dunkelgruen) !important; }
+#kontakt .contact__icon { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--mint); }
+#kontakt .contact__icon svg { width: 18px; height: 18px; fill: none; stroke: var(--dunkelgruen); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#kontakt .contact__card dt { margin: 0 0 4px; font: 500 10px/1 var(--font-body); letter-spacing: .16em; text-transform: uppercase; }
+#kontakt .contact__card dd { margin: 0; font-size: 15px; font-weight: 500; word-break: break-word; }
+#kontakt .contact__arrow { margin-left: auto; font-size: 18px; color: var(--dunkelgruen); }
+
+/* Fußzeile klar abgesetzt: eigene Linie, klein und leise, gehört nicht zum Kontakt */
+#kontakt .site-footer {
+    width: min(880px, calc(100% - 48px)); margin: clamp(56px, 7vw, 88px) auto 0 !important;
+    padding: 16px 0 18px !important; border-top: 1px solid rgba(22, 56, 42, .18) !important;
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 20px;
+    font-size: 13px; opacity: .75;
+}
+#kontakt .site-footer__logo { width: 22px; }
+#kontakt .site-footer__brand { gap: 8px; }
+
+@media (max-width: 760px) {
+    #kontakt .contact__card { grid-template-columns: 1fr; width: 100%; }
+    #kontakt .contact__row + .contact__row { border-left: 0; border-top: 1px solid rgba(22, 56, 42, .16); }
+    #kontakt .contact__row { padding: 16px 18px; }
+    #kontakt .site-footer { font-size: 12px; gap: 6px 14px; }
+}
+#kontakt .contact__card { grid-template-columns: 1.4fr 1fr 1fr; width: min(940px, 100%); }
+#kontakt .contact__card dd { word-break: normal; white-space: nowrap; }
+#kontakt .site-footer__impressum { font: inherit !important; }
+#kontakt .site-footer { width: min(940px, calc(100% - 48px)); }
+@media (max-width: 760px) {
+    #kontakt .contact__card { grid-template-columns: 1fr; }
+    #kontakt .contact__card dd { white-space: normal; overflow-wrap: anywhere; }
+    #kontakt .site-footer { flex-wrap: nowrap; gap: 14px; }
+    #kontakt .site-footer__name { display: none; }   /* am Handy nur „© 2026", damit alles in eine Zeile passt */
+}
+
+/* ---------- Kontakt Variante C: dunkle Karte, keine Linien ---------- */
+#kontakt .contact__big { border-bottom: 0 !important; text-decoration: none; }
+#kontakt .contact__card {
+    border: 0 !important; background: var(--dunkelgruen) !important; border-radius: 24px;
+    box-shadow: 0 22px 40px -26px rgba(22, 56, 42, .7);
+}
+#kontakt .contact__row + .contact__row { border: 0 !important; }
+#kontakt .contact__card dt { color: var(--mint) !important; }
+#kontakt .contact__card dd, #kontakt .contact__card dd a, #kontakt .contact__card a:hover,
+#kontakt .contact__arrow { color: var(--creme) !important; }
+#kontakt .contact__icon { background: rgba(168, 205, 181, .2); }
+#kontakt .contact__icon svg { stroke: var(--mint); }
+#kontakt .contact__row:has(a):hover { background: rgba(168, 205, 181, .12); }
+#kontakt .contact__row:has(a):hover .contact__arrow { translate: 3px 0; }
+#kontakt .contact__arrow { transition: translate .2s; }
+#kontakt .contact__row:focus-within { outline: 2px solid var(--mint); outline-offset: -4px; border-radius: 18px; }
+#kontakt .site-footer { border-top: 0 !important; opacity: .6; margin-top: clamp(64px, 8vw, 96px) !important; }
+@media (max-width: 760px) { #kontakt .contact__card { padding: 6px 0; } #kontakt .contact__row { padding: 13px 18px; } }
+#kontakt .site-footer__impressum { border: 0 !important; text-decoration: none !important; box-shadow: none !important; background: none !important; }
+
+/* ---------- Kontakt Variante B: persönlich mit Foto ---------- */
+#kontakt .contact__inner { display: flex; flex-direction: column; align-items: center; text-align: center; }
+#kontakt .contact__avatar {
+    width: clamp(96px, 9vw, 120px); height: clamp(96px, 9vw, 120px); border-radius: 50%;
+    object-fit: cover; object-position: center 22%; border: 4px solid var(--mint); margin: 0 0 22px;
+}
+#kontakt .contact__kicker { margin: 0 0 10px; }
+#kontakt .contact__big { margin: 0; border: 0 !important; cursor: default; }
+#kontakt .contact__say { max-width: 34ch; margin: 16px 0 28px; font-size: clamp(16px, 1.3vw, 18px); line-height: 1.55; }
+#kontakt .contact__mailbtn {
+    display: inline-flex; align-items: center; gap: 12px; padding: 16px 28px; border-radius: 999px;
+    background: var(--dunkelgruen); color: var(--creme) !important; font-weight: 600; font-size: 16px; text-decoration: none;
+    transition: translate .2s, box-shadow .2s;
+}
+#kontakt .contact__mailbtn svg { width: 19px; height: 19px; fill: none; stroke: var(--mint); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#kontakt .contact__mailbtn:hover, #kontakt .contact__mailbtn:focus-visible { translate: 0 -2px; box-shadow: 0 14px 26px -16px rgba(22, 56, 42, .8); }
+#kontakt .contact__mailbtn:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
+#kontakt .contact__more { display: flex; gap: 12px; justify-content: center; margin: 18px 0 0; font-size: 15px; }
+#kontakt .contact__more a { color: var(--dunkelgruen) !important; text-decoration: none; }
+#kontakt .contact__more a:hover { text-decoration: underline; text-decoration-color: var(--mint); text-underline-offset: 4px; }
+@media (max-width: 400px) { #kontakt .contact__mailbtn { padding: 15px 22px; font-size: 15px; } }
+#kontakt .contact__emblem { margin: 0 0 18px; }
+/* Fußzeile weiter nach unten, knapp über die Blumen (der transparente obere Teil der Wiese liegt darunter) */
+#kontakt .site-footer { margin-top: clamp(120px, 14vw, 180px) !important; position: relative; z-index: 2; }
+#kontakt .garten { margin-top: clamp(-150px, -9vw, -60px) !important; position: relative; z-index: 1; }
+/* Fußzeile sitzt als dunkelgrüner Boden direkt unter den Blumen, statt in der Luft zu hängen */
+#kontakt .garten { display: block; margin-top: clamp(56px, 7vw, 96px) !important; margin-bottom: -2px !important; }
+#kontakt .site-footer {
+    width: 100% !important; margin: 0 !important; padding: 16px 24px 18px !important;
+    background: var(--dunkelgruen) !important; opacity: 1 !important; border: 0 !important;
+}
+#kontakt .site-footer, #kontakt .site-footer a, #kontakt .site-footer span, #kontakt .site-footer__impressum { color: rgba(245, 239, 229, .8) !important; }
+#kontakt .site-footer a:hover, #kontakt .site-footer__impressum:hover { color: var(--mint) !important; }
+#kontakt .site-footer__logo g { fill: var(--mint) !important; }
+#kontakt .site-footer { width: 100vw !important; max-width: none !important; margin-left: calc(50% - 50vw) !important; margin-right: 0 !important; box-sizing: border-box; }
+#kontakt { overflow-x: clip; }
+@media (max-width: 760px) { #kontakt .garten { margin-top: 24px !important; } }
+
+/* Über mich: kurze Geschichte statt Spalten mit Linien */
+.about__story { max-width: 46ch; margin: 14px auto 26px; text-align: center; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.65; color: rgba(22, 56, 42, .82); }
+
+/* ---------- Projekt-Hover: neutral statt Mint-Fläche, passt zu jeder Projektfarbe ---------- */
+.project__link:hover { background: var(--creme) !important; transform: translateY(-6px); box-shadow: 0 22px 44px -22px rgba(22, 56, 42, .55); }
+.project__link .project__title { background: linear-gradient(var(--mint), var(--mint)) 0 92% / 0% 8px no-repeat; transition: background-size .35s var(--ease); }
+.project__link:hover .project__title, .project__link:focus-visible .project__title { background-size: 100% 8px; }
+.project__link:hover .project__more svg { transform: translateX(6px); }
+@media (prefers-reduced-motion: reduce) { .project__link:hover { transform: none; } }
+/* Handy: Bild in Coding-Karten füllt den Bildbereich, damit object-position greift */
+.project--code .project__media img { height: 100%; width: 100%; object-fit: cover; }
+
+/* Hover ohne Unterstrich: „Projekt ansehen" wird zum gefüllten Button */
+.project__link .project__title, .project__link:hover .project__title { background: none !important; }
+.project__link .project__more { padding: 8px 0; border-radius: 999px; transition: background .3s var(--ease), color .3s var(--ease), padding .3s var(--ease); }
+.project__link:hover .project__more, .project__link:focus-visible .project__more { background: var(--dunkelgruen); color: var(--creme) !important; padding: 8px 18px; }
+
+/* ---------- Einheitliche Bild-Rahmen für Screenshots: Fenster auf Mint, gut sichtbar auf jedem Hintergrund ---------- */
+.project__link[data-project-id="taskzilla"] .project__media,
+.project__link[data-project-id="poster"] .project__media,
+.project__link[data-project-id="vier-gewinnt"] .project__media,
+.project__link[data-project-id="uhr"] .project__media,
+.project__link[data-project-id="grader"] .project__media {
+    background: #C9E0CF !important; padding: 18px 18px 0 !important; overflow: hidden;
+}
+.project__link[data-project-id="taskzilla"] .project__media img,
+.project__link[data-project-id="poster"] .project__media img,
+.project__link[data-project-id="vier-gewinnt"] .project__media img,
+.project__link[data-project-id="uhr"] .project__media img,
+.project__link[data-project-id="grader"] .project__media img {
+    width: 100%; height: 100%; object-fit: cover; object-position: 50% 0 !important;
+    border-radius: 14px 14px 0 0 !important; box-shadow: 0 10px 30px -8px rgba(22, 56, 42, .45);
+}
+.project__link[data-project-id="haushalts-bot"] .project__media,
+.project__link[data-project-id="io-bot"] .project__media { background: #C9E0CF !important; }
+.project--code .project__link[data-project-id="haushalts-bot"] .project__media { padding: 0 !important; }
+.project--code .project__link[data-project-id="haushalts-bot"] .project__media img { border-radius: 0 !important; }
+.project__link[data-project-id="grader"] .project__media img { object-position: 0 0 !important; }
+.project__link[data-project-id="uhr"] .project__media img { object-position: 50% 50% !important; }
+.project__link .project__more { align-self: flex-start; width: fit-content; }
+
+/* ---------- Etwas mehr Hover, aber ruhig ---------- */
+.project__link { transition: transform .45s var(--ease), box-shadow .45s var(--ease); }
+.project__link:hover, .project__link:focus-visible {
+    transform: translateY(-8px);
+    box-shadow: 0 0 0 3px var(--mint), 0 26px 50px -24px rgba(22, 56, 42, .6);
+}
+.project__link .project__media img { transition: transform .6s var(--ease), translate .45s var(--ease); }
+.project__link:hover .project__media img { transform: scale(1.05); }
+/* Screenshots im Mint-Rahmen: das Fenster schiebt sich ein Stück nach oben */
+.project__link[data-project-id] .project__media img[style*="object-position"] { }
+.project__link:is([data-project-id="taskzilla"],[data-project-id="poster"],[data-project-id="vier-gewinnt"],[data-project-id="uhr"],[data-project-id="grader"]):hover .project__media img { transform: none; translate: 0 -8px; }
+@media (prefers-reduced-motion: reduce) {
+    .project__link:hover, .project__link:focus-visible { transform: none; }
+    .project__link:hover .project__media img { transform: none; translate: none; }
+}
+
+/* Rahmenfarbe passend zum jeweiligen Projekt (wie bei Pink, Ahoi, Fridgy) */
+.project__link[data-project-id="taskzilla"] .project__media { background: #DDE7F7 !important; }   /* TaskZilla-Blau */
+.project__link[data-project-id="io-bot"] .project__media    { background: #E3E0F4 !important; }   /* Lila der Chat-Blasen */
+.project__link[data-project-id="poster"] .project__media    { background: #F7E6B8 !important; }   /* Gelb des Posters */
+/* Blumenwiese näher an den Kontakt: weniger Luft zwischen Links und Blumen */
+#kontakt .garten { margin-top: clamp(-40px, -2vw, 0px) !important; }
+@media (max-width: 760px) { #kontakt .garten { margin-top: -6px !important; } }
+
+/* ---------- Schließen-Knopf in Projekten: ruhig, ein Kreis, ohne Doppelring ---------- */
+.case__close {
+    width: 40px; height: 40px; margin: 0 0 -40px auto;
+    border: 0 !important; background: var(--dunkelgruen) !important; color: var(--creme) !important;
+    box-shadow: 0 6px 16px -8px rgba(22, 56, 42, .6);
+    transition: background .25s var(--ease), color .25s var(--ease), rotate .3s var(--ease);
+}
+.case__close svg { width: 16px; height: 16px; }
+.case__close:hover { background: var(--mint) !important; color: var(--dunkelgruen) !important; rotate: 90deg; }
+.case__close:focus { outline: none; }
+.case__close:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .case__close:hover { rotate: none; } }
+.case__inner:focus { outline: none; }
+
+/* ---------- Kleine Lotusblüten am Horizont (statt Sterne) ---------- */
+.hero__pond { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.pond { position: absolute; top: 56%; translate: -50% calc(-100% + 2px); display: block; }
+.pond svg { display: block; width: 100%; height: auto; fill: none; stroke: var(--mint); stroke-width: 1.6; stroke-linejoin: round; overflow: visible; }
+.pond--l1 { left: 21%; width: 54px; opacity: .85; }
+.pond--r1 { left: 79%; width: 54px; opacity: .85; }
+.pond--l2 { left: 14%; width: 32px; opacity: .55; }
+.pond--r2 { left: 86%; width: 32px; opacity: .55; }
+/* ganz leises Wiegen, versetzt */
+@media (prefers-reduced-motion: no-preference) {
+    .pond svg { animation: pond-sway 6s ease-in-out infinite; transform-origin: 50% 100%; }
+    .pond--l2 svg { animation-delay: -1.5s; } .pond--r1 svg { animation-delay: -3s; } .pond--r2 svg { animation-delay: -4.5s; }
+}
+@keyframes pond-sway { 0%, 100% { rotate: -2deg; } 50% { rotate: 2deg; } }
+/* Tablet und Handy: die große Blüte füllt die Breite, dort keine kleinen Blüten */
+@media (max-width: 960px) { .hero__pond { display: none; } }
+
+/* ---------- Mitscrollende Leiste mit den Farben der Lotusblüte ---------- */
+.sticky-nav { border-top: 0 !important; }
+.sticky-nav::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; pointer-events: none;
+    background: linear-gradient(90deg, #D9A94F, #E07F5F 22%, #E58C9E 40%, #C9577A 50%, #E58C9E 60%, #E07F5F 78%, #D9A94F);
+}
+/* aktiver Bereich: Markierung im Rosa der Blüte, Titel in zartem Rosa */
+.sticky-nav__links a::after { background: linear-gradient(90deg, #E58C9E, #C9577A) !important; height: 3px; }
+.sticky-nav__links a:hover .sticky-nav__title,
+.sticky-nav__links a.is-active .sticky-nav__title { color: #F4B9C8 !important; }
+.sticky-nav__links a.is-active .sticky-nav__num { color: #F3A6BC !important; }
+
+/* ---------- Schmalere Leiste: Nummer und Titel in einer Zeile ---------- */
+.sticky-nav__links a { flex-direction: row !important; align-items: baseline; gap: 8px !important; padding-block: 11px !important; }
+.sticky-nav__num { font-size: 11px !important; }
+.sticky-nav__title { font-size: 15px !important; }
+@media (max-width: 760px) {
+    .sticky-nav__links a { padding: 14px 12px !important; gap: 6px !important; }   /* Tippfläche ca. 44 px */
+    .sticky-nav__title { font-size: 14px !important; }
+}
+
+/* Titelseiten-Leiste etwas kleiner, damit sie zur schmalen mitlaufenden Leiste passt */
+.hero__index-title { font-size: 19px !important; }
+.hero__index-num { font-size: 13px !important; }
+/* Titelseiten-Leiste zentriert: jeder Eintrag mittig in seiner Spalte */
+@media (min-width: 761px) {
+    .hero__index a { align-items: center; text-align: center; }
+}
+/* Mitlaufende Leiste genauso zentriert wie auf der Titelseite */
+@media (min-width: 761px) { .sticky-nav__links a { justify-content: center; } }
+
+/* ---------- PORTFOLIO: ruhig Perlmutt, beim Hovern fließen die Lotusfarben ein ----------
+   Oben liegt eine Perlmutt-Schicht (links durchsichtig), darunter die Farben der Blüte.
+   Ruhezustand: Perlmutt deckt das Wort ab. Hover: die Schicht gleitet weg, Rosa bis Gold kommt durch. */
+.hero .hero__portfolio, .hero.is-faded .hero__portfolio {
+    background-image:
+        linear-gradient(90deg, rgba(245,239,229,0) 0%, rgba(245,239,229,0) 40%, #DCE9DE 50%, #F5EFE5 60%, #C9DECF 72%, #F5EFE5 84%, #DCE9DE 100%),
+        linear-gradient(90deg, #F4B9C8 0%, #E58C9E 22%, #E07F5F 48%, #F2C46B 74%, #F4B9C8 100%) !important;
+    background-size: 250% 100%, 100% 100% !important;
+}
+.hero.is-faded .hero__portfolio { background-position: 100% 0, 0 0 !important; }
+.hero:not(.is-faded) .hero__portfolio { background-position: 0 0, 0 0 !important; }
+
+/* ---------- Titelseiten-Leiste: statt Pfeil wächst beim Hovern die Lotus-Linie unter dem Eintrag ---------- */
+.hero__index a::after {
+    content: "" !important; position: absolute; left: 50%; right: auto; top: auto; bottom: -2px;
+    width: 56px; height: 2px; border-radius: 2px; font-size: 0;
+    background: linear-gradient(90deg, #D9A94F, #E07F5F 30%, #C9577A 50%, #E07F5F 70%, #D9A94F);
+    opacity: 1; transform: translateX(-50%) scaleX(0); transform-origin: 50% 50%;
+    transition: transform .45s cubic-bezier(.2, .8, .2, 1);
+}
+.hero__index a:hover::after, .hero__index a:focus-visible::after { transform: translateX(-50%) scaleX(1); }
+.hero__index a .hero__index-title, .hero__index a .hero__index-num { transition: color .3s ease; }
+.hero__index a:hover .hero__index-title { color: #F4B9C8 !important; -webkit-text-fill-color: #F4B9C8; background: none; }
+.hero__index a:hover .hero__index-num { color: #F3A6BC !important; }
+
+
+/* ---------- Libelle über der Blumenwiese ---------- */
+.libelle-anker { position: relative; height: 0; z-index: 3; pointer-events: none; }
+.libelle {
+    position: absolute; left: 77%; top: calc(-14px - min(2vw, 40px)); width: 84px; height: auto;
+    rotate: -24deg; overflow: visible;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .libelle { animation: libelle-schweben 5s ease-in-out infinite; }
+}
+@keyframes libelle-schweben { 0%, 100% { translate: 0 0; } 50% { translate: 3px -6px; } }
+@media (max-width: 760px) { .libelle { left: 76%; top: 24px; width: 54px; } }
+
+/* ---------- Libelle fliegt zu „Schreib mir gerne“, die Überschrift wird bunt ---------- */
+/* Während des Flugs schweben aus, die Flügel flattern leicht */
+.libelle.is-fliegend, .libelle.is-gelandet { animation: none; }
+.libelle.is-fliegend path:nth-of-type(-n+8) { animation: libelle-flattern .12s ease-in-out infinite alternate; transform-box: view-box; transform-origin: 0 -12px; }
+@keyframes libelle-flattern { from { scale: 1 1; } to { scale: 1 .55; } }
+.libelle { will-change: transform; }
+
+/* Überschrift: dunkelgrün, dann fließen die Lotusfarben von links ein (kräftige Töne, gut lesbar auf Creme) */
+#kontakt .contact__big {
+    background-image:
+        linear-gradient(90deg, rgba(22,56,42,0) 0%, rgba(22,56,42,0) 40%, #16382A 50%, #16382A 100%),
+        linear-gradient(90deg, #C9577A 0%, #D0674A 35%, #B07A1F 65%, #C9577A 100%) !important;
+    background-size: 250% 100%, 100% 100% !important; background-repeat: no-repeat !important;
+    background-position: 100% 0, 0 0;
+    -webkit-background-clip: text !important; background-clip: text !important;
+    -webkit-text-fill-color: transparent !important; color: transparent !important;
+    transition: background-position 1.8s cubic-bezier(.65, 0, .35, 1);
+}
+#kontakt .contact__big.is-bunt { background-position: 0 0, 0 0; }
+#kontakt .contact__big .contact__smiley circle { transition: fill 1s ease 1.2s; }
+#kontakt .contact__big .contact__smiley path { transition: stroke 1s ease 1.2s; }
+#kontakt .contact__big.is-bunt .contact__smiley circle { fill: #C9577A !important; }
+#kontakt .contact__big.is-bunt .contact__smiley path { stroke: #C9577A !important; }
+.libelle { transform-origin: 50% 100%; }
+/* Drehung über transform (nicht über „rotate“), damit der Flug genau ankommt.
+   Die Libelle fliegt HINTER den Buchstaben: der Kontakt-Inhalt liegt eine Ebene höher. */
+.libelle { rotate: none !important; transform: rotate(-24deg); transform-origin: 50% 50% !important; }
+.libelle-anker { z-index: 1 !important; }
+#kontakt .contact__inner { position: relative; z-index: 2; }
+/* Libelle kleiner und ruhiger: langsamer Flügelschlag */
+.libelle { width: 60px !important; }
+@media (max-width: 760px) { .libelle { width: 42px !important; } }
+.libelle.is-fliegend path:nth-of-type(-n+8) { animation-duration: .22s; }
+.libelle.is-aufgeloest { visibility: hidden; }
+/* Libelle startet links aus der Wiese */
+.libelle { left: 16% !important; transform: rotate(24deg); }
+@media (max-width: 760px) { .libelle { left: 10% !important; } }
+
+/* ---------- Farbe folgt der Libelle über „Schreib mir gerne“ ----------
+   --r = wie weit (in px von links) die Lotusfarben schon sichtbar sind */
+#kontakt .contact__big {
+    background-image:
+        linear-gradient(90deg, rgba(22,56,42,0) 0, rgba(22,56,42,0) var(--r, -40px), #16382A calc(var(--r, -40px) + 36px), #16382A 100%),
+        linear-gradient(90deg, #C9577A 0%, #D0674A 35%, #B07A1F 65%, #C9577A 100%) !important;
+    background-size: 100% 100%, 100% 100% !important; background-position: 0 0, 0 0 !important;
+    transition: none !important;
+}
+#kontakt .contact__big.is-bunt { --r: 140%; }
+.libelle-anker.is-vorne { z-index: 3 !important; }
+/* Libelle wartet unsichtbar zwischen den Blumen (kein Schweben vorher, also kein Sprung beim Start) */
+.libelle { opacity: 0; animation: none !important; top: 40px !important; }
+@media (max-width: 760px) { .libelle { top: 70px !important; } }
+
+/* ---------- Fridgy: Persona-Karte ---------- */
+.persona {
+    display: grid; grid-template-columns: minmax(180px, 260px) 1fr; gap: clamp(20px, 3vw, 40px); align-items: center;
+    margin: 0 0 clamp(28px, 4vw, 44px); padding: clamp(20px, 3vw, 32px);
+    background: #F1ECFA; border-radius: 24px;
+}
+.persona__bild { width: 100%; height: auto; display: block; }
+.persona__label { margin: 0 0 6px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: #6E3FB0; font-weight: 600; }
+.persona__name { margin: 0 0 10px; font-family: var(--font-display); font-size: clamp(26px, 3vw, 34px); color: var(--dunkelgruen); }
+.persona__zitat { margin: 0 0 18px; font-size: clamp(17px, 1.5vw, 19px); line-height: 1.5; font-style: italic; color: var(--dunkelgruen); }
+.persona__facts { margin: 0; display: grid; gap: 10px; }
+.persona__facts div { display: grid; grid-template-columns: 110px 1fr; gap: 12px; }
+.persona__facts dt { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: rgba(22,56,42,.65); padding-top: 3px; }
+.persona__facts dd { margin: 0; color: var(--dunkelgruen); line-height: 1.45; }
+@media (max-width: 640px) {
+    .persona { grid-template-columns: 1fr; text-align: left; }
+    .persona__bild { max-width: 220px; margin: 0 auto; }
+    .persona__facts div { grid-template-columns: 1fr; gap: 2px; }
+}
+
+/* ---------- Fridgy: Business Model Canvas als Raster ---------- */
+.bmc__titel { margin: 0 0 14px; font-family: var(--font-display); color: var(--dunkelgruen); }
+.bmc {
+    display: grid; gap: 8px;
+    grid-template-columns: repeat(10, 1fr);
+    grid-template-areas:
+        "partner partner aufgaben aufgaben nutzen nutzen beziehung beziehung kunden kunden"
+        "partner partner ressourcen ressourcen nutzen nutzen kanaele kanaele kunden kunden"
+        "kosten kosten kosten kosten kosten einnahmen einnahmen einnahmen einnahmen einnahmen";
+}
+.bmc__feld { border-radius: 14px; padding: 14px 14px 12px; }
+.bmc__feld--vorne { background: #E4ECFB; }
+.bmc__feld--hinten { background: #EEE6FA; }
+.bmc__feld h4 { margin: 0 0 8px; font-family: var(--font-display); font-size: 15px; color: var(--dunkelgruen); }
+.bmc__feld ul { margin: 0; padding-left: 16px; display: grid; gap: 4px; }
+.bmc__feld li { font-size: 13.5px; line-height: 1.4; color: var(--dunkelgruen); }
+.bmc__feld--partner { grid-area: partner; } .bmc__feld--aufgaben { grid-area: aufgaben; } .bmc__feld--ressourcen { grid-area: ressourcen; }
+.bmc__feld--nutzen { grid-area: nutzen; } .bmc__feld--beziehung { grid-area: beziehung; } .bmc__feld--kanaele { grid-area: kanaele; }
+.bmc__feld--kunden { grid-area: kunden; } .bmc__feld--kosten { grid-area: kosten; } .bmc__feld--einnahmen { grid-area: einnahmen; }
+@media (max-width: 860px) {
+    .bmc { grid-template-columns: 1fr 1fr; grid-template-areas:
+        "nutzen kunden" "beziehung kanaele" "partner aufgaben" "ressourcen ressourcen" "einnahmen einnahmen" "kosten kosten"; }
+}
+@media (max-width: 520px) {
+    .bmc { grid-template-columns: 1fr; grid-template-areas: "nutzen" "kunden" "beziehung" "kanaele" "partner" "aufgaben" "ressourcen" "einnahmen" "kosten"; }
+}
+.bmc__feld { min-width: 0; }
+.bmc__feld ul { grid-template-columns: minmax(0, 1fr); padding-left: 14px; }
+.bmc__feld li, .bmc__feld h4 { overflow-wrap: break-word; }
+.bmc { gap: 6px; }
+.bmc__feld { padding: 12px 11px 11px; }
+.bmc__feld h4 { font-size: 14px; }
+.bmc__feld ul { padding-left: 12px; }
+.bmc__feld li { font-size: 13px; overflow-wrap: normal; hyphens: manual; -webkit-hyphens: manual; }
+
+/* Die Seite soll sich nicht nach links oder rechts schieben lassen (Bildschirm und Handy).
+   clip statt hidden: schneidet nur seitlich ab und macht keinen eigenen Scroll-Bereich,
+   so bleibt die mitlaufende Leiste (sticky) erhalten. */
+html, body { overflow-x: clip; max-width: 100%; overscroll-behavior-x: none; }   /* auch kein seitliches Federn beim Wischen mit dem Trackpad */

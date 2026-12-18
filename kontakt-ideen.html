@@ -1,0 +1,53 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8">
+<link rel="stylesheet" href="css/00-schriften.css"><link rel="stylesheet" href="css/01-variablen.css">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:var(--font-body)}
+.v{width:1440px;height:820px;position:relative;overflow:hidden;background:#16382A;color:#C9E0CF;
+ background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:96px 96px}
+.tag{position:absolute;top:18px;left:24px;font:600 13px/1 var(--font-dots);letter-spacing:.12em;color:#F2C46B;text-transform:uppercase}
+h2{font-family:var(--font-display);font-weight:500;color:#F5EFE5;margin:0;letter-spacing:-.02em;line-height:1.02}
+h2 span{color:#A8CDB5}
+.btn{display:inline-flex;align-items:center;height:52px;padding:0 26px;border-radius:99px;font-size:17px;text-decoration:none;background:#F5EFE5;color:#16382A}
+.btn--g{background:transparent;color:#F5EFE5;border:1px solid rgba(201,224,207,.5)}
+.foot{position:absolute;left:120px;right:120px;bottom:0;height:72px;border-top:1px solid rgba(168,205,181,.35);display:flex;align-items:center;justify-content:space-between;font-size:14px;color:#A8CDB5}
+.foot .l{display:flex;align-items:center;gap:12px}
+.mp svg{display:block;width:34px;height:auto}.mp g[fill="#16382A"]{fill:#F5EFE5}.mp g[fill="#2F6B4F"]{fill:#A8CDB5}
+.mono{font:500 13px/1 var(--font-dots);letter-spacing:.14em;text-transform:uppercase;color:#A8CDB5}
+svg.lot{position:absolute;overflow:visible}
+</style></head><body>
+<script>
+const P=(a,L,w)=>`<path transform="rotate(${a})" d="M0 0 C ${w} ${-L*.3}, ${w*.75} ${-L*.78}, 0 ${-L} C ${-w*.75} ${-L*.78}, ${-w} ${-L*.3}, 0 0Z"/>`;
+const petals=[[-84,250,80],[84,250,80],[-56,330,100],[56,330,100],[-28,380,108],[28,380,108],[0,400,108]];
+const lotus=(id,soft=true,op=.5)=>`<defs><linearGradient id="g${id}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-400"><stop offset="0" stop-color="#A8CDB5"/><stop offset=".5" stop-color="#F2C46B"/><stop offset="1" stop-color="#F3A6BC"/></linearGradient>
+<filter id="s${id}" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="16"/></filter><filter id="w${id}" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+${soft?`<g fill="url(#g${id})" opacity="${op}" filter="url(#s${id})">${petals.map(p=>P(...p)).join('')}</g>`:''}
+<g fill="none" stroke="url(#g${id})" stroke-width="1.6" opacity=".85" filter="url(#w${id})">${petals.map(p=>P(...p)).join('')}</g>`;
+const LOGO=`<svg class="brand__logo" viewBox="0 0 88 56" aria-hidden="true" focusable="false"><g fill="#16382A"><circle cx="4" cy="4" r="3"/><circle cx="36" cy="4" r="3"/><circle cx="4" cy="12" r="3"/><circle cx="12" cy="12" r="3"/><circle cx="28" cy="12" r="3"/><circle cx="36" cy="12" r="3"/><circle cx="4" cy="20" r="3"/><circle cx="20" cy="20" r="3"/><circle cx="36" cy="20" r="3"/><circle cx="4" cy="28" r="3"/><circle cx="36" cy="28" r="3"/><circle cx="4" cy="36" r="3"/><circle cx="36" cy="36" r="3"/><circle cx="4" cy="44" r="3"/><circle cx="36" cy="44" r="3"/><circle cx="4" cy="52" r="3"/><circle cx="36" cy="52" r="3"/></g><g fill="#2F6B4F"><circle cx="60" cy="4" r="3"/><circle cx="68" cy="4" r="3"/><circle cx="76" cy="4" r="3"/><circle cx="60" cy="12" r="3"/><circle cx="84" cy="12" r="3"/><circle cx="60" cy="20" r="3"/><circle cx="84" cy="20" r="3"/><circle cx="60" cy="28" r="3"/><circle cx="68" cy="28" r="3"/><circle cx="76" cy="28" r="3"/><circle cx="60" cy="36" r="3"/><circle cx="60" cy="44" r="3"/><circle cx="60" cy="52" r="3"/></g></svg>`;
+const foot=`<div class="foot"><div class="l"><span class="mp">${LOGO}</span>© 2026 Michaela Pichler</div><div>Nach oben ↑</div></div>`;
+const btns=`<a class="btn" href="#">E-Mail schreiben</a> <a class="btn btn--g" href="#">LinkedIn</a>`;
+// 1: Zweispaltig – Text links, leuchtende Lotus rechts (Start und Ende mit derselben Blüte)
+const v1=`<div class="v"><div class="tag">Idee 1 · Text links, Lotus rechts</div>
+<div style="position:absolute;left:120px;top:150px;width:720px">
+<p class="mono" style="margin:0 0 22px">Kontakt</p>
+<h2 style="font-size:72px">Lass uns gemeinsam<br><span>etwas gestalten.</span></h2>
+<p style="font-size:19px;line-height:1.6;margin:28px 0 10px;max-width:46ch">Du hast eine Praktikumsstelle oder noch Fragen? Ich freue mich über deine Nachricht.</p>
+<p style="font:500 24px/1.3 var(--font-display);color:#A8CDB5;margin:0 0 30px">pichler_michaela@gmx.at</p>${btns}</div>
+<svg class="lot" style="left:1080px;top:650px" width="1" height="1">${lotus(1,true,.42)}</svg>${foot}</div>`;
+// 2: Karte wie in der PDF
+const v2=`<div class="v"><div class="tag">Idee 2 · Karte wie in der PDF</div>
+<svg class="lot" style="left:720px;top:720px" width="1" height="1"><g transform="scale(1.25)">${lotus(2,true,.3)}</g></svg>
+<div style="position:absolute;left:50%;top:120px;translate:-50% 0;width:680px;padding:56px 60px 52px;border-radius:28px;background:rgba(28,68,51,.88);border:1px solid rgba(168,205,181,.45);text-align:center">
+<h2 style="font-size:58px">Lass uns gemeinsam<br><span>etwas gestalten.</span></h2>
+<p style="font-size:18px;line-height:1.6;margin:24px 0 30px">Du hast eine Praktikumsstelle oder noch Fragen?<br>Ich freue mich über deine Nachricht.</p>
+<div style="display:flex;gap:14px;justify-content:center">${btns}</div>
+<p class="mono" style="margin:30px 0 0;color:#A8CDB5">pichler_michaela@gmx.at · Linz</p></div>${foot}</div>`;
+// 3: Ganz reduziert – kleine leuchtende Blüte über der Überschrift
+const v3=`<div class="v"><div class="tag">Idee 3 · Ganz reduziert</div>
+<svg class="lot" style="left:720px;top:250px" width="1" height="1"><g transform="scale(.36)">${lotus(3,true,.6)}</g></svg>
+<div style="position:absolute;left:0;right:0;top:290px;text-align:center">
+<h2 style="font-size:76px">Lass uns gemeinsam <span>etwas gestalten.</span></h2>
+<p style="font-size:19px;line-height:1.6;margin:26px 0 34px">Du hast eine Praktikumsstelle oder noch Fragen? Ich freue mich über deine Nachricht.</p>
+<div style="display:flex;gap:14px;justify-content:center">${btns}</div>
+<p class="mono" style="margin:48px 0 0">Vom Zuhören zum Gestalten</p></div>${foot}</div>`;
+document.body.innerHTML=v1+v2+v3;
+</script></body></html>

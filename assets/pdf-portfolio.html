@@ -1,0 +1,717 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Portfolio Michaela Pichler</title>
+<link rel="stylesheet" href="css/00-schriften.css"><link rel="stylesheet" href="css/01-variablen.css"><style>/* Portfolio-PDF · A4 quer · gleiche Farben und Schriften wie die Website */
+@page { size: 297mm 210mm; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: var(--font-body); color: var(--text-body); font-size: 9.8pt; line-height: 1.45; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+h1, h2, h3 { margin: 0; color: var(--primary-dark); }
+
+/* Seite: abwechselnd Grün und Creme, darüber das feine Raster */
+.pg {
+  position: relative; width: 297mm; height: 210mm; overflow: hidden; page-break-after: always;
+  padding: 15mm 17mm 18mm;
+  background-color: var(--cream);
+  background-image: linear-gradient(rgba(22,56,42,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(22,56,42,.06) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+.pg--mint { background-color: #E3EAE0; }
+.pg:last-child { page-break-after: auto; }
+
+/* Fußzeile mit Links */
+.pf { position: absolute; left: 17mm; right: 17mm; bottom: 8mm; display: flex; justify-content: space-between; align-items: center;
+  padding-top: 3mm; border-top: 1.5px solid var(--primary); font-size: 8pt; color: var(--primary-dark); }
+.pf__nr { font-family: var(--font-dots); font-weight: 700; color: var(--primary); }
+.pf a { font-weight: 600; color: var(--primary); }
+
+/* Texte */
+.eb { margin: 0 0 3mm; font: 700 8.5pt/1 var(--font-dots); letter-spacing: .08em; text-transform: uppercase; color: var(--primary); }
+.eb__nr { margin-right: 10px; color: var(--primary-dark); }
+.h1 { font: 700 36pt/1.02 var(--font-display); letter-spacing: -.03em; margin-bottom: 5mm; }
+.h2 { font: 700 27pt/1.05 var(--font-display); letter-spacing: -.025em; margin-bottom: 4mm; }
+.lead { margin: 0 0 4.5mm; font-size: 11.2pt; line-height: 1.5; color: var(--text-body); max-width: 125mm; }
+.lead--wide { max-width: 200mm; }
+.body { margin: 0 0 4mm; max-width: 125mm; }
+.note { margin: 0 0 5mm; font-style: italic; color: var(--text-muted); }
+.cap { margin: 2mm 0 0; font-size: 8pt; color: var(--text-muted); }
+.cap--c { text-align: center; }
+
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 6mm; margin: 0 0 5mm; padding: 3.5mm 0; border-block: 1px solid rgba(22,56,42,.18); }
+.facts dt { font-size: 7pt; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); }
+.facts dd { margin: .5mm 0 0; font-size: 9pt; line-height: 1.35; color: var(--primary-dark); }
+
+.tb { margin: 0 0 4mm; }
+.tb h3 { font: 700 12pt/1.2 var(--font-display); margin-bottom: 1.5mm; }
+.tb p { margin: 0 0 1.5mm; }
+.tb ul { margin: 0; padding-left: 4.5mm; }
+.tb li { margin-bottom: 1mm; }
+.tb li::marker { color: var(--primary); }
+
+.tags { display: flex; flex-wrap: wrap; gap: 2mm; margin: 0; padding: 0; list-style: none; }
+.tags li { padding: 1.3mm 3.2mm; border: 1px solid rgba(47,107,79,.35); border-radius: 99px; font-size: 8.5pt; color: var(--primary-dark); background: rgba(255,255,255,.35); }
+
+.btn { display: inline-block; padding: 2.6mm 6mm; border-radius: 99px; background: var(--primary-dark); color: var(--cream); font-weight: 600; font-size: 10pt; }
+.btn--light { background: #DDEBE0; color: var(--primary-dark); border: 1px solid var(--primary-dark); }
+
+/* Spalten */
+.cols { display: grid; gap: 10mm; height: 100%; }
+.cols--wide-r { grid-template-columns: 112mm 1fr; }
+.cols--about { grid-template-columns: 1fr 1fr; align-items: center; height: 160mm; }
+.cols--fr2 { grid-template-columns: 1fr 1fr; gap: 9mm; }
+.cols--mc2 { grid-template-columns: 1.05fr 1fr; gap: 9mm; margin-top: 5mm; }
+.cols--poster { grid-template-columns: 1fr 1fr; }
+.cols--foto { grid-template-columns: 1fr 1.15fr; }
+.cols--cv { grid-template-columns: 1.55fr 1fr; gap: 12mm; }
+.col-img { display: flex; flex-direction: column; gap: 4mm; justify-content: center; max-height: 168mm; }
+.col-img--row { flex-direction: row; align-items: center; }
+.col-img--row .fg { flex: 1; }
+
+.fg { margin: 0; }
+.fg img { width: 100%; max-height: 150mm; object-fit: contain; }
+.fg--frame img { border-radius: 4mm; border: 1px solid rgba(22,56,42,.18); background: #fff; box-shadow: 0 6px 18px rgba(22,56,42,.12); }
+.fg--dark img { background: #16382A; }
+.fg--small img { max-height: 48mm; }
+.fg--poster img { max-height: 165mm; width: auto; margin: 0 auto; }
+.fg figcaption { margin-top: 1.5mm; font-size: 8pt; color: var(--text-muted); }
+
+/* Geräte */
+.phone { display: block; padding: 1.4mm; border-radius: 5mm; background: var(--primary-dark); box-shadow: 0 6px 16px rgba(22,56,42,.18); }
+.phone img { border-radius: 3.6mm; width: 100%; aspect-ratio: 393/852; object-fit: cover; object-position: top; }
+.phone--tall img { aspect-ratio: 804/1748; }
+.phones { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3mm; }
+.phones--sm { grid-template-columns: repeat(4, 29mm); align-items: start; align-content: start; }
+.phones--sm img { aspect-ratio: 786/1704; }
+.strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2.5mm; }
+.strip .store { border-radius: 2.5mm; width: 100%; aspect-ratio: 392/700; object-fit: cover; box-shadow: 0 4px 10px rgba(22,56,42,.15); }
+.devices { display: flex; justify-content: center; align-items: flex-end; gap: 6mm; margin-top: 8mm; }
+.devices .phone { width: 34mm; }
+.laptop { position: relative; display: block; width: 96mm; padding: 2mm; border-radius: 3mm 3mm 1mm 1mm; background: var(--primary-dark); margin-bottom: 3mm; }
+.laptop img { border-radius: 1.5mm; aspect-ratio: 2000/1300; width: 100%; object-fit: cover; }
+.laptop::after { content: ""; position: absolute; left: -9%; right: -9%; bottom: -3mm; height: 3mm; border-radius: 0 0 3mm 3mm; background: var(--primary-dark); }
+
+/* Titelseite */
+.cover { display: grid; grid-template-columns: 1fr 1.25fr; height: 180mm; align-items: center; gap: 6mm; }
+.cover__logo svg { width: 22mm; height: auto; margin-bottom: 10mm; }
+.cover__role { margin: 0 0 3mm; font: 700 14pt/1 var(--font-dots); letter-spacing: .04em; color: var(--primary-dark); }
+.cover__role b { color: var(--primary); }
+.cover__name { font: 700 52pt/.95 var(--font-display); letter-spacing: -.04em; margin-bottom: 4mm; }
+.cover__sub { margin: 0 0 8mm; color: var(--text-muted); font-size: 10pt; }
+.cover__avail { margin: 0 0 3mm; padding-top: 3mm; border-top: 2px solid var(--primary-dark); font-size: 12pt; line-height: 1.45; color: var(--primary-dark); }
+.cover__avail b { color: var(--primary); }
+.cover__mail { margin: 0 0 7mm; color: var(--text-muted); }
+.cover__r { position: relative; height: 100%; }
+.stage { position: absolute; left: 50%; top: 52%; width: 125mm; aspect-ratio: 1120/960; translate: -50% -50%; }
+.stage .lotus { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lotus path { transform-origin: 0 0; transform: scale(var(--sx,1),1) rotate(var(--r,0deg)); }
+.lotus--line path { fill: none; stroke: var(--primary-dark); stroke-width: 1.3; stroke-opacity: .55; stroke-linejoin: round; }
+.lotus--color { opacity: .95; }
+.portrait { position: absolute; left: 50%; top: 31%; width: 24%; aspect-ratio: 131.6/205.6; translate: -50% 0; margin: 0; padding: 1mm; border-radius: 99px; background: var(--primary); box-shadow: 0 0 0 2mm rgba(191,220,200,.5); }
+.portrait img { width: 100%; height: 100%; object-fit: cover; border-radius: 99px; }
+.codes { position: absolute; right: -4mm; top: 30mm; display: flex; flex-direction: column; gap: 3mm; align-items: flex-end; }
+.codes code { padding: 2mm 3.5mm; border-radius: 2.5mm; background: rgba(22,56,42,.92); color: #E8EFE9; font: 700 8.5pt/1 var(--font-dots); white-space: nowrap; }
+.codes code:nth-child(2) { margin-right: 8mm; }
+.codes i { font-style: normal; color: #F8D6DD; } .codes s { text-decoration: none; color: #A8CDB5; }
+
+/* Inhalt */
+.toc { display: grid; grid-template-columns: 1fr 1.2fr; gap: 16mm; height: 165mm; align-items: center; }
+.toc__list { list-style: none; margin: 0; padding: 0; }
+.toc__list li a { display: flex; align-items: baseline; gap: 6mm; padding: 2.4mm 0; border-bottom: 1px solid rgba(22,56,42,.18); font: 700 14pt/1.2 var(--font-display); color: var(--primary-dark); }
+.toc__list li a span { font: 700 9pt/1 var(--font-dots); color: var(--primary); width: 8mm; }
+.toc__list li a em { margin-left: auto; font-style: normal; color: var(--primary); }
+.toc__grp { margin-top: 3mm; font: 700 7.5pt/1 var(--font-dots); letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); }
+
+/* Über mich */
+.skills { display: grid; gap: 5mm; }
+.skills h3 { margin-bottom: 2mm; font: 600 8pt/1 var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); }
+
+/* Coding */
+.codegrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+.cc { display: grid; grid-template-columns: 30mm 1fr; gap: 3.5mm; padding: 3mm; border: 1px solid var(--primary); border-radius: 4mm; background: #F8DCE3; font-size: 8.5pt; line-height: 1.4; }
+.cc--uhr, .cc--haushalts-bot { background: #DCEBC4; }
+.cc--grader { background: #F8D8C8; }
+.cc img, .cc .term { width: 30mm; height: 34mm; object-fit: cover; border-radius: 2.5mm; }
+.cc .term { margin: 0; padding: 2mm; overflow: hidden; background: #0F241B; color: #E8EFE9; font: 5.6pt/1.45 var(--font-dots); white-space: pre-wrap; }
+.cc h3 { font: 700 11.5pt/1.15 var(--font-display); margin: .5mm 0 1mm; }
+.cc p { margin: 0; }
+.cc__kind { font-size: 6.5pt !important; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); }
+.cc--moebel-app { grid-column: span 2; }
+
+/* Fotografie */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin-top: 2mm; }
+.pair img { border-radius: 3mm; aspect-ratio: 3/2; object-fit: cover; }
+.gal { display: grid; grid-template-columns: 1.3fr 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 3mm; height: 160mm; }
+.gal img { width: 100%; height: 100%; object-fit: cover; border-radius: 3mm; }
+.gal img:first-child { grid-row: span 2; }
+
+/* Werdegang & Kontakt */
+.twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
+.cvh { font: 700 13pt/1.2 var(--font-display); color: var(--primary); margin-bottom: 3mm; }
+.tl { list-style: none; margin: 0; padding: 0 0 0 5mm; border-left: 1.5px solid rgba(22,56,42,.28); }
+.tl li { position: relative; margin-bottom: 4mm; font-size: 9pt; line-height: 1.35; }
+.tl li::before { content: ""; position: absolute; left: -7.3mm; top: 1mm; width: 3mm; height: 3mm; border-radius: 50%; border: 1.5px solid var(--primary-dark); background: var(--cream); }
+.tl li.is-now::before { background: #C8553D; border-color: #C8553D; }
+.tl span { display: block; font-size: 7pt; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); }
+.tl b { display: block; font: 700 11pt/1.25 var(--font-display); color: var(--primary-dark); }
+.tl em { font-style: normal; }
+.contact { align-self: center; padding: 10mm 8mm; border-radius: 6mm; background: var(--cream); border: 1px solid rgba(47,107,79,.3); text-align: center; }
+.contact h2 { font: 700 21pt/1.1 var(--font-display); letter-spacing: -.02em; margin-bottom: 4mm; }
+.contact h2 b { color: var(--primary); }
+.contact p { margin: 0 0 5mm; }
+.contact__city { margin-top: 4mm !important; font-size: 9pt; color: var(--text-muted); }
+.stamp { display: grid; place-items: center; width: 30mm; height: 30mm; margin: 2mm auto 0; border: 1.5px solid var(--primary); border-radius: 50%; outline: 1px solid var(--primary); outline-offset: 1.2mm; rotate: -8deg; }
+.stamp svg { width: 15mm; height: auto; rotate: 8deg; }
+
+.col-img:has(.fg + .fg) .fg img { max-height: 74mm; }
+.cols--io { grid-template-columns: 138mm 1fr; }
+.cc img, .cc .term { height: 40mm; }
+
+.cap + .tb { margin-top: 6mm; }
+.btn--tel { margin-top: 3mm; }
+.devices .phone { width: 44mm; }
+.devices .laptop { width: 128mm; }
+.devices { margin-top: 12mm; }
+
+/* Einheitlich: alle Inhaltsseiten beginnen oben (nur die Titelseite bleibt mittig) */
+.toc { align-items: start; height: auto; }
+.cols--about { align-items: start; height: auto; }
+.col-img { justify-content: flex-start; }
+.col-img--row { align-items: flex-start; }
+.contact { align-self: start; }
+.cols { align-items: start; }
+
+/* Titelseite „Figma-Canvas“ */
+.fc { position: relative; height: 100%; }
+.fc__logo svg { width: 22mm; height: auto; }
+.fc__role { position: absolute; right: 0; top: 1mm; margin: 0; font: 700 13pt/1 var(--font-dots); }
+.fc__role b { color: var(--primary); }
+.fc__main { position: absolute; left: 0; top: 33mm; }
+.fc__label { margin: 0 0 2mm; font: 700 8.5pt/1 var(--font-dots); color: #2F7DF6; }
+.fc__frame { position: relative; display: inline-block; padding: 5.5mm 8mm; border: 2px solid #2F7DF6; }
+.fc__name { font: 700 66pt/.9 var(--font-display); letter-spacing: -.045em; }
+.fc .h { position: absolute; width: 2.6mm; height: 2.6mm; background: #fff; border: 2px solid #2F7DF6; }
+.fc .h1 { left: -1.6mm; top: -1.6mm; } .fc .h2 { right: -1.6mm; top: -1.6mm; } .fc .h3 { left: -1.6mm; bottom: -1.6mm; } .fc .h4 { right: -1.6mm; bottom: -1.6mm; }
+.fc__size { position: absolute; left: 50%; bottom: -8mm; translate: -50% 0; padding: .8mm 2mm; border-radius: 1mm; background: #2F7DF6; color: #fff; font: 700 7.5pt/1 var(--font-dots); }
+.fc__avail { margin: 16mm 0 0; font-size: 12.5pt; line-height: 1.45; color: var(--primary-dark); }
+.fc__avail b { color: var(--primary); }
+.fc__mail { margin: 2.5mm 0 6mm; color: var(--text-muted); }
+.fc .phone { position: absolute; }
+.fc__p1 { width: 55mm; right: 62mm; top: 10mm; rotate: -6deg; z-index: 2; }
+.fc__p2 { width: 50mm; right: 12mm; top: 30mm; rotate: 5deg; }
+.fc__p1 img, .fc__p2 img { aspect-ratio: auto; }
+.fc__cursor { position: absolute; right: 74mm; top: 130mm; z-index: 3; }
+.fc__tag { position: absolute; right: 50mm; top: 137mm; z-index: 3; padding: 1.3mm 2.6mm; border-radius: 1.6mm; background: #E58C9E; color: #fff; font: 700 8.5pt/1 var(--font-dots); }
+.fc__chips { position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 2.5mm; margin: 0; padding: 0; list-style: none; }
+.fc__chips li { padding: 1.6mm 3.2mm; border: 1px solid rgba(22,56,42,.3); border-radius: 99px; background: rgba(255,255,255,.5); font: 700 8pt/1 var(--font-dots); color: var(--primary-dark); }
+
+/* Titelseite dunkel (Variante 3) */
+#start { background-color: #16382A !important; background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px) !important; }
+.fc { display: none; }
+.dc { position: relative; height: 100%; color: #F5EFE5; }
+.dc__logo svg { width: 22mm; height: auto; }
+.dc__main { position: absolute; left: 0; top: 40mm; }
+.dc__role { margin: 0 0 4mm; font: 700 13pt/1 var(--font-dots); color: #F5EFE5; }
+.dc__role b { color: #A8CDB5; }
+.dc__name { margin: 0; font: 700 68pt/.9 var(--font-display); letter-spacing: -.045em; color: #F5EFE5; }
+.dc__avail { margin: 10mm 0 0; padding-top: 3.5mm; border-top: 2px solid #A8CDB5; font-size: 12.5pt; line-height: 1.45; color: #F5EFE5; }
+.dc__avail b { color: #A8CDB5; }
+.dc__mail { margin: 2.5mm 0 7mm; color: #C9E0CF; }
+.dc__btn { display: inline-block; padding: 2.6mm 5mm; border-radius: 99px; background: #F5EFE5; color: #16382A; font-weight: 700; font-size: 10pt; }
+.dc__ph { position: absolute; padding: 1.8mm; border-radius: 8mm; background: #0F241B; box-shadow: 0 5mm 10mm rgba(0,0,0,.3); }
+.dc__ph img { display: block; width: 100%; border-radius: 6.2mm; }
+.dc__ph1 { width: 46mm; right: 84mm; top: 46mm; rotate: -12deg; }
+.dc__ph1 img { aspect-ratio: 393/760; object-fit: cover; object-position: top; }
+.dc__ph2 { width: 51mm; right: 44mm; top: 27mm; rotate: -2deg; z-index: 2; }
+.dc__ph3 { width: 46mm; right: 6mm; top: 48mm; rotate: 9deg; }
+.dc__list { position: absolute; right: 0; bottom: 0; margin: 0; font: 700 8pt/1 var(--font-dots); color: #A8CDB5; }
+
+.dc__lotus { position: absolute; right: -40mm; top: 22mm; width: 220mm; aspect-ratio: 1120/960; pointer-events: none; }
+.dc__lotus .lotus { width: 100%; height: 100%; }
+.dc__lotus .lotus--line path { stroke: #5E8F75; stroke-opacity: 1; stroke-width: 2.6; }
+.dc__tag { position: absolute; left: 0; bottom: 0; margin: 0; font: 700 8pt/1 var(--font-dots); letter-spacing: .04em; color: #A8CDB5; }
+.dc__lotus { display: block; opacity: .3; }
+.dc__ph1 img { aspect-ratio: auto; }
+/* Inhalt: Gruppen-Titel größer, rechte Spalte vertikal zentriert */
+.toc { height: 165mm; }
+.toc__list { align-self: center; }
+.toc__grp { margin: 6mm 0 1mm; font: 700 11pt/1 var(--font-dots); letter-spacing: .08em; color: var(--primary); }
+.toc__list li a { padding: 2.8mm 0; }
+.dc__tag { left: auto; right: 0; bottom: -9mm; }
+.toc > div:first-child { align-self: center; }
+/* Über mich: Porträt in der Mitte */
+.cols--about { grid-template-columns: 1fr 52mm 1fr; gap: 11mm; }
+.about-foto { margin: 0; padding: 1.6mm; border-radius: 99px; background: var(--primary); box-shadow: 0 0 0 2.2mm rgba(47,107,79,.18); }
+.about-foto img { display: block; width: 100%; aspect-ratio: 720/1274; object-fit: cover; border-radius: 99px; }
+/* Letzte Seite dunkel – Klammer zur Titelseite */
+#werdegang { background-color: #16382A !important; background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px) !important; color: #C9E0CF; }
+#werdegang .eb { color: #A8CDB5; }
+#werdegang .h2, #werdegang .tl b { color: #F5EFE5; }
+#werdegang .body, #werdegang .tl em { color: #C9E0CF; }
+#werdegang .cvh { color: #A8CDB5; }
+#werdegang .tl { border-left-color: rgba(168,205,181,.4); }
+#werdegang .tl span { color: #A8CDB5; }
+#werdegang .tl li::before { background: #16382A; border-color: #A8CDB5; }
+#werdegang .tl li.is-now::before { background: #F8D6DD; border-color: #F8D6DD; }
+#werdegang .pf { color: #C9E0CF; border-top-color: rgba(168,205,181,.5); }
+#werdegang .pf__nr, #werdegang .pf a { color: #A8CDB5; }
+#werdegang .contact { border: 0; box-shadow: 0 6mm 14mm rgba(0,0,0,.25); }
+#werdegang .eb__nr { color: #F5EFE5; }
+#werdegang .contact { color: var(--text-body); }
+#werdegang .contact p { color: var(--text-muted); }
+.cv-arrow { position: absolute; inset: 0; width: 297mm; height: 210mm; pointer-events: none; }
+.cv-arrow path { fill: none; stroke: #A8CDB5; stroke-width: .7; stroke-linecap: round; stroke-linejoin: round; }
+.cv-arrow__txt { position: absolute; left: 58mm; top: 141mm; margin: 0; font: 700 9pt/1 var(--font-dots); color: #A8CDB5; rotate: -4deg; }
+#about .cols--about { height: 165mm; }
+#about .about-foto, #about .skills { align-self: center; }
+.phl { margin: 0 0 1.5mm; font: 700 8pt/1 var(--font-dots); letter-spacing: .08em; text-transform: uppercase; color: var(--primary); }
+.phones + .phl { margin-top: 4mm; }
+.phone--lofi { background: #fff; }
+/* Über mich: mehr Platz, daher größere Schrift */
+#about .lead { font-size: 13pt; max-width: none; }
+#about .body { font-size: 11pt; max-width: none; }
+#about .note { font-size: 10.5pt; }
+#about .tags li { font-size: 9.5pt; }
+#about .skills h3 { font-size: 9pt; }
+.cv-arrow path { stroke-width: 1; }
+.cv-arrow__txt { left: 50mm; top: 139mm; rotate: -3deg; font-size: 9.5pt; }
+.cv-arrow circle { fill: #A8CDB5; stroke: none; }
+.cv-arrow path { stroke-width: 1.1; }
+.cv-arrow__txt { left: 58mm; top: 126mm; rotate: -3deg; }
+/* Zwei Farben: Creme-Seiten + dunkelgrüne Kapitel-Seiten, Akzent Mint #A8CDB5 */
+.pg--dark { background-color: #16382A; background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px); color: #C9E0CF; }
+.pg--dark .eb { color: #A8CDB5; }
+.pg--dark .eb__nr { color: #F5EFE5; }
+.pg--dark .h1, .pg--dark .h2, .pg--dark h3 { color: #F5EFE5; }
+.pg--dark .lead, .pg--dark .body { color: #E3EAE0; }
+.pg--dark .note { color: #A8CDB5; }
+.pg--dark .pf { color: #C9E0CF; border-top-color: rgba(168,205,181,.5); }
+.pg--dark .pf__nr, .pg--dark .pf a { color: #A8CDB5; }
+.pg--dark .btn--light { background: #F5EFE5; color: #16382A; border-color: #F5EFE5; }
+.pg--dark .tags li { background: rgba(245,239,229,.08); border-color: rgba(168,205,181,.5); color: #F5EFE5; }
+.pg--dark .skills h3 { color: #A8CDB5; }
+.pg--dark .about-foto { background: #A8CDB5; box-shadow: 0 0 0 2.2mm rgba(168,205,181,.2); }
+.pg--dark .cc, .pg--dark .cc h3 { color: var(--primary-dark); }
+.pg--dark .cc { border-color: transparent; }
+.pg--dark .cc__kind { color: var(--text-muted); }
+/* Coding: Karten creme, Bilder einheitlich gerahmt */
+.cc, .cc--uhr, .cc--haushalts-bot, .cc--grader { background: #F5EFE5 !important; border-color: #A8CDB5 !important; }
+.cc img, .cc .term { box-sizing: border-box; border: 1.6mm solid #0F241B; border-radius: 3mm; background: #0F241B; }
+.cols--foto .pair + .cap { margin-bottom: 4mm; }
+/* Projekt-Logo neben dem Titel */
+.h2--logo { display: flex; align-items: center; gap: 3.5mm; }
+.h2__logo { width: 11mm; height: 11mm; object-fit: contain; flex: none; border-radius: 2.6mm; box-shadow: 0 1mm 3mm rgba(22,56,42,.12); }
+.h2__logo[src*="tz-icon"] { box-shadow: none; border-radius: 0; }
+.h2--logo { gap: 6mm; }
+.h2__logo { width: auto; height: 13mm; max-width: 42mm; border-radius: 0; box-shadow: none; }
+.h2__logo[src*="mc-wordmark"] { height: 16mm; }
+/* IO-Bot: Bilder untereinander */
+.cols--io { grid-template-columns: 128mm 1fr; }
+.col-img--stack { display: flex; flex-direction: column; gap: 4mm; }
+.col-img--stack .fg img { width: 100%; max-height: 72mm; object-fit: contain; }
+.col-img--stack .fg--dark img { object-fit: cover; object-position: top; }
+/* Keine weißen Ränder: Rahmen sitzt genau am Bild, kein Weiß-Hintergrund */
+.fg--frame img, .col-img--stack .fg img { background: none; width: auto; max-width: 100%; height: auto; display: block; object-fit: initial; }
+.fg--frame { display: flex; flex-direction: column; align-items: flex-start; }
+.h2__logo--only { height: 17mm; max-width: 70mm; margin: 1mm 0 1.5mm; }
+.h2__logo--only[src*="mc-wordmark"] { height: 26mm; }
+.h2__logo { height: 11mm; width: auto; max-width: 16mm; margin: 0; object-fit: contain; }
+
+/* Apple-Vorschau/iOS zeichnet Schatten aus Chrome-PDFs als dunkle Ränder –
+   deshalb in der PDF keine Schatten, nur eine ganz feine Linie um die Bilder. */
+.pg *, .pg *::before, .pg *::after { box-shadow: none !important; filter: none !important; text-shadow: none !important; }
+.fg--frame img { border: 0.5px solid rgba(22,56,42,.12); }
+.dc__ph { background: #0F241B; }
+
+.hig { margin-top: 7mm; }
+.hig__list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2mm 8mm; margin: 2mm 0 0; padding-left: 4mm; }
+.dc__ph img { aspect-ratio: 393 / 852 !important; object-fit: cover; }
+.cols--hig { grid-template-columns: 82mm 1fr; gap: 10mm; align-items: start; }
+.cols--hig .phones .phone { width: 36mm; }
+.cols--hig .phones--sm .phone { width: 26mm; }
+.tzvn { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm 8mm; margin-top: 4mm; }
+.tzvn img { max-height: 62mm; }
+.tzvn__row { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
+.tzvn__row img { max-height: 48mm; }
+.tzvn2 { display: grid; grid-template-columns: 70mm 1fr; gap: 8mm; margin-top: 5mm; align-items: start; }
+.tzvn2__after { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm 6mm; }
+.tzvn2__after .fg:first-child { grid-column: 1 / -1; }
+.tzvn2 img { width: 100% !important; max-height: none !important; }
+.tzvn2 { grid-template-columns: 1fr; gap: 5mm; }
+.tzvn2__before { width: 118mm; }
+.tzvn2__after { grid-template-columns: repeat(3, 1fr); }
+.tzvn2__after .fg:first-child { grid-column: auto; }
+.cols--about { grid-template-columns: 1fr 92mm 1fr; gap: 6mm; }
+.about-kreis { margin: 0; align-self: center; }
+.about-kreis img { display: block; width: 92mm; height: auto; }
+
+/* MP-Logo einheitlich auf allen Seiten: hell = Dunkelgrün/Grün, dunkel = Creme/Mint (nur fill, kein filter) */
+.pf__brand { display: inline-flex; align-items: center; gap: 2.5mm; }
+.pf__logo svg { display: block; width: 9mm; height: auto; }
+.pg--dark .pf__logo svg g[fill="#16382A"], #start .dc__logo svg g[fill="#16382A"] { fill: #F5EFE5; }
+.pg--dark .pf__logo svg g[fill="#2F6B4F"], #start .dc__logo svg g[fill="#2F6B4F"] { fill: #A8CDB5; }
+
+/* Kontaktkarte in den Farben der Titelseite: Dunkelgrün, Creme, Mint-Lotus */
+#werdegang .contact { position: relative; overflow: hidden; background: #1C4433; border: 1px solid rgba(168,205,181,.55); color: #F5EFE5; }
+#werdegang .contact > *:not(.contact__lotus) { position: relative; }
+.contact__lotus { position: absolute; left: 50%; bottom: -19mm; width: 112mm; translate: -50% 0; opacity: .55; }
+#werdegang .contact h2 { color: #F5EFE5; }
+#werdegang .contact h2 b { color: #A8CDB5; }
+#werdegang .contact p { color: #C9E0CF; }
+#werdegang .contact .btn { background: #F5EFE5; color: #16382A; border-color: #F5EFE5; }
+#werdegang .contact .btn--tel { background: transparent; color: #F5EFE5; }
+#werdegang .contact__city { color: #A8CDB5 !important; }
+#werdegang .stamp { border-color: #A8CDB5; outline-color: #A8CDB5; background: #1C4433; }
+#werdegang .stamp svg g[fill="#16382A"] { fill: #F5EFE5; }
+#werdegang .stamp svg g[fill="#2F6B4F"] { fill: #A8CDB5; }
+#werdegang .contact__city a { color: #F5EFE5; font-weight: 600; text-decoration: none; border-bottom: 1px solid #F2C46B; }
+
+/* Keksfunkeln (in Arbeit) */
+.wip { display: inline-block; vertical-align: middle; margin-left: 3mm; padding: 1.2mm 3mm; border-radius: 99px; background: #F2C46B; color: #16382A; font: 700 8pt/1 var(--font-dots); letter-spacing: .08em; text-transform: uppercase; }
+.keks__phones { margin-top: 5mm; grid-template-columns: repeat(6, 34mm); justify-content: center; gap: 5mm; }
+.keks__phones .phone { width: 34mm; }
+#keksfunkeln .twocol { margin-top: 4mm; }
+
+#keksfunkeln-poster .keksp { display: grid; grid-template-columns: 96mm 1fr; gap: 12mm; margin-top: 6mm; align-items: start; }
+.keksp__poster { margin: 0; }
+.keksp__poster img { display: block; width: 96mm; height: auto; border-radius: 2mm; }
+.keksp__row { display: grid; grid-template-columns: 44mm 1fr; gap: 8mm; margin-top: 8mm; align-items: center; }
+.keksp__row .phone { width: 44mm; }
+.h3 { font-family: var(--font-display); font-size: 13pt; margin: 0 0 2mm; color: #16382A; }
+
+.keks__lbl { margin: 4mm 0 1.5mm; font: 600 7.5pt/1 var(--font-dots); letter-spacing: .1em; text-transform: uppercase; color: var(--primary); text-align: center; }
+#keksfunkeln .keks__phones { margin-top: 0; grid-template-columns: repeat(7, 26mm); gap: 6mm; }
+#keksfunkeln .keks__phones .phone { width: 26mm; }
+.dc__web { color: #A8CDB5; font-weight: 600; text-decoration: none; }
+
+/* ---------- Dez 2026: Pink Hagenberg, Website-Seite und Stilregeln wie auf der Website ---------- */
+.bp { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7mm; margin-top: 2mm; }
+.bp .fg img { max-height: 112mm; width: auto; margin: 0 auto; }
+.bp .fg { align-items: center; }
+.cols--web { grid-template-columns: 104mm 1fr; }
+.web { display: flex; flex-direction: column; align-items: center; gap: 5mm; padding-top: 2mm; }
+.web .laptop.web__desk { width: 128mm; margin-bottom: 5mm; }
+.web .laptop.web__desk img { aspect-ratio: 1440/900; }
+.web__phones { grid-template-columns: repeat(4, 30mm); gap: 4mm; }
+.web__phones .phone img { aspect-ratio: 585/1266; }
+.webqr { display: flex; align-items: center; gap: 4mm; margin-top: 5mm; }
+.webqr img { width: 24mm; height: 24mm; border-radius: 2mm; }
+.webqr p { margin: 0; font-size: 8.5pt; line-height: 1.45; color: var(--text-muted); }
+.webqr a { color: var(--primary-dark); font-weight: 600; text-decoration: none; }
+
+/* nur zwei Schriften: die Mono-Schrift fällt weg, wie auf der Website */
+:root { --font-dots: var(--font-body); }
+/* nur drei Grundfarben: Pink, Gold und Rot ersetzt durch Mint/Creme */
+.cc { background: #F5EFE5 !important; }
+.codes i, .tl li.is-now::before, #werdegang .tl li.is-now::before { color: #A8CDB5; background: #A8CDB5 !important; border-color: #A8CDB5 !important; }
+.codes i { background: none !important; }
+#werdegang .contact__city a { border-bottom-color: #A8CDB5 !important; }
+.wip { background: #A8CDB5 !important; }
+/* dunkle Seiten ohne Karo-Raster, mit dem sanften Verlauf der Website */
+.pg--dark, #werdegang { background-image: linear-gradient(180deg, #1C4433, #16382A 45%, #112C21) !important; }
+/* kein Karo-Raster mehr (wie Website), Verlauf ohne Streifen */
+.pg { background-image: none; background-size: 100% 100%; background-repeat: no-repeat; }
+.pg--dark, #werdegang { background-size: 100% 100% !important; background-repeat: no-repeat !important; }
+</style></head><body><section class="pg pg--dark" id="start">
+  <div class="dc">
+    <div class="dc__logo"><svg class="brand__logo" viewBox="0 0 88 56" aria-hidden="true" focusable="false"><g fill="#16382A"><circle cx="4" cy="4" r="3"/><circle cx="36" cy="4" r="3"/><circle cx="4" cy="12" r="3"/><circle cx="12" cy="12" r="3"/><circle cx="28" cy="12" r="3"/><circle cx="36" cy="12" r="3"/><circle cx="4" cy="20" r="3"/><circle cx="20" cy="20" r="3"/><circle cx="36" cy="20" r="3"/><circle cx="4" cy="28" r="3"/><circle cx="36" cy="28" r="3"/><circle cx="4" cy="36" r="3"/><circle cx="36" cy="36" r="3"/><circle cx="4" cy="44" r="3"/><circle cx="36" cy="44" r="3"/><circle cx="4" cy="52" r="3"/><circle cx="36" cy="52" r="3"/></g><g fill="#2F6B4F"><circle cx="60" cy="4" r="3"/><circle cx="68" cy="4" r="3"/><circle cx="76" cy="4" r="3"/><circle cx="60" cy="12" r="3"/><circle cx="84" cy="12" r="3"/><circle cx="60" cy="20" r="3"/><circle cx="84" cy="20" r="3"/><circle cx="60" cy="28" r="3"/><circle cx="68" cy="28" r="3"/><circle cx="76" cy="28" r="3"/><circle cx="60" cy="36" r="3"/><circle cx="60" cy="44" r="3"/><circle cx="60" cy="52" r="3"/></g></svg></div>
+    <div class="dc__main">
+      <p class="dc__role">Design &amp; <b>Produkt</b></p>
+      <h1 class="dc__name">Michaela<br>Pichler</h1>
+      <p class="dc__avail">Suche ein <b>Vollzeit-Berufspraktikum</b> in<br><b>UI/UX Design</b> oder <b>Produktmanagement</b><br>ab <b>August 2027</b> · mind. 70 Arbeitstage</p>
+      <p class="dc__mail"><a href="mailto:pichler_michaela@gmx.at">pichler_michaela@gmx.at</a> · <a href="tel:+436605373521">+43 660 53 73 521</a> · Linz<br><a class="dc__web" href="https://maikypi.github.io/michaelapichler.github.io/">Website: maikypi.github.io/michaelapichler.github.io ↗</a></p>
+      <a class="dc__btn" href="#inhalt">Zum Inhalt ›</a>
+    </div>
+    <img class="dc__lotus" src="assets/img/lotus-linie-hell.png" alt="">
+    <a href="#mystic-care" class="dc__ph dc__ph1"><img src="assets/img/projekte/mc-hig-main.jpg" alt="Mystic Care: Startseite Heute"></a>
+    <a href="#keksfunkeln" class="dc__ph dc__ph2"><img src="assets/img/projekte/keks-ios-backmodus.jpg" alt="Keksfunkeln: Back-Modus"></a>
+    <a href="#fridgy" class="dc__ph dc__ph3"><img src="assets/img/projekte/fridgy-neu-home.jpg" alt="Fridgy: Startseite"></a>
+    <p class="dc__tag">Vom Zuhören zum Gestalten</p>
+  </div></section>
+<section class="pg pg--cream" id="inhalt">
+  <div class="toc">
+    <div><p class="eb"><span class="eb__nr"></span>Inhalt</p><h2 class="h1">Was dich<br>erwartet</h2>
+      <p class="lead">Ausgewählte Projekte und Einblicke in meine Arbeitsweise. Ein Klick auf einen Eintrag führt direkt zur Seite.</p></div>
+    <ol class="toc__list"><li><a href="#about"><span>01</span>Über mich<em>›</em></a></li><li class="toc__grp">Projekte</li><li><a href="#keksfunkeln"><span>02</span>Keksfunkeln<em>›</em></a></li><li><a href="#ahoi"><span>03</span>Ahoi Familienzeit<em>›</em></a></li><li><a href="#fridgy"><span>04</span>Fridgy<em>›</em></a></li><li><a href="#mystic-care"><span>05</span>Mystic Care<em>›</em></a></li><li><a href="#pink-hagenberg"><span>06</span>Pink Hagenberg<em>›</em></a></li><li><a href="#website"><span>07</span>Meine Portfolio-Website<em>›</em></a></li><li><a href="#taskzilla"><span>08</span>TaskZilla<em>›</em></a></li><li><a href="#io-bot"><span>09</span>IO-Bot<em>›</em></a></li><li><a href="#poster"><span>10</span>Emotional Effects<em>›</em></a></li><li class="toc__grp">Mehr</li><li><a href="#coding"><span>11</span>Coding<em>›</em></a></li><li><a href="#fotografie"><span>12</span>Fotografie<em>›</em></a></li><li><a href="#werdegang"><span>13</span>Werdegang &amp; Kontakt<em>›</em></a></li></ol>
+  </div>
+  <footer class="pf">
+    <span class="pf__brand"><span class="pf__logo"><svg class="brand__logo" viewBox="0 0 88 56" aria-hidden="true" focusable="false"><g fill="#16382A"><circle cx="4" cy="4" r="3"/><circle cx="36" cy="4" r="3"/><circle cx="4" cy="12" r="3"/><circle cx="12" cy="12" r="3"/><circle cx="28" cy="12" r="3"/><circle cx="36" cy="12" r="3"/><circle cx="4" cy="20" r="3"/><circle cx="20" cy="20" r="3"/><circle cx="36" cy="20" r="3"/><circle cx="4" cy="28" r="3"/><circle cx="36" cy="28" r="3"/><circle cx="4" cy="36" r="3"/><circle cx="36" cy="36" r="3"/><circle cx="4" cy="44" r="3"/><circle cx="36" cy="44" r="3"/><circle cx="4" cy="52" r="3"/><circle cx="36" cy="52" r="3"/></g><g fill="#2F6B4F"><circle cx="60" cy="4" r="3"/><circle cx="68" cy="4" r="3"/><circle cx="76" cy="4" r="3"/><circle cx="60" cy="12" r="3"/><circle cx="84" cy="12" r="3"/><circle cx="60" cy="20" r="3"/><circle cx="84" cy="20" r="3"/><circle cx="60" cy="28" r="3"/><circle cx="68" cy="28" r="3"/><circle cx="76" cy="28" r="3"/><circle cx="60" cy="36" r="3"/><circle cx="60" cy="44" r="3"/><circle cx="60" cy="52" r="3"/></g></svg></span>Michaela Pichler · Portfolio · <a href="https://maikypi.github.io/michaelapichler.github.io/">Website ↗</a></span>
+    <span class="pf__nr">02</span>
+    <span><a href="#inhalt">Inhalt</a> · <a href="#kontakt">Kontakt</a></span>
+  </footer></section>
+<section class="pg pg--dark" id="about">
+  <div class="cols cols--about">
+    <div><p class="eb"><span class="eb__nr">01</span>Über mich</p><h2 class="h1">Hallo, ich bin Michaela.</h2>
+      <p class="lead">Ich gestalte digitale Produkte mit Struktur und Gefühl.</p>
+      <p class="body">Bevor ich Design of Digital Products in Hagenberg studiert habe, war ich acht Jahre im Sozialbereich. Dort habe ich gelernt, genau hinzuhören. Heute bringe ich Ordnung in Komplexes, damit es sich leicht anfühlt. Am liebsten arbeite ich dort, wo Design und Produkt zusammenkommen.</p>
+      <p class="note">Ich suche ein Vollzeit-Berufspraktikum in UI/UX Design oder Produktmanagement: ab August 2027, möglich bis Ende Jänner 2028.</p>
+      <a class="btn btn--light" href="#werdegang">Zum Werdegang ›</a></div>
+    <figure class="about-kreis"><img src="assets/img/person/about-collage-web.png" alt="Collage mit Porträt von Michaela Pichler"></figure>
+    <div class="skills"><div><h3>UX &amp; Design</h3><ul class="tags"><li>User Research</li><li>Usability-Tests</li><li>Prototyping</li><li>Figma</li><li>Photoshop</li></ul></div><div><h3>Produkt &amp; Team</h3><ul class="tags"><li>Scrum &amp; agiles Arbeiten</li><li>Personas</li><li>Storyboards</li><li>Businessplan</li><li>Präsentieren</li></ul></div><div><h3>Code</h3><ul class="tags"><li>HTML &amp; CSS</li><li>JavaScript</li></ul></div><div><h3>KI &amp; Automatisierung</h3><ul class="tags"><li>Copilot Studio</li><li>UiPath</li><li>Claude</li><li>ChatGPT</li></ul></div><div><h3>Stärken</h3><ul class="tags"><li>Empathie</li><li>Psychologisches Verständnis</li><li>Reflexionsfähigkeit</li><li>Konfliktfähigkeit</li></ul></div><div><h3>Sprachen</h3><ul class="tags"><li>Deutsch (Muttersprache)</li><li>Englisch (gute Kenntnisse)</li></ul></div></div>
+  </div>
+  <footer class="pf">
+    <span class="pf__brand"><span class="pf__logo"><svg class="brand__logo" viewBox="0 0 88 56" aria-hidden="true" focusable="false"><g fill="#16382A"><circle cx="4" cy="4" r="3"/><circle cx="36" cy="4" r="3"/><circle cx="4" cy="12" r="3"/><circle cx="12" cy="12" r="3"/><circle cx="28" cy="12" r="3"/><circle cx="36" cy="12" r="3"/><circle cx="4" cy="20" r="3"/><circle cx="20" cy="20" r="3"/><circle cx="36" cy="20" r="3"/><circle cx="4" cy="28" r="3"/><circle cx="36" cy="28" r="3"/><circle cx="4" cy="36" r="3"/><circle cx="36" cy="36" r="3"/><circle cx="4" cy="44" r="3"/><circle cx="36" cy="44" r="3"/><circle cx="4" cy="52" r="3"/><circle cx="36" cy="52" r="3"/></g><g fill="#2F6B4F"><circle cx="60" cy="4" r="3"/><circle cx="68" cy="4" r="3"/><circle cx="76" cy="4" r="3"/><circle cx="60" cy="12" r="3"/><circle cx="84" cy="12" r="3"/><circle cx="60" cy="20" r="3"/><circle cx="84" cy="20" r="3"/><circle cx="60" cy="28" r="3"/><circle cx="68" cy="28" r="3"/><circle cx="76" cy="28" r="3"/><circle cx="60" cy="36" r="3"/><circle cx="60" cy="44" r="3"/><circle cx="60" cy="52" r="3"/></g></svg></span>Michaela Pichler · Portfolio · <a href="https://maikypi.github.io/michaelapichler.github.io/">Website ↗</a></span>
+    <span class="pf__nr">03</span>
+    <span><a href="#inhalt">Inhalt</a> · <a href="#kontakt">Kontakt</a></span>
+  </footer></section>
+<section class="pg pg--cream" id="keksfunkeln">
+    <p class="eb"><span class="eb__nr">02</span>Teamprojekt zu zweit · App-Konzept</p><h2 class="h2">Keksfunkeln <span class="wip">In Arbeit</span></h2>
+    <p class="lead lead--wide">Keksfunkeln ist eine App für alle, die zu Weihnachten Kekse backen wollen – auch ohne viel Erfahrung. Die Rezepte kommen von Food-Blogs und Backstuben aus der Region, die mit der App zusammenarbeiten. Das Projekt gestalte ich gemeinsam mit einer Kollegin, es ist noch nicht fertig.</p>
+    <p class="keks__lbl">iOS · Apple HIG</p><div class="phones keks__phones"><span class="phone"><img class="" src="assets/img/projekte/keks-ios-start.jpg" alt="Keksfunkeln ios: start"></span><span class="phone"><img class="" src="assets/img/projekte/keks-ios-entdecken.jpg" alt="Keksfunkeln ios: entdecken"></span><span class="phone"><img class="" src="assets/img/projekte/keks-ios-rezept.jpg" alt="Keksfunkeln ios: rezept"></span><span class="phone"><img class="" src="assets/img/projekte/keks-ios-backmodus.jpg" alt="Keksfunkeln ios: backmodus"></span><span class="phone"><img class="" src="assets/img/projekte/keks-ios-blogger.jpg" alt="Keksfunkeln ios: blogger"></span><span class="phone"><img class="" src="assets/img/projekte/keks-ios-anmeldung.jpg" alt="Keksfunkeln ios: anmeldung"></span><span class="phone"><img class="" src="assets/img/projekte/keks-ios-gruenderinnen.jpg" alt="Keksfunkeln ios: gruenderinnen"></span></div>
+    <p class="keks__lbl">Android · Material Design</p><div class="phones keks__phones"><span class="phone"><img class="" src="assets/img/projekte/keks-android-start.jpg" alt="Keksfunkeln android: start"></span><span class="phone"><img class="" src="assets/img/projekte/keks-android-entdecken.jpg" alt="Keksfunkeln android: entdecken"></span><span class="phone"><img class="" src="assets/img/projekte/keks-android-rezept.jpg" alt="Keksfunkeln android: rezept"></span><span class="phone"><img class="" src="assets/img/projekte/keks-android-backmodus.jpg" alt="Keksfunkeln android: backmodus"></span><span class="phone"><img class="" src="assets/img/projekte/keks-android-blogger.jpg" alt="Keksfunkeln android: blogger"></span><span class="phone"><img class="" src="assets/img/projekte/keks-android-anmeldung.jpg" alt="Keksfunkeln android: anmeldung"></span><span class="phone"><img class="" src="assets/img/projekte/keks-android-gruenderinnen.jpg" alt="Keksfunkeln android: gruenderinnen"></span></div>
+  <footer class="pf">
+    <span class="pf__brand"><span class="pf__logo"><svg class="brand__logo" viewBox="0 0 88 56" aria-hidden="true" focusable="false"><g fill="#16382A"><circle cx="4" cy="4" r="3"/><circle cx="36" cy="4" r="3"/><circle cx="4" cy="12" r="3"/><circle cx="12" cy="12" r="3"/><circle cx="28" cy="12" r="3"/><circle cx="36" cy="12" r="3"/><circle cx="4" cy="20" r="3"/><circle cx="20" cy="20" r="3"/><circle cx="36" cy="20" r="3"/><circle cx="4" cy="28" r="3"/><circle cx="36" cy="28" r="3"/><circle cx="4" cy="36" r="3"/><circle cx="36" cy="36" r="3"/><circle cx="4" cy="44" r="3"/><circle cx="36" cy="44" r="3"/><circle cx="4" cy="52" r="3"/><circle cx="36" cy="52" r="3"/></g><g fill="#2F6B4F"><circle cx="60" cy="4" r="3"/><circle cx="68" cy="4" r="3"/><circle cx="76" cy="4" r="3"/><circle cx="60" cy="12" r="3"/><circle cx="84" cy="12" r="3"/><circle cx="60" cy="20" r="3"/><circle cx="84" cy="20" r="3"/><circle cx="60" cy="28" r="3"/><circle cx="68" cy="28" r="3"/><circle cx="76" cy="28" r="3"/><circle cx="60" cy="36" r="3"/><circle cx="60" cy="44" r="3"/><circle cx="60" cy="52" r="3"/></g></svg></span>Michaela Pichler · Portfolio · <a href="https://maikypi.github.io/michaelapichler.github.io/">Website ↗</a></span>
+    <span class="pf__nr">04</span>
+    <span><a href="#inhalt">Inhalt</a> · <a href="#kontakt">Kontakt</a></span>
+  </footer></section>
+<section class="pg pg--cream" id="keksfunkeln-poster">
+    <p class="eb"><span class="eb__nr">02</span>Keksfunkeln · Poster &amp; Über uns</p><h2 class="h2">Kekse wie aus dem Dorf</h2>
+    <div class="keksp">
+      <figure class="keksp__poster"><img class="" src="assets/img/projekte/keks-poster.jpg" alt="Werbeposter A3 für Keksfunkeln"></figure>
+      <div class="keksp__side">
+        <p class="lead">Für zwei Personas: eine Studentin, die zum ersten Mal Kekse backt, und eine Mama, die mit ihren Kindern backen will. Das Werbeposter im A3-Format: Omas Rezeptkarte trifft den Notizzettel vom Food-Blog. Genau diese zwei Welten bringt die App zusammen – mittendrin das Handy mit dem Rezept des Tages.</p>
+        <div class="keksp__row">
+          <span class="phone"><img class="" src="assets/img/projekte/keks-ios-gruenderinnen.jpg" alt="Screen Über uns mit den beiden Gründerinnen"></span>
+          <div><h3 class="h3">Über uns</h3><p>Ein eigener Screen stellt uns beide vor: wer hinter der App steht und warum wir Rezepte aus dem Dorf und von Food-Blogs an einen Ort bringen wollen. Das Bild ist eine Illustration, passend zum warmen Look der App.</p></div>
+        </div>
+      </div>
+    </div>
+  <footer class="pf">
+    <span class="pf__brand"><span class="pf__logo"><svg class="brand__logo" viewBox="0 0 88 56" aria-hidden="true" focusable="false"><g fill="#16382A"><circle cx="4" cy="4" r="3"/><circle cx="36" cy="4" r="3"/><circle cx="4" cy="12" r="3"/><circle cx="12" cy="12" r="3"/><circle cx="28" cy="12" r="3"/><circle cx="36" cy="12" r="3"/><circle cx="4" cy="20" r="3"/><circle cx="20" cy="20" r="3"/><circle cx="36" cy="20" r="3"/><circle cx="4" cy="28" r="3"/><circle cx="36" cy="28" r="3"/><circle cx="4" cy="36" r="3"/><circle cx="36" cy="36" r="3"/><circle cx="4" cy="44" r="3"/><circle cx="36" cy="44" r="3"/><circle cx="4" cy="52" r="3"/><circle cx="36" cy="52" r="3"/></g><g fill="#2F6B4F"><circle cx="60" cy="4" r="3"/><circle cx="68" cy="4" r="3"/><circle cx="76" cy="4" r="3"/><circle cx="60" cy="12" r="3"/><circle cx="84" cy="12" r="3"/><circle cx="60" cy="20" r="3"/><circle cx="84" cy="20" r="3"/><circle cx="60" cy="28" r="3"/><circle cx="68" cy="28" r="3"/><circle cx="76" cy="28" r="3"/><circle cx="60" cy="36" r="3"/><circle cx="60" cy="44" r="3"/><circle cx="60" cy="52" r="3"/></g></svg></span>Michaela Pichler · Portfolio · <a href="https://maikypi.github.io/michaelapichler.github.io/">Website ↗</a></span>
+    <span class="pf__nr">05</span>
+    <span><a href="#inhalt">Inhalt</a> · <a href="#kontakt">Kontakt</a></span>
+  </footer></section>
+<section class="pg pg--cream" id="ahoi">
+  <p class="eb"><span class="eb__nr">03</span>Übungsprojekt · allein gestaltet</p><h2 class="h2 h2--logo"><span>Ahoi Familienzeit</span><img class="h2__logo" src="assets/img/projekte/ahoi-symbol.png" alt=""></h2>
+  <p class="lead lead--wide">Eine App, mit der Familien Events in Oberösterreich finden und buchen – und ein CMS, in dem Veranstalter ihre Events verwalten. Ein Übungsprojekt, das ich allein gestaltet und danach nach Apples Human Interface Guidelines überarbeitet habe: mit nativen iOS-Komponenten wie Tab-Leiste, Segmented Control, Listen und Apple Wallet.</p>
+  <div class="devices">
+    <span class="phone phone--tall"><img class="" src="assets/img/projekte/ahoi-hig-start.jpg" alt=""></span><span class="phone phone--tall"><img class="" src="assets/img/projekte/ahoi-hig-home.jpg" alt=""></span>
+    <span class="laptop"><img class="" src="assets/img/projekte/ahoi-hig-cms.jpg" alt=""></span>
+    <span class="phone phone--tall"><img class="" src="assets/img/projekte/ahoi-hig-detail.jpg" alt=""></span><span class="phone phone--tall"><img class="" src="assets/img/projekte/ahoi-hig-ticket.jpg" alt=""></span>
+  </div>
+  <p class="cap cap--c">Start · Entdecken · CMS für Veranstalter · Event · Ticket – überarbeitet nach den Apple Human Interface Guidelines</p>
+  <section class="tb hig"><h3>Nativ nach Apple HIG</h3><ul class="hig__list"><li>Tab-Leiste mit vier Bereichen</li><li>Segmented Control „Mit Kind / Für mich“</li><li>Gruppierte Listen für Datum, Ort und Infos</li><li>„Zu Apple Wallet hinzufügen“ beim Ticket</li><li>Tippflächen mindestens 44 pt</li><li>Schrift nach HIG: 17 pt Text, 34 pt Titel</li></ul></section>
+  <footer class="pf">
+    <span class="pf__brand"><span class="pf__logo"><svg class="brand__logo" viewBox="0 0 88 56" aria-hidden="true" focusable="false"><g fill="#16382A"><circle cx="4" cy="4" r="3"/><circle cx="36" cy="4" r="3"/><circle cx="4" cy="12" r="3"/><circle cx="12" cy="12" r="3"/><circle cx="28" cy="12" r="3"/><circle cx="36" cy="12" r="3"/><circle cx="4" cy="20" r="3"/><circle cx="20" cy="20" r="3"/><circle cx="36" cy="20" r="3"/><circle cx="4" cy="28" r="3"/><circle cx="36" cy="28" r="3"/><circle cx="4" cy="36" r="3"/><circle cx="36" cy="36" r="3"/><circle cx="4" cy="44" r="3"/><circle cx="36" cy="44" r="3"/><circle cx="4" cy="52" r="3"/><circle cx="36" cy="52" r="3"/></g><g fill="#2F6B4F"><circle cx="60" cy="4" r="3"/><circle cx="68" cy="4" r="3"/><circle cx="76" cy="4" r="3"/><circle cx="60" cy="12" r="3"/><circle cx="84" cy="12" r="3"/><circle cx="60" cy="20" r="3"/><circle cx="84" cy="20" r="3"/><circle cx="60" cy="28" r="3"/><circle cx="68" cy="28" r="3"/><circle cx="76" cy="28" r="3"/><circle cx="60" cy="36" r="3"/><circle cx="60" cy="44" r="3"/><circle cx="60" cy="52" r="3"/></g></svg></span>Michaela Pichler · Portfolio · <a href="https://maikypi.github.io/michaelapichler.github.io/">Website ↗</a></span>
+    <span class="pf__nr">06</span>
+    <span><a href="#inhalt">Inhalt</a> · <a href="#kontakt">Kontakt</a></span>
+  </footer></section>
+<section class="pg pg--cream" id="fridgy">
+    <div class="cols cols--wide-r">
+      <div><p class="eb"><span class="eb__nr">04</span>Teamprojekt zu viert · App-Konzept</p><h2 class="h2 h2--logo"><span>Fridgy</span><img class="h2__logo" src="assets/img/projekte/fridgy-symbol.png" alt=""></h2><p class="lead">Eine Koch-App, die zum Assistenten in der Küche wird: Fridgy erkennt Lebensmittel auf einem Foto vom Kühlschrank oder vom Kassabon, zeigt das ungefähre Ablaufdatum und schlägt Rezepte vor, die zum Vorrat passen. So landet weniger im Müll.</p><dl class="facts"><div><dt>Meine Rolle</dt><dd>Storyboard, Usability-Tests, High-Fidelity-Prototyp (zu zweit)</dd></div><div><dt>Kurs</dt><dd>Management Digitaler Produkte, FH OÖ Hagenberg</dd></div><div><dt>Methoden</dt><dd>Personas, Storyboard, Low- und High-Fidelity-Prototyp, Usability-Tests, Pitch</dd></div><div><dt>Tool</dt><dd>Figma</dd></div></dl><section class="tb"><h3>Die Idee</h3><p>Viele kennen das: Man steht vor dem offenen Kühlschrank und hat keine Idee, was man daraus kochen soll. Am Ende wird etwas bestellt, und die Tomaten verderben. Fridgy soll genau da helfen – nicht als weiteres Rezeptbuch, sondern als Assistent, der weiß, was schon zuhause ist.</p></section></div>
+      <div class="col-img"><figure class="fg fg--frame"><img src="assets/img/projekte/fridgy-storyboard.jpg" alt=""><figcaption>Storyboard „Ein Abend mit Fridgy“ – mein Teil im Team</figcaption></figure></div>
+    </div>
+  <footer class="pf">
+    <span class="pf__brand"><span class="pf__logo"><svg class="brand__logo" viewBox="0 0 88 56" aria-hidden="true" focusable="false"><g fill="#16382A"><circle cx="4" cy="4" r="3"/><circle cx="36" cy="4" r="3"/><circle cx="4" cy="12" r="3"/><circle cx="12" cy="12" r="3"/><circle cx="28" cy="12" r="3"/><circle cx="36" cy="12" r="3"/><circle cx="4" cy="20" r="3"/><circle cx="20" cy="20" r="3"/><circle cx="36" cy="20" r="3"/><circle cx="4" cy="28" r="3"/><circle cx="36" cy="28" r="3"/><circle cx="4" cy="36" r="3"/><circle cx="36" cy="36" r="3"/><circle cx="4" cy="44" r="3"/><circle cx="36" cy="44" r="3"/><circle cx="4" cy="52" r="3"/><circle cx="36" cy="52" r="3"/></g><g fill="#2F6B4F"><circle cx="60" cy="4" r="3"/><circle cx="68" cy="4" r="3"/><circle cx="76" cy="4" r="3"/><circle cx="60" cy="12" r="3"/><circle cx="84" cy="12" r="3"/><circle cx="60" cy="20" r="3"/><circle cx="84" cy="20" r="3"/><circle cx="60" cy="28" r="3"/><circle cx="68" cy="28" r="3"/><circle cx="76" cy="28" r="3"/><circle cx="60" cy="36" r="3"/><circle cx="60" cy="44" r="3"/><circle cx="60" cy="52" r="3"/></g></svg></span>Michaela Pichler · Portfolio · <a href="https://maikypi.github.io/michaelapichler.github.io/">Website ↗</a></span>
+    <span class="pf__nr">07</span>
+    <span><a href="#inhalt">Inhalt</a> · <a href="#kontakt">Kontakt</a></span>
+  </footer></section>
+<section class="pg pg--cream">
+    <p class="eb"><span class="eb__nr">04</span>Fridgy · Prototyp &amp; Pitch</p><h2 class="h2">Vom Storyboard zum Prototyp</h2>
+    <div class="cols cols--fr2">
+      <div><p class="phl">Low-Fidelity</p><div class="phones"><span class="phone phone--lofi"><img class="" src="assets/img/projekte/fridgy-lofi-home.jpg" alt="Low-Fidelity: Startseite mit Rezeptvorschlägen, Kühlschrank scannen und Zutaten manuell hinzufügen"></span><span class="phone phone--lofi"><img class="" src="assets/img/projekte/fridgy-lofi-scanner.jpg" alt="Low-Fidelity: Scanner mit Umschalter Kühlschrank oder Kassabon und Kamera-Sucher"></span><span class="phone phone--lofi"><img class="" src="assets/img/projekte/fridgy-lofi-vorrat.jpg" alt="Low-Fidelity: Mein Vorrat mit Lebensmitteln und wie lange sie noch halten"></span><span class="phone phone--lofi"><img class="" src="assets/img/projekte/fridgy-lofi-rezept.jpg" alt="Low-Fidelity: Rezept Pasta mit Tomaten, fehlendes Basilikum kann auf die Einkaufsliste"></span><span class="phone phone--lofi"><img class="" src="assets/img/projekte/fridgy-lofi-planer.jpg" alt="Low-Fidelity: Wochenplaner mit einem Gericht pro Tag"></span></div>
+        <p class="phl">High-Fidelity</p><div class="phones"><span class="phone"><img class="" src="assets/img/projekte/fridgy-neu-home.jpg" alt="Startseite: „Hallo, Sofia! Was kochen wir heute?“ mit 12 passenden Rezepten, Kühlschrank scannen und bald ablaufenden Lebensmitteln"></span><span class="phone"><img class="" src="assets/img/projekte/fridgy-neu-scanner.jpg" alt="Scanner: Die Kamera erkennt Salat, Tomaten und Käse im Kühlschrank"></span><span class="phone"><img class="" src="assets/img/projekte/fridgy-neu-vorrat.jpg" alt="Mein Vorrat: Lebensmittel mit Balken, wie lange sie noch halten – Tomaten heute verbrauchen"></span><span class="phone"><img class="" src="assets/img/projekte/fridgy-neu-rezept.jpg" alt="Rezept Pasta mit Tomaten: Zutaten mit Häkchen, fehlendes Basilikum kann auf die Einkaufsliste"></span><span class="phone"><img class="" src="assets/img/projekte/fridgy-neu-planer.jpg" alt="Wochenplaner mit einem Gericht pro Tag und dem Button „Einkaufsliste erstellen“"></span></div>
+        <p class="cap">Erst in Graustufen Aufbau und Abläufe klären, dann gestalten: den High-Fidelity-Prototyp habe ich gemeinsam mit einer Kollegin umgesetzt und danach allein überarbeitet (einheitlicher Status, gleiche Buttons, 44-pt-Tippflächen).</p></div>
+      <div class="col-img"><figure class="fg fg--frame"><img src="assets/img/projekte/fridgy-pitch.jpg" alt=""><figcaption>Aus dem Pitch: drei Lösungen für drei Personas</figcaption></figure><section class="tb"><h3>Mein Teil</h3><p>Wir haben die Aufgaben im Team aufgeteilt, damit jede und jeder einen Teil übernimmt. Meiner war:</p><ul><li>Das Storyboard „Ein Abend mit Fridgy“ erstellt: Es erzählt in sechs Bildern, wie Sofia abends vor dem Kühlschrank steht und mit Fridgy doch noch etwas Gutes kocht</li><li>Gemeinsam mit einer Kollegin den High-Fidelity-Prototyp in Figma gestaltet</li><li>Die Usability-Tests durchgeführt</li></ul></section></div>
+    </div>
+  <footer class="pf">
+    <span class="pf__brand"><span class="pf__logo"><svg class="brand__logo" viewBox="0 0 88 56" aria-hidden="true" focusable="false"><g fill="#16382A"><circle cx="4" cy="4" r="3"/><circle cx="36" cy="4" r="3"/><circle cx="4" cy="12" r="3"/><circle cx="12" cy="12" r="3"/><circle cx="28" cy="12" r="3"/><circle cx="36" cy="12" r="3"/><circle cx="4" cy="20" r="3"/><circle cx="20" cy="20" r="3"/><circle cx="36" cy="20" r="3"/><circle cx="4" cy="28" r="3"/><circle cx="36" cy="28" r="3"/><circle cx="4" cy="36" r="3"/><circle cx="36" cy="36" r="3"/><circle cx="4" cy="44" r="3"/><circle cx="36" cy="44" r="3"/><circle cx="4" cy="52" r="3"/><circle cx="36" cy="52" r="3"/></g><g fill="#2F6B4F"><circle cx="60" cy="4" r="3"/><circle cx="68" cy="4" r="3"/><circle cx="76" cy="4" r="3"/><circle cx="60" cy="12" r="3"/><circle cx="84" cy="12" r="3"/><circle cx="60" cy="20" r="3"/><circle cx="84" cy="20" r="3"/><circle cx="60" cy="28" r="3"/><circle cx="68" cy="28" r="3"/><circle cx="76" cy="28" r="3"/><circle cx="60" cy="36" r="3"/><circle cx="60" cy="44" r="3"/><circle cx="60" cy="52" r="3"/></g></svg></span>Michaela Pichler · Portfolio · <a href="https://maikypi.github.io/michaelapichler.github.io/">Website ↗</a></span>
+    <span class="pf__nr">08</span>
+    <span><a href="#inhalt">Inhalt</a> · <a href="#kontakt">Kontakt</a></span>
+  </footer></section>
+<section class="pg pg--cream" id="mystic-care">
+    <div class="cols cols--wide-r">
+      <div><p class="eb"><span class="eb__nr">05</span>Gruppenprojekt · App-Konzept</p><h2 class="h2 h2--logo"><span>Mystic Care</span><img class="h2__logo" src="assets/img/projekte/mc-symbol.png" alt=""></h2><p class="lead">„Selfcare made magical.“ Eine gamifizierte Selfcare-App, in der die magische Begleiterin Veluna auf deine Routinen reagiert und dich motiviert, ohne Druck zu machen.</p><dl class="facts"><div><dt>Team</dt><dd>Gruppenprojekt zu dritt, gemeinsam erarbeitet</dd></div><div><dt>Tools</dt><dd>Figma</dd></div><div><dt>Umfang</dt><dd>Research bis App-Store-Auftritt</dd></div></dl><section class="tb"><h3>Problem</h3><p>Viele Menschen haben Schwierigkeiten, gesunde Routinen langfristig beizubehalten. Klassische Erinnerungen fühlen sich schnell nach Pflicht an.</p></section><section class="tb"><h3>Lösung</h3><p>Statt einer Benachrichtigung begleitet dich Veluna. Trinkst du Wasser, schläfst genug oder nimmst deine Medikamente, entwickelt sie sich weiter und freut sich mit dir. Ihre Welt leuchtet bei regelmäßiger Nutzung und verblasst, wenn du länger nicht da bist.</p></section></div>
+      <div class="col-img"><figure class="fg fg--frame"><img src="assets/img/projekte/mc-cover.jpg" alt=""></figure><figure class="fg fg--frame fg--small"><img src="assets/img/projekte/mc-logo.jpg" alt=""><figcaption>Logo-Entwicklung</figcaption></figure></div>
+    </div>
+  <footer class="pf">
+    <span class="pf__brand"><span class="pf__logo"><svg class="brand__logo" viewBox="0 0 88 56" aria-hidden="true" focusable="false"><g fill="#16382A"><circle cx="4" cy="4" r="3"/><circle cx="36" cy="4" r="3"/><circle cx="4" cy="12" r="3"/><circle cx="12" cy="12" r="3"/><circle cx="28" cy="12" r="3"/><circle cx="36" cy="12" r="3"/><circle cx="4" cy="20" r="3"/><circle cx="20" cy="20" r="3"/><circle cx="36" cy="20" r="3"/><circle cx="4" cy="28" r="3"/><circle cx="36" cy="28" r="3"/><circle cx="4" cy="36" r="3"/><circle cx="36" cy="36" r="3"/><circle cx="4" cy="44" r="3"/><circle cx="36" cy="44" r="3"/><circle cx="4" cy="52" r="3"/><circle cx="36" cy="52" r="3"/></g><g fill="#2F6B4F"><circle cx="60" cy="4" r="3"/><circle cx="68" cy="4" r="3"/><circle cx="76" cy="4" r="3"/><circle cx="60" cy="12" r="3"/><circle cx="84" cy="12" r="3"/><circle cx="60" cy="20" r="3"/><circle cx="84" cy="20" r="3"/><circle cx="60" cy="28" r="3"/><circle cx="68" cy="28" r="3"/><circle cx="76" cy="28" r="3"/><circle cx="60" cy="36" r="3"/><circle cx="60" cy="44" r="3"/><circle cx="60" cy="52" r="3"/></g></svg></span>Michaela Pichler · Portfolio · <a href="https://maikypi.github.io/michaelapichler.github.io/">Website ↗</a></span>
+    <span class="pf__nr">09</span>
+    <span><a href="#inhalt">Inhalt</a> · <a href="#kontakt">Kontakt</a></span>
+  </footer></section>
+<section class="pg pg--cream">
+    <p class="eb"><span class="eb__nr">05</span>Mystic Care · Screens &amp; Velunas Welt</p><h2 class="h2">Screens &amp; Velunas Welt</h2>
+    <div class="strip"><img class="store" src="assets/img/projekte/mc-store-01.jpg" alt="App-Store-Screen 1: Deine magische Begleitung: Inspiration, Motivation, Achtsamkeit"><img class="store" src="assets/img/projekte/mc-store-08.jpg" alt="App-Store-Screen 2: Jeder kleine Schritt zählt. Dein Tag. Deine Magie."><img class="store" src="assets/img/projekte/mc-store-09.jpg" alt="App-Store-Screen 3: Arbeite mit Veluna an deinen Aufgaben"><img class="store" src="assets/img/projekte/mc-store-03.jpg" alt="App-Store-Screen 4: Besuche den Magic Shop"><img class="store" src="assets/img/projekte/mc-store-02.jpg" alt="App-Store-Screen 5: Erschaffe deine magische Welt"><img class="store" src="assets/img/projekte/mc-store-04.jpg" alt="App-Store-Screen 6: Deine Fürsorge macht den Unterschied"><img class="store" src="assets/img/projekte/mc-store-06.jpg" alt="App-Store-Screen 7: Dekoriere die magische Welt"></div>
+    <p class="cap">Von mir gestaltet: App-Store-Screens auf Deutsch, aufgebaut nach Hook, How-To und Vertrauen.</p>
+    <div class="cols cols--mc2">
+      <div class="phones phones--sm"><span class="phone"><img class="" src="assets/img/projekte/mc-world-01.jpg" alt="Veluna im leuchtenden Zauberwald: „Welcome back, bestie. Every new step counts!“"></span><span class="phone"><img class="" src="assets/img/projekte/mc-world-02.jpg" alt="Veluna steht im Wald, ohne Sprechblase"></span><span class="phone"><img class="" src="assets/img/projekte/mc-world-03.jpg" alt="Veluna freut sich: „I’m so happy. You’re doing amazing!“"></span><span class="phone"><img class="" src="assets/img/projekte/mc-world-05.jpg" alt="Veluna wirkt erschöpft: „I’m feeling a bit overwhelmed right now. I am thirsty, bestie“"></span></div>
+      <div><section class="tb"><h3>Velunas magische Welt</h3><p>Veluna lebt in einem leuchtenden Zauberwald voller Lichtstrahlen, Kristalle und bunter Pflanzen. Hier begrüßt sie dich, freut sich über deine Fortschritte und sagt dir auch, wenn sie Durst hat oder sich überfordert fühlt. Mit den Magic Crystals, die du für deine Routinen bekommst, kaufst du im Magic Shop Dekorationen für den Wald und Accessoires für Veluna.</p><p>Geplant ist, dass sich die Welt an deinen Fortschritt anpasst: Sie leuchtet bei regelmäßiger Nutzung und verblasst, wenn du länger nicht da bist.</p></section><section class="tb"><h3>Ergebnis</h3><ul><li>High-Fidelity-Prototyp in Figma mit Login, Homescreen in sechs Stimmungen, Magic Shop und Erinnerungen</li><li>Logo, App-Icons, Farb- und Schriftsystem (Playfair Display und Poppins)</li><li>App-Store- und Google-Play-Screens auf Deutsch und Englisch, Poster und Social-Media-Kampagne</li></ul></section></div>
+    </div>
+  <footer class="pf">
+    <span class="pf__brand"><span class="pf__logo"><svg class="brand__logo" viewBox="0 0 88 56" aria-hidden="true" focusable="false"><g fill="#16382A"><circle cx="4" cy="4" r="3"/><circle cx="36" cy="4" r="3"/><circle cx="4" cy="12" r="3"/><circle cx="12" cy="12" r="3"/><circle cx="28" cy="12" r="3"/><circle cx="36" cy="12" r="3"/><circle cx="4" cy="20" r="3"/><circle cx="20" cy="20" r="3"/><circle cx="36" cy="20" r="3"/><circle cx="4" cy="28" r="3"/><circle cx="36" cy="28" r="3"/><circle cx="4" cy="36" r="3"/><circle cx="36" cy="36" r="3"/><circle cx="4" cy="44" r="3"/><circle cx="36" cy="44" r="3"/><circle cx="4" cy="52" r="3"/><circle cx="36" cy="52" r="3"/></g><g fill="#2F6B4F"><circle cx="60" cy="4" r="3"/><circle cx="68" cy="4" r="3"/><circle cx="76" cy="4" r="3"/><circle cx="60" cy="12" r="3"/><circle cx="84" cy="12" r="3"/><circle cx="60" cy="20" r="3"/><circle cx="84" cy="20" r="3"/><circle cx="60" cy="28" r="3"/><circle cx="68" cy="28" r="3"/><circle cx="76" cy="28" r="3"/><circle cx="60" cy="36" r="3"/><circle cx="60" cy="44" r="3"/><circle cx="60" cy="52" r="3"/></g></svg></span>Michaela Pichler · Portfolio · <a href="https://maikypi.github.io/michaelapichler.github.io/">Website ↗</a></span>
+    <span class="pf__nr">10</span>
+    <span><a href="#inhalt">Inhalt</a> · <a href="#kontakt">Kontakt</a></span>
+  </footer></section>
+<section class="pg pg--cream" id="mystic-care-hig">
+    <p class="eb"><span class="eb__nr">05</span>Mystic Care · Überarbeitung</p><h2 class="h2">Überarbeitet nach Apple HIG</h2>
+    <div class="cols cols--hig">
+      <div><section class="tb"><p>Nach dem Projekt habe ich die wichtigsten Screens allein überarbeitet – nach den Human Interface Guidelines von Apple. Die Farben von Mystic Care sind geblieben. Neu sind native iOS-Bausteine: eine Tab-Leiste mit Beschriftung, „Neue Aufgabe“ als Sheet mit „Abbrechen“ und „Sichern“ oben, gruppierte Listen, ein echter Schalter, Tippflächen ab 44 pt und durchgehend deutsche Texte.</p></section>
+        <section class="tb"><h3>Vorher · Team-Prototyp</h3><div class="phones phones--sm"><span class="phone"><img class="" src="assets/img/projekte/mc-world-01.jpg" alt="Veluna im leuchtenden Zauberwald: „Welcome back, bestie. Every new step counts!“"></span><span class="phone"><img class="" src="assets/img/projekte/mc-world-02.jpg" alt="Veluna steht im Wald, ohne Sprechblase"></span></div></section></div>
+      <div><div class="phones"><span class="phone"><img class="" src="assets/img/projekte/mc-hig-main.jpg" alt="Heute: Velunas Status, Serie über sieben Tage und Werte-Karten"></span><span class="phone"><img class="" src="assets/img/projekte/mc-hig-aufgabe.jpg" alt="Neue Aufgabe als iOS-Sheet mit gruppierten Listen und Schalter"></span><span class="phone"><img class="" src="assets/img/projekte/mc-hig-welt.jpg" alt="Velunas Welt mit Level-Anzeige und den Buttons Füttern und Dekorieren"></span><span class="phone"><img class="" src="assets/img/projekte/mc-hig-profil.jpg" alt="Profil als iOS-Liste mit farbigen Symbolen"></span></div>
+        <p class="cap">Nachher, von mir überarbeitet: Heute · Neue Aufgabe · Velunas Welt · Profil</p></div>
+    </div>
+  <footer class="pf">
+    <span class="pf__brand"><span class="pf__logo"><svg class="brand__logo" viewBox="0 0 88 56" aria-hidden="true" focusable="false"><g fill="#16382A"><circle cx="4" cy="4" r="3"/><circle cx="36" cy="4" r="3"/><circle cx="4" cy="12" r="3"/><circle cx="12" cy="12" r="3"/><circle cx="28" cy="12" r="3"/><circle cx="36" cy="12" r="3"/><circle cx="4" cy="20" r="3"/><circle cx="20" cy="20" r="3"/><circle cx="36" cy="20" r="3"/><circle cx="4" cy="28" r="3"/><circle cx="36" cy="28" r="3"/><circle cx="4" cy="36" r="3"/><circle cx="36" cy="36" r="3"/><circle cx="4" cy="44" r="3"/><circle cx="36" cy="44" r="3"/><circle cx="4" cy="52" r="3"/><circle cx="36" cy="52" r="3"/></g><g fill="#2F6B4F"><circle cx="60" cy="4" r="3"/><circle cx="68" cy="4" r="3"/><circle cx="76" cy="4" r="3"/><circle cx="60" cy="12" r="3"/><circle cx="84" cy="12" r="3"/><circle cx="60" cy="20" r="3"/><circle cx="84" cy="20" r="3"/><circle cx="60" cy="28" r="3"/><circle cx="68" cy="28" r="3"/><circle cx="76" cy="28" r="3"/><circle cx="60" cy="36" r="3"/><circle cx="60" cy="44" r="3"/><circle cx="60" cy="52" r="3"/></g></svg></span>Michaela Pichler · Portfolio · <a href="https://maikypi.github.io/michaelapichler.github.io/">Website ↗</a></span>
+    <span class="pf__nr">11</span>
+    <span><a href="#inhalt">Inhalt</a> · <a href="#kontakt">Kontakt</a></span>
+  </footer></section>
+<section class="pg pg--cream" id="pink-hagenberg">
+    <div class="cols cols--wide-r">
+      <div><p class="eb"><span class="eb__nr">06</span>Gruppenprojekt zu sechst · Branding &amp; Businessplan</p><h2 class="h2">Pink Hagenberg</h2>
+        <p class="lead">Pink Hagenberg ist ein Businessplan aus dem Kurs Agiles Leadership. Wir sind sechs Studentinnen und wollen Frauen in der Technik am Campus sichtbar machen: mit Merch, Events und einer Community. Das Geld dafür soll aus Webdesign-Aufträgen für Vereine und kleine Firmen kommen. Im Team war ich für das Design zuständig: für die Marke, das Merch und die Gestaltung des Businessplans.</p><dl class="facts"><div><dt>Team</dt><dd>Sechs Studentinnen, agil mit Scrum</dd></div><div><dt>Mein Teil</dt><dd>Logo, Marke, Merch-Designs und Gestaltung des Businessplans</dd></div><div><dt>Kurs</dt><dd>Agiles Leadership, FH OÖ Hagenberg</dd></div><div><dt>Stand</dt><dd>Businessplan im Wintersemester 2026/27</dd></div></dl><section class="tb"><h3>Was mir wichtig war</h3><ul><li>Eine Marke, die man sofort erkennt: &lt;pink/&gt; als kleines Zeichen auf jedem Teil</li><li>Code-Sprache als Gestaltungsmittel, damit sich Leute aus der Technik angesprochen fühlen</li><li>Sticker als günstiger Einstieg, damit wirklich alle mitmachen können</li><li>Ein eigener Sticker &lt;ally/&gt; für alle, die uns unterstützen wollen</li></ul></section>
+        <p class="cap">Inhalte, Zahlen und Marketing hat das ganze Team erarbeitet, die Gestaltung war mein Teil.</p></div>
+      <div class="col-img"><figure class="fg fg--frame"><img src="assets/img/projekte/pink-hoodie.jpg" alt=""><figcaption>Entwurf für den Hoodie: Code als Botschaft, Pink als Haltung</figcaption></figure><figure class="fg fg--frame"><img src="assets/img/projekte/pink-merch.jpg" alt=""><figcaption>Das Merch im Überblick</figcaption></figure></div>
+    </div>
+  <footer class="pf">
+    <span class="pf__brand"><span class="pf__logo"><svg class="brand__logo" viewBox="0 0 88 56" aria-hidden="true" focusable="false"><g fill="#16382A"><circle cx="4" cy="4" r="3"/><circle cx="36" cy="4" r="3"/><circle cx="4" cy="12" r="3"/><circle cx="12" cy="12" r="3"/><circle cx="28" cy="12" r="3"/><circle cx="36" cy="12" r="3"/><circle cx="4" cy="20" r="3"/><circle cx="20" cy="20" r="3"/><circle cx="36" cy="20" r="3"/><circle cx="4" cy="28" r="3"/><circle cx="36" cy="28" r="3"/><circle cx="4" cy="36" r="3"/><circle cx="36" cy="36" r="3"/><circle cx="4" cy="44" r="3"/><circle cx="36" cy="44" r="3"/><circle cx="4" cy="52" r="3"/><circle cx="36" cy="52" r="3"/></g><g fill="#2F6B4F"><circle cx="60" cy="4" r="3"/><circle cx="68" cy="4" r="3"/><circle cx="76" cy="4" r="3"/><circle cx="60" cy="12" r="3"/><circle cx="84" cy="12" r="3"/><circle cx="60" cy="20" r="3"/><circle cx="84" cy="20" r="3"/><circle cx="60" cy="28" r="3"/><circle cx="68" cy="28" r="3"/><circle cx="76" cy="28" r="3"/><circle cx="60" cy="36" r="3"/><circle cx="60" cy="44" r="3"/><circle cx="60" cy="52" r="3"/></g></svg></span>Michaela Pichler · Portfolio · <a href="https://maikypi.github.io/michaelapichler.github.io/">Website ↗</a></span>
+    <span class="pf__nr">12</span>
+    <span><a href="#inhalt">Inhalt</a> · <a href="#kontakt">Kontakt</a></span>
+  </footer></section>
+<section class="pg pg--cream">
+    <p class="eb"><span class="eb__nr">06</span>Pink Hagenberg · Gestaltung des Businessplans</p><h2 class="h2">Ein Businessplan, den man gern liest</h2>
+    <p class="lead lead--wide">Den Businessplan habe ich gestaltet: klare Kapitel, viel Weißraum, Kennzahlen in großen Kacheln und Grafiken statt langer Absätze. So versteht man das Geschäftsmodell auf einen Blick, auch ohne alles zu lesen.</p>
+    <div class="bp"><figure class="fg fg--frame"><img src="assets/img/projekte/pink-bp-blick.jpg" alt=""><figcaption>Auf einen Blick: Ziel, zwei Standbeine und Kennzahlen</figcaption></figure><figure class="fg fg--frame"><img src="assets/img/projekte/pink-bp-modell.jpg" alt=""><figcaption>Wie sich das Projekt trägt: Geldfluss als Grafik</figcaption></figure><figure class="fg fg--frame"><img src="assets/img/projekte/pink-bp-merch.jpg" alt=""><figcaption>Unser Merch mit Preisen und Stand der Dinge</figcaption></figure></div>
+  <footer class="pf">
+    <span class="pf__brand"><span class="pf__logo"><svg class="brand__logo" viewBox="0 0 88 56" aria-hidden="true" focusable="false"><g fill="#16382A"><circle cx="4" cy="4" r="3"/><circle cx="36" cy="4" r="3"/><circle cx="4" cy="12" r="3"/><circle cx="12" cy="12" r="3"/><circle cx="28" cy="12" r="3"/><circle cx="36" cy="12" r="3"/><circle cx="4" cy="20" r="3"/><circle cx="20" cy="20" r="3"/><circle cx="36" cy="20" r="3"/><circle cx="4" cy="28" r="3"/><circle cx="36" cy="28" r="3"/><circle cx="4" cy="36" r="3"/><circle cx="36" cy="36" r="3"/><circle cx="4" cy="44" r="3"/><circle cx="36" cy="44" r="3"/><circle cx="4" cy="52" r="3"/><circle cx="36" cy="52" r="3"/></g><g fill="#2F6B4F"><circle cx="60" cy="4" r="3"/><circle cx="68" cy="4" r="3"/><circle cx="76" cy="4" r="3"/><circle cx="60" cy="12" r="3"/><circle cx="84" cy="12" r="3"/><circle cx="60" cy="20" r="3"/><circle cx="84" cy="20" r="3"/><circle cx="60" cy="28" r="3"/><circle cx="68" cy="28" r="3"/><circle cx="76" cy="28" r="3"/><circle cx="60" cy="36" r="3"/><circle cx="60" cy="44" r="3"/><circle cx="60" cy="52" r="3"/></g></svg></span>Michaela Pichler · Portfolio · <a href="https://maikypi.github.io/michaelapichler.github.io/">Website ↗</a></span>
+    <span class="pf__nr">13</span>
+    <span><a href="#inhalt">Inhalt</a> · <a href="#kontakt">Kontakt</a></span>
+  </footer></section>
+<section class="pg pg--cream" id="website">
+  <div class="cols cols--web">
+    <div><p class="eb"><span class="eb__nr">07</span>Einzelarbeit · Konzept, Design und Umsetzung</p><h2 class="h2">Meine Portfolio-Website</h2>
+      <p class="lead">Meine Website habe ich von der ersten Skizze bis zum fertigen Code selbst gemacht. Sie soll zeigen, wer ich bin, und sich dabei ruhig und klar anfühlen.</p>
+      <dl class="facts"><div><dt>Team</dt><dd>Einzelarbeit</dd></div><div><dt>Umfang</dt><dd>Konzept, Design und Umsetzung</dd></div><div><dt>Technik</dt><dd>HTML, CSS, JavaScript (MVC), ohne Framework</dd></div><div><dt>Für</dt><dd>Handy, Tablet und Desktop</dd></div></dl>
+      <section class="tb"><h3>Meine Entscheidungen</h3><ul>
+        <li>Feste Regel: drei Farben und zwei Schriften, damit alles wie aus einem Guss wirkt</li>
+        <li>Hell und dunkel wechseln sich ab, so erkennt man jeden Bereich sofort</li>
+        <li>Eine Leiste unten läuft mit, damit man sich nie verliert</li>
+        <li>Die Lotusblüte als Symbol zieht sich von der Titelseite bis zur Blumenwiese am Ende</li>
+      </ul></section>
+      <div class="webqr"><img src="assets/img/projekte/web-qr.png" alt="QR-Code zur Website"><p>Zur Website:<br><a href="https://maikypi.github.io/michaelapichler.github.io/">maikypi.github.io/<br>michaelapichler.github.io ↗</a></p></div>
+    </div>
+    <div class="web">
+      <a class="laptop web__desk" href="https://maikypi.github.io/michaelapichler.github.io/"><img class="" src="assets/img/projekte/web-desk.jpg" alt="Titelseite der Website mit Lotus und Schriftzug Portfolio"></a>
+      <div class="phones web__phones"><span class="phone"><img class="" src="assets/img/projekte/web-about.jpg" alt=""></span><span class="phone"><img class="" src="assets/img/projekte/web-skills.jpg" alt=""></span><span class="phone"><img class="" src="assets/img/projekte/web-projekte.jpg" alt=""></span><span class="phone"><img class="" src="assets/img/projekte/web-kontakt.jpg" alt=""></span></div>
+      <p class="cap">Titelseite am Desktop · am Handy: Über mich, Skills, Projekte und Kontakt</p>
+    </div>
+  </div>
+  <footer class="pf">
+    <span class="pf__brand"><span class="pf__logo"><svg class="brand__logo" viewBox="0 0 88 56" aria-hidden="true" focusable="false"><g fill="#16382A"><circle cx="4" cy="4" r="3"/><circle cx="36" cy="4" r="3"/><circle cx="4" cy="12" r="3"/><circle cx="12" cy="12" r="3"/><circle cx="28" cy="12" r="3"/><circle cx="36" cy="12" r="3"/><circle cx="4" cy="20" r="3"/><circle cx="20" cy="20" r="3"/><circle cx="36" cy="20" r="3"/><circle cx="4" cy="28" r="3"/><circle cx="36" cy="28" r="3"/><circle cx="4" cy="36" r="3"/><circle cx="36" cy="36" r="3"/><circle cx="4" cy="44" r="3"/><circle cx="36" cy="44" r="3"/><circle cx="4" cy="52" r="3"/><circle cx="36" cy="52" r="3"/></g><g fill="#2F6B4F"><circle cx="60" cy="4" r="3"/><circle cx="68" cy="4" r="3"/><circle cx="76" cy="4" r="3"/><circle cx="60" cy="12" r="3"/><circle cx="84" cy="12" r="3"/><circle cx="60" cy="20" r="3"/><circle cx="84" cy="20" r="3"/><circle cx="60" cy="28" r="3"/><circle cx="68" cy="28" r="3"/><circle cx="76" cy="28" r="3"/><circle cx="60" cy="36" r="3"/><circle cx="60" cy="44" r="3"/><circle cx="60" cy="52" r="3"/></g></svg></span>Michaela Pichler · Portfolio · <a href="https://maikypi.github.io/michaelapichler.github.io/">Website ↗</a></span>
+    <span class="pf__nr">14</span>
+    <span><a href="#inhalt">Inhalt</a> · <a href="#kontakt">Kontakt</a></span>
+  </footer></section>
+<section class="pg pg--cream" id="taskzilla">
+    <div class="cols cols--wide-r">
+      <div><p class="eb"><span class="eb__nr">08</span>Gruppen- &amp; Einzelarbeit · Visual Design</p><h2 class="h2 h2--logo"><span>TaskZilla</span><img class="h2__logo" src="assets/img/projekte/tz-icon.png" alt=""></h2><p class="lead">„Planen. Zusammenarbeiten. Erledigen.“ Eine Projektmanagement-App, die Aufgaben, Kalender und Team-Chat an einem Ort bündelt, damit Teams nicht zwischen fünf Tools wechseln müssen.</p><dl class="facts"><div><dt>Rolle</dt><dd>Research, Personas &amp; Wireframes im Team · High-Fidelity-Design allein</dd></div><div><dt>Tools</dt><dd>Figma, Figma Make</dd></div></dl><section class="tb"><h3>Vom Test zur Lösung</h3><p>Aus dem Usability-Test im Team habe ich vier Probleme abgeleitet und im High-Fidelity-Design gelöst.</p></section>
+        <div class="twocol"><section class="tb"><h3>Problem im Test</h3><ul><li>Unklare Icons (8 von 9 Personen)</li><li>Fehlende Home-Navigation (7 von 9)</li><li>Chat nicht eindeutig auffindbar (6 von 9)</li><li>Unklare Projektvisualisierung (6 von 9)</li></ul></section><section class="tb"><h3>Meine Lösung</h3><ul><li>Icons überarbeitet</li><li>Home-Button eingebaut</li><li>Chat klar benannt und sichtbarer platziert</li><li>Fortschritt farblich vereinheitlicht und eine eigene Übersicht ergänzt</li></ul></section></div></div>
+      <div class="col-img"><figure class="fg fg--frame"><img src="assets/img/projekte/tz-casestudy.jpg" alt=""><figcaption>Case Study: TaskZilla</figcaption></figure><figure class="fg fg--frame"><img src="assets/img/projekte/tz-vorher-nachher.jpg" alt=""><figcaption>Login vorher und nachher – nach dem Usability-Test</figcaption></figure></div>
+    </div>
+  <footer class="pf">
+    <span class="pf__brand"><span class="pf__logo"><svg class="brand__logo" viewBox="0 0 88 56" aria-hidden="true" focusable="false"><g fill="#16382A"><circle cx="4" cy="4" r="3"/><circle cx="36" cy="4" r="3"/><circle cx="4" cy="12" r="3"/><circle cx="12" cy="12" r="3"/><circle cx="28" cy="12" r="3"/><circle cx="36" cy="12" r="3"/><circle cx="4" cy="20" r="3"/><circle cx="20" cy="20" r="3"/><circle cx="36" cy="20" r="3"/><circle cx="4" cy="28" r="3"/><circle cx="36" cy="28" r="3"/><circle cx="4" cy="36" r="3"/><circle cx="36" cy="36" r="3"/><circle cx="4" cy="44" r="3"/><circle cx="36" cy="44" r="3"/><circle cx="4" cy="52" r="3"/><circle cx="36" cy="52" r="3"/></g><g fill="#2F6B4F"><circle cx="60" cy="4" r="3"/><circle cx="68" cy="4" r="3"/><circle cx="76" cy="4" r="3"/><circle cx="60" cy="12" r="3"/><circle cx="84" cy="12" r="3"/><circle cx="60" cy="20" r="3"/><circle cx="84" cy="20" r="3"/><circle cx="60" cy="28" r="3"/><circle cx="68" cy="28" r="3"/><circle cx="76" cy="28" r="3"/><circle cx="60" cy="36" r="3"/><circle cx="60" cy="44" r="3"/><circle cx="60" cy="52" r="3"/></g></svg></span>Michaela Pichler · Portfolio · <a href="https://maikypi.github.io/michaelapichler.github.io/">Website ↗</a></span>
+    <span class="pf__nr">15</span>
+    <span><a href="#inhalt">Inhalt</a> · <a href="#kontakt">Kontakt</a></span>
+  </footer></section>
+<section class="pg pg--cream" id="taskzilla-neu">
+    <p class="eb"><span class="eb__nr">08</span>TaskZilla · Überarbeitung</p><h2 class="h2">Vorher und nachher</h2>
+    <p class="lead lead--wide">Nach dem Kurs habe ich drei Screens neu aufgebaut: klare Schrift-Hierarchie (Exo und DM Sans), ein festes Abstandsraster, gleiche Karten, nur ein aktiver Menüpunkt und echte Beispielinhalte statt „Project 1“. Farben, Logo und Dino sind geblieben.</p>
+    <div class="tzvn2">
+      <div class="tzvn2__before"><figure class="fg fg--frame"><img src="assets/img/projekte/tz-screens.jpg" alt=""><figcaption>Vorher: aus dem Kurs</figcaption></figure></div>
+      <div class="tzvn2__after"><figure class="fg fg--frame"><img src="assets/img/projekte/tz-neu-dashboard.jpg" alt=""><figcaption>Nachher: Dashboard</figcaption></figure><figure class="fg fg--frame"><img src="assets/img/projekte/tz-neu-tasks.jpg" alt=""><figcaption>Nachher: Tasks</figcaption></figure><figure class="fg fg--frame"><img src="assets/img/projekte/tz-neu-overview.jpg" alt=""><figcaption>Nachher: Projekt-Übersicht</figcaption></figure></div>
+    </div>
+  <footer class="pf">
+    <span class="pf__brand"><span class="pf__logo"><svg class="brand__logo" viewBox="0 0 88 56" aria-hidden="true" focusable="false"><g fill="#16382A"><circle cx="4" cy="4" r="3"/><circle cx="36" cy="4" r="3"/><circle cx="4" cy="12" r="3"/><circle cx="12" cy="12" r="3"/><circle cx="28" cy="12" r="3"/><circle cx="36" cy="12" r="3"/><circle cx="4" cy="20" r="3"/><circle cx="20" cy="20" r="3"/><circle cx="36" cy="20" r="3"/><circle cx="4" cy="28" r="3"/><circle cx="36" cy="28" r="3"/><circle cx="4" cy="36" r="3"/><circle cx="36" cy="36" r="3"/><circle cx="4" cy="44" r="3"/><circle cx="36" cy="44" r="3"/><circle cx="4" cy="52" r="3"/><circle cx="36" cy="52" r="3"/></g><g fill="#2F6B4F"><circle cx="60" cy="4" r="3"/><circle cx="68" cy="4" r="3"/><circle cx="76" cy="4" r="3"/><circle cx="60" cy="12" r="3"/><circle cx="84" cy="12" r="3"/><circle cx="60" cy="20" r="3"/><circle cx="84" cy="20" r="3"/><circle cx="60" cy="28" r="3"/><circle cx="68" cy="28" r="3"/><circle cx="76" cy="28" r="3"/><circle cx="60" cy="36" r="3"/><circle cx="60" cy="44" r="3"/><circle cx="60" cy="52" r="3"/></g></svg></span>Michaela Pichler · Portfolio · <a href="https://maikypi.github.io/michaelapichler.github.io/">Website ↗</a></span>
+    <span class="pf__nr">16</span>
+    <span><a href="#inhalt">Inhalt</a> · <a href="#kontakt">Kontakt</a></span>
+  </footer></section>
+<section class="pg pg--cream" id="io-bot">
+    <div class="cols cols--io">
+      <div><p class="eb"><span class="eb__nr">09</span>Elective · Gruppenprojekt</p><h2 class="h2 h2--logo"><span>IO-Bot</span></h2><p class="lead">Ein KI-Agent in Microsoft Copilot Studio, der Studierenden vor dem Auslandssemester rund um die Uhr Fragen beantwortet – auch wenn das International Office nicht besetzt ist.</p><dl class="facts"><div><dt>Meine Rolle</dt><dd>Co-Teamleitung · Use Case „Finanzierung und Stipendien“</dd></div><div><dt>Team</dt><dd>Gruppenprojekt im Elective (freiwillig gewähltes Wahlfach)</dd></div><div><dt>Methoden</dt><dd>Use-Case-Analyse, Dialog-Design</dd></div><div><dt>Tool</dt><dd>Microsoft Copilot Studio</dd></div></dl><section class="tb"><h3>Mein Teil</h3><ul><li>Gemeinsam mit einer Kollegin die Teamleitung übernommen: Aufgaben und Use Cases verteilt, auf die Einhaltung der Termine geachtet und den Abschlussbericht vorbereitet</li><li>Use Case „Finanzierung und Stipendien“ übernommen (von vier Use Cases im Team): Welche Förderung passt zu meinem Auslandssemester?</li><li>Typische Fragen gesammelt und die Unterlagen des International Office geprüft</li><li>Den Dialog geplant und in Copilot Studio umgesetzt: Rückfragen, Verzweigungen nach Zielland und eine Stipendiensuche in grants.at</li></ul></section><section class="tb"><h3>Wichtigste Entscheidung</h3><p>Der Bot nennt keine konkreten Förderbeträge – sie hängen von Budget, Zielland und Dauer ab. Eine falsche Zahl würde mehr schaden als helfen, deshalb verweist er für Details an das International Office.</p></section></div>
+      <div class="col-img col-img--stack"><figure class="fg fg--frame fg--dark"><img src="assets/img/projekte/io-bot-chat.png" alt=""><figcaption>Echter Dialog aus dem Bot</figcaption></figure><figure class="fg fg--frame"><img src="assets/img/projekte/io-topic-copilot.png" alt=""><figcaption>Aufbau des Dialogs in Copilot Studio</figcaption></figure></div>
+    </div>
+  <footer class="pf">
+    <span class="pf__brand"><span class="pf__logo"><svg class="brand__logo" viewBox="0 0 88 56" aria-hidden="true" focusable="false"><g fill="#16382A"><circle cx="4" cy="4" r="3"/><circle cx="36" cy="4" r="3"/><circle cx="4" cy="12" r="3"/><circle cx="12" cy="12" r="3"/><circle cx="28" cy="12" r="3"/><circle cx="36" cy="12" r="3"/><circle cx="4" cy="20" r="3"/><circle cx="20" cy="20" r="3"/><circle cx="36" cy="20" r="3"/><circle cx="4" cy="28" r="3"/><circle cx="36" cy="28" r="3"/><circle cx="4" cy="36" r="3"/><circle cx="36" cy="36" r="3"/><circle cx="4" cy="44" r="3"/><circle cx="36" cy="44" r="3"/><circle cx="4" cy="52" r="3"/><circle cx="36" cy="52" r="3"/></g><g fill="#2F6B4F"><circle cx="60" cy="4" r="3"/><circle cx="68" cy="4" r="3"/><circle cx="76" cy="4" r="3"/><circle cx="60" cy="12" r="3"/><circle cx="84" cy="12" r="3"/><circle cx="60" cy="20" r="3"/><circle cx="84" cy="20" r="3"/><circle cx="60" cy="28" r="3"/><circle cx="68" cy="28" r="3"/><circle cx="76" cy="28" r="3"/><circle cx="60" cy="36" r="3"/><circle cx="60" cy="44" r="3"/><circle cx="60" cy="52" r="3"/></g></svg></span>Michaela Pichler · Portfolio · <a href="https://maikypi.github.io/michaelapichler.github.io/">Website ↗</a></span>
+    <span class="pf__nr">17</span>
+    <span><a href="#inhalt">Inhalt</a> · <a href="#kontakt">Kontakt</a></span>
+  </footer></section>
+<section class="pg pg--cream" id="poster">
+    <div class="cols cols--poster">
+      <div><p class="eb"><span class="eb__nr">10</span>Einzelarbeit · Postergestaltung</p><h2 class="h2 h2--logo"><span>Emotional Effects</span></h2><p class="lead">„Emotional Effects of Product Form in Individualist and Collectivist Cultures“: Ein A4-Poster, das eine Studie zu Produktdesign und Kultur auf einen Blick zusammenfasst – von der Fragestellung über die Methode bis zu den Ergebnissen.</p><dl class="facts"><div><dt>Fach</dt><dd>International Web Project</dd></div><div><dt>Thema</dt><dd>Produktform und Kultur</dd></div><div><dt>Quelle</dt><dd>Amirkhizi et al. (2023)</dd></div><div><dt>Format</dt><dd>A4-Poster, gestaltet in Canva</dd></div></dl><section class="tb"><h3>Aufbau</h3><ul><li>Titel und Einleitung: Worum geht es in der Studie und was ist ihr Ziel?</li><li>Methode: Teilnehmende aus den USA, Deutschland und dem Iran, fünf Kaffeemaschinen als Produktformen, acht Emotionen auf einer Skala von 1 bis 7</li><li>Ergebnisse im direkten Vergleich: individualistische und kollektivistische Kulturen nebeneinander</li><li>Abschluss: kulturelle Perspektive, Grenzen der Studie und die Kernaussage, dazu ein QR-Code zur ganzen Studie</li></ul></section><section class="tb"><h3>Gestaltung</h3><ul><li>Das „VS“ ganz oben macht den Vergleich der beiden Kulturen sofort sichtbar</li><li>Klare Kästen mit Icons gliedern die Inhalte, so kann man das Poster schnell überfliegen</li><li>Die wichtigste Aussage ist hervorgehoben: „Design is not universal.“</li></ul></section></div>
+      <div class="col-img"><figure class="fg fg--frame fg--poster"><img src="assets/img/projekte/poster-emotional-effects.jpg" alt=""></figure></div>
+    </div>
+  <footer class="pf">
+    <span class="pf__brand"><span class="pf__logo"><svg class="brand__logo" viewBox="0 0 88 56" aria-hidden="true" focusable="false"><g fill="#16382A"><circle cx="4" cy="4" r="3"/><circle cx="36" cy="4" r="3"/><circle cx="4" cy="12" r="3"/><circle cx="12" cy="12" r="3"/><circle cx="28" cy="12" r="3"/><circle cx="36" cy="12" r="3"/><circle cx="4" cy="20" r="3"/><circle cx="20" cy="20" r="3"/><circle cx="36" cy="20" r="3"/><circle cx="4" cy="28" r="3"/><circle cx="36" cy="28" r="3"/><circle cx="4" cy="36" r="3"/><circle cx="36" cy="36" r="3"/><circle cx="4" cy="44" r="3"/><circle cx="36" cy="44" r="3"/><circle cx="4" cy="52" r="3"/><circle cx="36" cy="52" r="3"/></g><g fill="#2F6B4F"><circle cx="60" cy="4" r="3"/><circle cx="68" cy="4" r="3"/><circle cx="76" cy="4" r="3"/><circle cx="60" cy="12" r="3"/><circle cx="84" cy="12" r="3"/><circle cx="60" cy="20" r="3"/><circle cx="84" cy="20" r="3"/><circle cx="60" cy="28" r="3"/><circle cx="68" cy="28" r="3"/><circle cx="76" cy="28" r="3"/><circle cx="60" cy="36" r="3"/><circle cx="60" cy="44" r="3"/><circle cx="60" cy="52" r="3"/></g></svg></span>Michaela Pichler · Portfolio · <a href="https://maikypi.github.io/michaelapichler.github.io/">Website ↗</a></span>
+    <span class="pf__nr">18</span>
+    <span><a href="#inhalt">Inhalt</a> · <a href="#kontakt">Kontakt</a></span>
+  </footer></section>
+<section class="pg pg--dark" id="coding">
+  <p class="eb"><span class="eb__nr">11</span>Coding</p><h2 class="h2">Code, der funktioniert</h2>
+  <p class="lead lead--wide">Programmieren gehört in meinem Studium dazu. Diese Übungen habe ich mit HTML, CSS, JavaScript, Python und UiPath umgesetzt. So verstehe ich, wie Entwicklerinnen denken, und kann im Team gut mitreden.</p>
+  <div class="codegrid">
+    <article class="cc cc--vier-gewinnt">
+      <img class="" src="assets/img/projekte/vier-gewinnt.jpg" alt="Screenshot des Spiels: Titel „Game of Thrones Edition: Daenerys Targaryen vs Arya Stark“, Eingabefeld für die Spalte, Button „Drop Stone“ und das leere Spielfeld vor dem Eisernen Thron.">
+      <div><p class="cc__kind">Einzelarbeit · JavaScript</p><h3>Vier gewinnt</h3><p>Das Spiel im Browser, als „Game of Thrones Edition“: Daenerys gegen Arya. Spielfeld, Spielzüge und Gewinnprüfung habe ich mit HTML, CSS und JavaScript selbst programmiert.</p></div>
+    </article>
+    <article class="cc cc--uhr">
+      <img class="" src="assets/img/projekte/uhr-screenshot.jpg" alt="Ausschnitt der Uhr-Seite: runde Kacheln mit analoger Uhr über einem Geier-Foto und digitaler Uhr auf einem flauschigen Monster, vor einem dunkelblauen Weltraum-Hintergrund.">
+      <div><p class="cc__kind">Einzelarbeit · JavaScript</p><h3>Back to the Future</h3><p>Eine analoge und eine digitale Uhr, die live mitlaufen, dazu ein Button, der die aktuelle Zeit speichert. Verpackt in runde Kacheln auf einem Weltraum-Hintergrund.</p></div>
+    </article>
+    <article class="cc cc--grader">
+      <img class="" src="assets/img/projekte/grader3000.jpg" alt="Screenshot des Notenrechners: Überschrift „ISC Notenrechner für unseren Lieblingsprofessor“, Eingabefelder für acht Übungen, Klausur und Anwesenheit, dahinter ein unscharfes Code-Foto in Lila.">
+      <div><p class="cc__kind">Einzelarbeit · JavaScript</p><h3>Grader3000</h3><p>Ein Notenrechner für die Lehrveranstaltung ISC: Punkte aus acht Übungen, Klausur und Anwesenheit eintragen, und die Seite rechnet das Ergebnis aus.</p></div>
+    </article>
+    <article class="cc cc--haushalts-bot">
+      <img class="" src="assets/img/projekte/rpa-karte.jpg" alt="Dialogfenster „Dein Haushalts-Bot“: Heute fällig (45 Min): Staubsaugen (20 Min) und Bad putzen (25 Min). Darunter die Frage „Welche Musik willst du dazu?“ mit den Optionen Chillig, Energie und Fokus.">
+      <div><p class="cc__kind">Elective · Einzelarbeit · UiPath</p><h3>Haushalts-Bot</h3><p>Ein Software-Roboter für den Alltag: Er liest Putzplan, Wäsche und Musik aus Excel, zeigt, was heute fällig ist und wie lange es dauert, und startet die passende Musik dazu.</p></div>
+    </article>
+    <article class="cc cc--moebel-app">
+      <pre class="term">🛋️ Möbel-App-Menü 🛋️
+1. Möbelhäuser anzeigen
+2. Neues Möbelstück hinzufügen
+3. Offene Möbel anzeigen
+4. Möbel kaufen
+…
+Auswahl (1–9): 4
+Offene Möbel: ['bett', 'kommode', 'sofa']</pre>
+      <div><p class="cc__kind">Einzelarbeit · Python</p><h3>Möbel-Liste App</h3><p>Eine Konsolen-App für den Einzug: Möbel auf eine Einkaufsliste setzen, als gekauft abhaken, das Budget im Blick behalten und Möbelhäuser in Linz finden.</p></div>
+    </article></div>
+  <footer class="pf">
+    <span class="pf__brand"><span class="pf__logo"><svg class="brand__logo" viewBox="0 0 88 56" aria-hidden="true" focusable="false"><g fill="#16382A"><circle cx="4" cy="4" r="3"/><circle cx="36" cy="4" r="3"/><circle cx="4" cy="12" r="3"/><circle cx="12" cy="12" r="3"/><circle cx="28" cy="12" r="3"/><circle cx="36" cy="12" r="3"/><circle cx="4" cy="20" r="3"/><circle cx="20" cy="20" r="3"/><circle cx="36" cy="20" r="3"/><circle cx="4" cy="28" r="3"/><circle cx="36" cy="28" r="3"/><circle cx="4" cy="36" r="3"/><circle cx="36" cy="36" r="3"/><circle cx="4" cy="44" r="3"/><circle cx="36" cy="44" r="3"/><circle cx="4" cy="52" r="3"/><circle cx="36" cy="52" r="3"/></g><g fill="#2F6B4F"><circle cx="60" cy="4" r="3"/><circle cx="68" cy="4" r="3"/><circle cx="76" cy="4" r="3"/><circle cx="60" cy="12" r="3"/><circle cx="84" cy="12" r="3"/><circle cx="60" cy="20" r="3"/><circle cx="84" cy="20" r="3"/><circle cx="60" cy="28" r="3"/><circle cx="68" cy="28" r="3"/><circle cx="76" cy="28" r="3"/><circle cx="60" cy="36" r="3"/><circle cx="60" cy="44" r="3"/><circle cx="60" cy="52" r="3"/></g></svg></span>Michaela Pichler · Portfolio · <a href="https://maikypi.github.io/michaelapichler.github.io/">Website ↗</a></span>
+    <span class="pf__nr">19</span>
+    <span><a href="#inhalt">Inhalt</a> · <a href="#kontakt">Kontakt</a></span>
+  </footer></section>
+<section class="pg pg--cream" id="fotografie">
+    <div class="cols cols--foto">
+      <div><p class="eb"><span class="eb__nr">12</span>Fotografie</p><h2 class="h2">Vom Greenscreen zum Bild</h2>
+        <p class="body">Fotografie ist für mich eine Möglichkeit, Emotionen, Details und besondere Augenblicke sichtbar zu machen. Im Fotografiekurs an der FH habe ich Porträts im Studio aufgenommen und anschließend bearbeitet: Hintergrund freigestellt, Licht und Farben angepasst, neue Szene gebaut.</p>
+        <div class="pair"><figure class="fg "><img src="assets/img/fotografie/paar-schwarzweiss-vorher.jpg" alt=""><figcaption>Vorher</figcaption></figure><figure class="fg "><img src="assets/img/fotografie/paar-schwarzweiss-nachher.jpg" alt=""><figcaption>Nachher</figcaption></figure></div>
+        <p class="cap">f/8 · 1/60 s · ISO 6400 · 27 mm</p><div class="pair"><figure class="fg "><img src="assets/img/fotografie/paar-mandala-vorher.jpg" alt=""><figcaption>Vorher</figcaption></figure><figure class="fg "><img src="assets/img/fotografie/paar-mandala-nachher.jpg" alt=""><figcaption>Nachher</figcaption></figure></div>
+        <p class="cap">f/7.8 · 1/2125 s · ISO 5000 · 27 mm</p></div>
+      <div class="gal"><img class="" src="assets/img/fotografie/portraet-katze.jpg" alt="Frau in schwarzem Oberteil sitzt vor einem warmen, hellen Hintergrund, neben ihr eine schwarze Katze."><img class="" src="assets/img/fotografie/portraet-tuch.jpg" alt="Frau mit schwarzen Locken von hinten, ein hellgrünes Tuch im Haar, vor dem Greenscreen."><img class="" src="assets/img/fotografie/portraet-tuell.jpg" alt="Frau mit geschlossenen Augen, blauer Tüll um Kopf und Schultern, vor grünem Hintergrund."><img class="" src="assets/img/fotografie/portraet-wald.jpg" alt="Frau von hinten im sonnigen Wald, langes blondes Haar, Tattoo im Nacken."><img class="" src="assets/img/fotografie/portraet-blaetter.jpg" alt="Nahaufnahme: Eine Frau schaut zwischen grünen Blättern hindurch, die sie mit der Hand zur Seite hält."></div>
+    </div>
+  <footer class="pf">
+    <span class="pf__brand"><span class="pf__logo"><svg class="brand__logo" viewBox="0 0 88 56" aria-hidden="true" focusable="false"><g fill="#16382A"><circle cx="4" cy="4" r="3"/><circle cx="36" cy="4" r="3"/><circle cx="4" cy="12" r="3"/><circle cx="12" cy="12" r="3"/><circle cx="28" cy="12" r="3"/><circle cx="36" cy="12" r="3"/><circle cx="4" cy="20" r="3"/><circle cx="20" cy="20" r="3"/><circle cx="36" cy="20" r="3"/><circle cx="4" cy="28" r="3"/><circle cx="36" cy="28" r="3"/><circle cx="4" cy="36" r="3"/><circle cx="36" cy="36" r="3"/><circle cx="4" cy="44" r="3"/><circle cx="36" cy="44" r="3"/><circle cx="4" cy="52" r="3"/><circle cx="36" cy="52" r="3"/></g><g fill="#2F6B4F"><circle cx="60" cy="4" r="3"/><circle cx="68" cy="4" r="3"/><circle cx="76" cy="4" r="3"/><circle cx="60" cy="12" r="3"/><circle cx="84" cy="12" r="3"/><circle cx="60" cy="20" r="3"/><circle cx="84" cy="20" r="3"/><circle cx="60" cy="28" r="3"/><circle cx="68" cy="28" r="3"/><circle cx="76" cy="28" r="3"/><circle cx="60" cy="36" r="3"/><circle cx="60" cy="44" r="3"/><circle cx="60" cy="52" r="3"/></g></svg></span>Michaela Pichler · Portfolio · <a href="https://maikypi.github.io/michaelapichler.github.io/">Website ↗</a></span>
+    <span class="pf__nr">20</span>
+    <span><a href="#inhalt">Inhalt</a> · <a href="#kontakt">Kontakt</a></span>
+  </footer></section>
+<section class="pg pg--dark" id="werdegang">
+  <div class="cols cols--cv">
+    <div><p class="eb"><span class="eb__nr">13</span>Werdegang</p><h2 class="h2">Vom Zuhören zum Gestalten</h2>
+      <p class="body">Seit 2025 studiere ich Design of Digital Products. Davor habe ich acht Jahre mit Menschen gearbeitet. Das hilft mir heute, Bedürfnisse zu verstehen und daraus klare digitale Produkte zu machen.</p>
+      <div class="twocol"><section><h3 class="cvh">Ausbildung</h3><ol class="tl"><li class="is-now"><span>seit 2025</span><b>Design of Digital Products</b><em>FH Oberösterreich, Campus Hagenberg · Schwerpunkt Programmierung und Design</em></li><li class=""><span>2014 – 2017</span><b>Psychiatrische Krankenpflege</b><em>Neuromed Campus Linz · mit Diplom abgeschlossen</em></li><li class=""><span>2012 – 2014</span><b>Lehre mit Matura</b><em>WIFI und HAK Rohrbach · Einzelhandelskauffrau</em></li></ol></section><section><h3 class="cvh">Berufserfahrung</h3><ol class="tl"><li class="is-now"><span>seit 2025</span><b>Persönliche Assistenz, selbstständig</b><em>neben dem Studium</em></li><li class=""><span>2017 – 2025</span><b>Pflege, Sozialbetreuung und Case Management</b><em>8 Jahre Arbeit mit Menschen, u. a. Diakoniewerk und Institut Hartheim</em></li></ol></section></div>
+    </div>
+    <aside class="contact" id="kontakt">
+      <img class="contact__lotus" src="assets/img/lotus-linie-hell.png" alt="">
+      <h2>Lass uns gemeinsam <b>etwas gestalten.</b></h2>
+      <p>Du hast eine Praktikumsstelle oder noch Fragen? Ich freue mich über deine Nachricht.</p>
+      <a class="btn" href="mailto:pichler_michaela@gmx.at">pichler_michaela@gmx.at</a>
+      <a class="btn btn--light btn--tel" href="tel:+436605373521">+43 660 53 73 521</a>
+      <p class="contact__city"><a href="https://maikypi.github.io/michaelapichler.github.io/">Website ↗</a> · <a href="https://www.linkedin.com/in/michaela-pichler-81b194354/">LinkedIn ↗</a> · Linz, Oberösterreich</p>
+      <div class="stamp"><svg class="brand__logo" viewBox="0 0 88 56" aria-hidden="true" focusable="false"><g fill="#16382A"><circle cx="4" cy="4" r="3"/><circle cx="36" cy="4" r="3"/><circle cx="4" cy="12" r="3"/><circle cx="12" cy="12" r="3"/><circle cx="28" cy="12" r="3"/><circle cx="36" cy="12" r="3"/><circle cx="4" cy="20" r="3"/><circle cx="20" cy="20" r="3"/><circle cx="36" cy="20" r="3"/><circle cx="4" cy="28" r="3"/><circle cx="36" cy="28" r="3"/><circle cx="4" cy="36" r="3"/><circle cx="36" cy="36" r="3"/><circle cx="4" cy="44" r="3"/><circle cx="36" cy="44" r="3"/><circle cx="4" cy="52" r="3"/><circle cx="36" cy="52" r="3"/></g><g fill="#2F6B4F"><circle cx="60" cy="4" r="3"/><circle cx="68" cy="4" r="3"/><circle cx="76" cy="4" r="3"/><circle cx="60" cy="12" r="3"/><circle cx="84" cy="12" r="3"/><circle cx="60" cy="20" r="3"/><circle cx="84" cy="20" r="3"/><circle cx="60" cy="28" r="3"/><circle cx="68" cy="28" r="3"/><circle cx="76" cy="28" r="3"/><circle cx="60" cy="36" r="3"/><circle cx="60" cy="44" r="3"/><circle cx="60" cy="52" r="3"/></g></svg></div>
+    </aside>
+  </div>
+  <svg class="cv-arrow" viewBox="0 0 297 210" aria-hidden="true"><circle cx="77" cy="141" r="1.9"/><circle cx="96" cy="141" r="1.9"/><path d="M61 148 C 66 173, 104 175, 112 151 C 119 131, 150 118, 177 118"/><path d="M172 113.8 L 177.5 118 L 172 122.2"/></svg>
+  <p class="cv-arrow__txt">Schreib mir gerne!</p>
+  <footer class="pf">
+    <span class="pf__brand"><span class="pf__logo"><svg class="brand__logo" viewBox="0 0 88 56" aria-hidden="true" focusable="false"><g fill="#16382A"><circle cx="4" cy="4" r="3"/><circle cx="36" cy="4" r="3"/><circle cx="4" cy="12" r="3"/><circle cx="12" cy="12" r="3"/><circle cx="28" cy="12" r="3"/><circle cx="36" cy="12" r="3"/><circle cx="4" cy="20" r="3"/><circle cx="20" cy="20" r="3"/><circle cx="36" cy="20" r="3"/><circle cx="4" cy="28" r="3"/><circle cx="36" cy="28" r="3"/><circle cx="4" cy="36" r="3"/><circle cx="36" cy="36" r="3"/><circle cx="4" cy="44" r="3"/><circle cx="36" cy="44" r="3"/><circle cx="4" cy="52" r="3"/><circle cx="36" cy="52" r="3"/></g><g fill="#2F6B4F"><circle cx="60" cy="4" r="3"/><circle cx="68" cy="4" r="3"/><circle cx="76" cy="4" r="3"/><circle cx="60" cy="12" r="3"/><circle cx="84" cy="12" r="3"/><circle cx="60" cy="20" r="3"/><circle cx="84" cy="20" r="3"/><circle cx="60" cy="28" r="3"/><circle cx="68" cy="28" r="3"/><circle cx="76" cy="28" r="3"/><circle cx="60" cy="36" r="3"/><circle cx="60" cy="44" r="3"/><circle cx="60" cy="52" r="3"/></g></svg></span>Michaela Pichler · Portfolio · <a href="https://maikypi.github.io/michaelapichler.github.io/">Website ↗</a></span>
+    <span class="pf__nr">21</span>
+    <span><a href="#inhalt">Inhalt</a> · <a href="#kontakt">Kontakt</a></span>
+  </footer></section></body></html>
