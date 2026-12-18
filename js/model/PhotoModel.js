@@ -10,7 +10,7 @@
  * Das nennt man den ZUSTAND (englisch: state).
  */
 
-import { photoPairs, galleryGroups } from "../daten/fotografie.js?v=20261220x";
+import { photoPairs, galleryGroups } from "../daten/fotografie.js?v=20261221a";
 
 export class PhotoModel {
 

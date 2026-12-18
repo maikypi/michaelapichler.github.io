@@ -62,7 +62,7 @@ export const projects = [
       facts: [
         {
           label: "Meine Rolle",
-          value: "Storyboard, Usability-Tests, High-Fidelity-Prototyp (zu zweit)"
+          value: "Storyboard, Business Model Canvas, Usability-Tests, High-Fidelity-Prototyp (zu zweit)"
         },
         {
           label: "Kurs",
@@ -148,7 +148,7 @@ export const projects = [
         {
           type: "canvas",
           title: "Business Model Canvas",
-          caption: "Im Team erarbeitet: Rechts steht, was Nutzer:innen erleben (blau), links, was im Hintergrund läuft (lila). Die Preise sind ein Vorschlag.",
+          caption: "Von mir erstellt: Rechts steht, was Nutzer:innen erleben (blau), links, was im Hintergrund läuft (lila). Die Preise sind ein Vorschlag.",
           fields: [
             { area: "partner", side: "hinten", title: "Partner", items: ["Supermärkte (BILLA, SPAR, HOFER, Lidl)", "Lieferdienste", "KI-Anbieter", "Cloud & Hosting", "Initiativen gegen Verschwendung", "Expert:innen für Ernährung & Nachhaltigkeit"] },
             { area: "aufgaben", side: "hinten", title: "Hauptaufgaben", items: ["App entwickeln & warten", "KI-Erkennung trainieren", "KI-Rezepte zusammenstellen und verbessern", "Usability-Tests auswerten", "Marketing & Social Media", "Datenschutz & Sicherheit"] },
@@ -170,7 +170,8 @@ export const projects = [
           list: [
             "Das Storyboard „Ein Abend mit Fridgy“ erstellt: Es erzählt in sechs Bildern, wie Sofia abends vor dem Kühlschrank steht und mit Fridgy doch noch etwas Gutes kocht",
             "Gemeinsam mit einer Kollegin den High-Fidelity-Prototyp in Figma gestaltet",
-            "Die Usability-Tests durchgeführt"
+            "Die Usability-Tests durchgeführt",
+            "Das Business Model Canvas erstellt: wer Fridgy nutzt, was es bringt und wie es sich finanziert"
           ]
         }
       ]
@@ -361,7 +362,7 @@ export const projects = [
           type: "text",
           title: "Überarbeitet nach Apple HIG",
           paragraphs: [
-            "Nach dem Projekt habe ich die wichtigsten Screens allein überarbeitet – nach den Human Interface Guidelines von Apple. Die Farben von Mystic Care sind geblieben. Neu sind native iOS-Bausteine: eine Tab-Leiste mit Beschriftung, „Neue Aufgabe“ als Sheet mit „Abbrechen“ und „Sichern“ oben, gruppierte Listen, ein echter Schalter, Tippflächen ab 44 pt und durchgehend deutsche Texte."
+            "Nach dem Projekt habe ich die wichtigsten Screens allein überarbeitet – nach den Human Interface Guidelines von Apple. Die Hauptfarben, die Schriften und Velunas Zauberwald sind wie im Original geblieben. Neu sind native iOS-Bausteine: eine beschriftete Tab-Leiste, „Neue Aufgabe“ als Sheet mit „Abbrechen“ und „Sichern“ oben, gruppierte Listen, ein echter Schalter, beschriftete Buttons in Velunas Welt, Tippflächen ab 44 pt und durchgehend deutsche Texte."
           ]
         },
         {
@@ -369,12 +370,12 @@ export const projects = [
           variant: "world",
           label: "Überarbeitete Screens nach Apple HIG, seitlich scrollbar",
           images: [
-            { src: "assets/img/projekte/mc-hig-main.jpg", alt: "Heute: Velunas Status, Serie über sieben Tage und Werte-Karten", width: 780, height: 1688 },
-            { src: "assets/img/projekte/mc-hig-aufgabe.jpg", alt: "Neue Aufgabe als iOS-Sheet mit gruppierten Listen und Schalter", width: 780, height: 1688 },
-            { src: "assets/img/projekte/mc-hig-welt.jpg", alt: "Velunas Welt mit Level-Anzeige und den Buttons Füttern und Dekorieren", width: 780, height: 1688 },
-            { src: "assets/img/projekte/mc-hig-profil.jpg", alt: "Profil als iOS-Liste mit farbigen Symbolen", width: 780, height: 1688 }
+            { src: "assets/img/projekte/mc-hig-main.jpg?v=2", alt: "Heute: Veluna mit Level-Anzeige, Serie über sieben Tage, Werte-Karten in Rosa und Lila und ein Tipp von Veluna", width: 780, height: 1688 },
+            { src: "assets/img/projekte/mc-hig-aufgabe.jpg?v=2", alt: "Neue Aufgabe als iOS-Sheet über Velunas Zauberwald, mit gruppierten Listen, Schalter und Hinweis auf den Kristall", width: 780, height: 1688 },
+            { src: "assets/img/projekte/mc-hig-welt.jpg?v=2", alt: "Velunas Welt im Zauberwald mit Level-Karte, Kristallen und den beschrifteten Buttons Dekorieren und Füttern", width: 780, height: 1688 },
+            { src: "assets/img/projekte/mc-hig-stimmung.jpg?v=2", alt: "Stimmung: Veluna fragt, wie es dir geht, sechs Stimmungen zur Auswahl, Notiz und Wochenverlauf", width: 780, height: 1688 }
           ],
-          caption: "Von mir überarbeitet: Heute · Neue Aufgabe · Velunas Welt · Profil. Seitlich scrollbar."
+          caption: "Von mir überarbeitet: Heute · Neue Aufgabe · Velunas Welt · Stimmung. Seitlich scrollbar."
         },
         {
           type: "text",
